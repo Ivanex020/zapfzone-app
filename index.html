@@ -157,6 +157,16 @@ input.field:focus{border-color:var(--p)}
 .stock.ok{color:#86efac;border-color:#4ade8055}
 .stock.low{color:#fde68a;border-color:#fbbf2466}
 .stock.out{color:#fca5a5;border-color:#fb718566}
+
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:12px;max-height:52vh;overflow-y:auto;padding:4px 2px}
+.bub{max-width:88%;padding:12px 14px;border-radius:18px;font-size:14px;line-height:1.45;animation:pop .35s both}
+.bub.b{background:var(--panel2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:6px}
+.bub.u{background:linear-gradient(115deg,var(--p2),var(--p));align-self:flex-end;border-bottom-right-radius:6px;color:#fff}
+.bubitems{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.mini{display:flex;align-items:center;gap:10px;text-align:left;background:#0c0b10;border:1px solid var(--line);border-radius:12px;padding:8px;font-size:13px}
+.mini .pk{width:34px;height:42px}
+.composer{display:flex;gap:8px;position:sticky;bottom:calc(var(--safe-b) + 92px);padding:8px 0 0;background:linear-gradient(180deg,transparent,var(--bg) 30%)}
+.bundle{flex:0 0 220px;border:1px solid var(--line);border-radius:20px;padding:16px;animation:pop .45s both}
 </style>
 </head>
 <body>
@@ -197,6 +207,7 @@ input.field:focus{border-color:var(--p)}
     <section class="view" id="v-events" hidden></section>
     <section class="view" id="v-feedback" hidden></section>
     <section class="view" id="v-finder" hidden></section>
+    <section class="view" id="v-discover" hidden></section>
   </div>
   <nav class="tabbar">
     <button class="tab on" data-go="home"><i>⌂</i><span data-t="tab_home">Home</span></button>
@@ -259,6 +270,17 @@ const BANNERS=[
  {t:"Dein Platz in der Zone",p:"Mitnehmen oder kurz bleiben. Bald mit Sitzecke.",g:"linear-gradient(150deg,#7e22ce,#09080D 70%)"}
 ];
 const ADMIN_PIN="1234";
+
+/* ================= NEU: Promo, Bundles, Zustand ================= */
+const PROMOS={ZONE10:{pct:10,label:"10 % auf Snacks & Getränke (Demo)"},ZONE5:{pct:5,label:"5 % Willkommensrabatt (Demo)"}};
+const BUNDLES=[
+ {id:"movie",t:"Movie Night",d:"Chips, Nüsse und Cola für den Filmabend",items:["ch1","n2","s1"],c:"#7c3aed"},
+ {id:"party",t:"Party Pack",d:"Energy, Snacks und Süßes für viele Gäste",items:["e1","n1","z1","s3"],c:"#db2777"},
+ {id:"sweet",t:"Sweet Box",d:"Schokolade und Gummi zum Teilen",items:["c1","z1","z3"],c:"#92400e"},
+ {id:"energy",t:"Energy Pack",d:"Drei Energy Drinks für den Tag",items:["e1","e2","e3"],c:"#0891b2"},
+ {id:"intl",t:"Welt-Box",d:"Internationale Limonaden probieren",items:["x1","x2","x3"],c:"#be123c"}
+];
+
 /* ================= KATALOG-SCHEMA ================= */
 /* ================= VISUALS (eigene Zeichnungen, keine Marken) ================= */
 const ICONS={
@@ -329,13 +351,14 @@ const KEY="zapfzone-app-v1";
 const DEF={name:"",onboarded:false,xp:0,history:[],cart:{},favs:[],orders:[],notif:{promo:true,newp:true,xp:true,lvl:true},memberId:"",usedTokens:[],mood:null};
 let S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"));
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+if(!S.taste)S.taste={likes:[]};if(!S.recent)S.recent=[];if(!S.chat)S.chat=[];if(!S.notes)S.notes=[];if(!S.noteSeen)S.noteSeen=0;
 function uid(n=6){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const eur=v=>v.toFixed(2).replace(".",",")+" €";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function haptic(ms=12){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
-let tt;function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2400)}
+let tt;function toast(m){S.notes=[{t:Date.now(),m:String(m)},...(S.notes||[])].slice(0,40);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2400)}
 function levelOf(xp){let l=0;LEVELS.forEach((v,i)=>{if(xp>=v.xp)l=i});return l}
 function cartCount(){return Object.values(S.cart).reduce((a,b)=>a+b,0)}
 function cartTotal(){return Object.entries(S.cart).reduce((a,[id,q])=>{const p=PRODUCTS.find(x=>x.id===id);return a+(p?p.price*q:0)},0)}
@@ -351,7 +374,7 @@ function addXP(n,reason,notify=true){
 function spend(n,reason){S.xp=Math.max(0,S.xp-n);S.history.unshift({t:Date.now(),d:"-"+n+" XP",r:reason,k:"out"});save()}
 
 /* ================= Navigation ================= */
-const VIEWS=["home","shop","club","offers","profile","cart","loc","admin","spin","news","quiz","ach","friends","events","feedback","finder"];
+const VIEWS=["home","shop","club","offers","profile","cart","loc","admin","spin","news","quiz","ach","friends","events","feedback","finder","discover"];
 let cur="home";
 function go(v){
  if(!VIEWS.includes(v))return;
@@ -361,7 +384,7 @@ function go(v){
  const el=$("#v-"+v);if(el){el.scrollTop=0}
 }
 $$(".tab").forEach(t=>t.addEventListener("click",()=>{haptic(8);go(t.dataset.go)}));
-function render(v){({home:renderHome,shop:renderShop,club:renderClub,offers:renderOffers,profile:renderProfile,cart:renderCart,loc:renderLoc,admin:renderAdmin,spin:renderSpin,news:renderNews,quiz:renderQuiz,ach:renderAch,friends:renderFriends,events:renderEvents,feedback:renderFeedback,finder:renderFinder})[v]?.()}
+function render(v){({home:renderHome,shop:renderShop,club:renderClub,offers:renderOffers,profile:renderProfile,cart:renderCart,loc:renderLoc,admin:renderAdmin,spin:renderSpin,news:renderNews,quiz:renderQuiz,ach:renderAch,friends:renderFriends,events:renderEvents,feedback:renderFeedback,finder:renderFinder,discover:renderDiscover})[v]?.()}
 
 /* ================= Splash & Onboarding ================= */
 function start(){
@@ -400,6 +423,7 @@ function bindCards(root){
 }
 function showProduct(id){
  const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
+ S.recent=[id,...(S.recent||[]).filter(x=>x!==id)].slice(0,8);save();
  const sim=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id&&x.stock>0).slice(0,4);
  const st=stockInfo(p);
  const q=S.cart[id]||0;
@@ -433,7 +457,7 @@ function renderHome(){
  '<div class="eyebrow" style="margin:6px 0 10px">'+t("home_quick")+'</div>'+
  '<div class="card" style="padding:14px"><div class="muted" style="font-size:13px;margin-bottom:10px">Stimmung wählen – wir schlagen etwas vor</div><div class="chips" style="padding:0">'+
  [["light","🍋 Frisch"],["energy","⚡ Energie"],["snack","🥨 Herzhaft"],["sweet","🍬 Süß"]].map(([k,t])=>'<button class="chip '+(mood===k?"on":"")+'" data-mood="'+k+'">'+t+'</button>').join("")+'</div><div id="moodRes" style="margin-top:10px"></div></div>'+
- '<div class="row" style="margin:18px 0 8px;border:0"><div class="eyebrow">'+t("home_pop")+'</div><button class="btn sm" data-go="shop" style="width:auto">'+t("home_all")+'</button></div>'+
+ (S.recent&&S.recent.length?'<div class="eyebrow" style="margin:18px 0 10px">Zuletzt angesehen</div><div class="hscroll">'+S.recent.map(id=>PRODUCTS.find(x=>x.id===id)).filter(Boolean).map((p,i)=>pcard(p,i)).join("")+'</div>':'')+'<div class="row" style="margin:18px 0 8px;border:0"><div class="eyebrow">'+t("home_pop")+'</div><button class="btn sm" data-go="shop" style="width:auto">'+t("home_all")+'</button></div>'+
  '<div class="hscroll">'+pop.map((p,i)=>pcard(p,i)).join("")+'</div>'+
  '<div class="eyebrow" style="margin:22px 0 10px">'+t("home_new")+'</div><div class="hscroll">'+news.map((p,i)=>pcard(p,i)).join("")+'</div>'+
  ''+homeTiles()+'<button class="btn" data-go="loc" style="margin-top:20px">'+t("home_loc")+'</button>'+
@@ -503,7 +527,10 @@ function renderCart(){
  const inZone=ZONE_PLZ.includes(plz);
  const a=S.addr||{};
  const fee= mode==="versand"?shipFee(sum): mode==="lieferung"?LOCAL.fee:0;
- const total=sum+fee;
+ const base=items.filter(e=>!e.p.alc).reduce((a,e)=>a+e.p.price*e.q,0);
+  const pr=S.promo&&PROMOS[S.promo]?PROMOS[S.promo]:null;
+  const disc=pr?+(base*pr.pct/100).toFixed(2):0;
+  const total=Math.max(0,sum-disc+fee);
  const slots= mode==="lieferung"?LOCAL.slots:PICKUP_SLOTS;
  let form="";
  if(mode==="versand"){
@@ -518,8 +545,9 @@ function renderCart(){
  const slotBlock= mode==="versand"?"":'<div class="card" style="margin-top:12px"><div class="eyebrow" style="margin-bottom:8px">'+(mode==="lieferung"?"Lieferzeit":"Abholzeit")+'</div><select class="select" id="slotIn" style="width:100%">'+slots.map(x=>'<option '+(S.slot===x?"selected":"")+'>'+x+'</option>').join("")+'</select></div>';
  const ok=(mode==="versand"&&a.name&&a.street&&a.plz&&a.plz.length===5&&a.city&&S.agb&&allShip)||(mode==="lieferung"&&inZone&&sum>=LOCAL.min&&S.agb&&!hasAlc)||(mode==="abholung"&&S.agb);
  $("#v-cart").innerHTML=head+
-  '<div class="card" style="margin-top:10px">'+list+'<div class="row" style="border-top:1px solid var(--line);margin-top:6px"><span>'+t("cart_goods")+'</span><span>'+eur(sum)+'</span></div>'+(fee?'<div class="row"><span>'+(mode==="versand"?"Versand":"Lieferung")+'</span><span>'+eur(fee)+'</span></div>':'')+'<div class="row" style="border:0"><b>'+t("cart_total")+'</b><span class="price" style="font-size:20px">'+eur(total)+'</span></div></div>'+
+  '<div class="card" style="margin-top:10px">'+list+'<div class="row" style="border-top:1px solid var(--line);margin-top:6px"><span>'+t("cart_goods")+'</span><span>'+eur(sum)+'</span></div>'+(disc?'<div class="row"><span>Promo ('+esc(S.promo)+')</span><span class="pos">−'+eur(disc)+'</span></div>':'')+(fee?'<div class="row"><span>'+(mode==="versand"?"Versand":"Lieferung")+'</span><span>'+eur(fee)+'</span></div>':'')+'<div class="row" style="border:0"><b>'+t("cart_total")+'</b><span class="price" style="font-size:20px">'+eur(total)+'</span></div></div>'+
   (hasAlc?'<div class="note" style="margin-top:12px">Alkohol ist online noch nicht verkaufbar. Entferne ihn oder hole ihn im Laden ab.</div>':'')+
+  '<div class="card" style="margin-top:12px"><div class="eyebrow" style="margin-bottom:8px">Promocode</div><div style="display:flex;gap:8px"><input class="field" id="promoIn" placeholder="z. B. ZONE10" value="'+esc(S.promo||"")+'" style="flex:1;text-transform:uppercase"><button class="btn sm" id="promoBtn" style="width:auto">Einlösen</button></div><p class="muted" style="font-size:12px;margin:8px 0 0">Gilt nur für Artikel ohne Alkohol. Demo-Codes.</p></div>'+
   '<div class="eyebrow" style="margin:18px 0 8px">Wie erhältst du deine Bestellung?</div>'+
   '<div class="grid2">'+modeBtn("abholung","🏪 Abholung","Im Laden",true)+modeBtn("lieferung","🛵 Lieferung","Braunschweig",!hasAlc)+'</div>'+
   '<div class="grid2" style="margin-top:8px">'+modeBtn("versand","📦 Versand","Deutschland, nur verpackte Artikel",allShip)+'<div></div></div>'+
@@ -535,6 +563,7 @@ function renderCart(){
  ["aName","aStreet","aPlz","aCity"].forEach(id=>{const el=$("#"+id);if(el)el.oninput=()=>{S.addr=S.addr||{};const k={aName:"name",aStreet:"street",aPlz:"plz",aCity:"city"}[id];S.addr[k]=el.value.replace(/\s+$/,"").slice(0,60);if(k==="plz")S.addr.plz=el.value.replace(/\D/g,"").slice(0,5);save();const btn=$("#orderBtn");if(btn){}}});
  const sl=$("#slotIn");if(sl)sl.onchange=e=>{S.slot=e.target.value;save()};
  $("#agbIn").onchange=e=>{S.agb=e.target.checked;save();renderCart()};
+ $("#promoBtn").onclick=()=>{const v=($("#promoIn").value||"").trim().toUpperCase();if(PROMOS[v]){S.promo=v;save();toast("✓ "+PROMOS[v].label);renderCart()}else toast("Code ungültig (Demo)")};
  const ob=$("#orderBtn");
  if(ob)ob.onclick=()=>{
   const id="ZZ-"+uid(5);
@@ -560,6 +589,7 @@ function renderOrder(id){
  const ns=$("#nextStep");if(ns)ns.onclick=()=>{api.setStep(id,Math.min(STATUS.length-1,(o.step||0)+1));renderOrder(id)};
 }
 $("#cartBtn").addEventListener("click",()=>{haptic(8);go("cart")});
+$("#bellBtn").addEventListener("click",()=>openNotes());
 /* ================= Z-CLUB & QR ================= */
 function qrSvg(text){
  try{const q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return '<div class="muted" style="text-align:center;padding:30px">QR-Code braucht Internet (Bibliothek lädt nicht). Code: '+esc(text)+"</div>"}
@@ -643,7 +673,7 @@ function renderProfile(){
  const n=S.notif;
  $("#v-profile").innerHTML='<div style="padding-top:6px"><div class="eyebrow">Profil</div><h1 style="font-size:28px">'+esc(S.name||"Gast")+'</h1><p class="muted" style="margin:4px 0 14px">'+S.memberId+' · '+LEVELS[levelOf(S.xp)].name+'</p></div>'+
  '<div class="card"><div class="eyebrow" style="margin-bottom:8px">Persönliche Daten</div><input class="field" id="pName" value="'+esc(S.name)+'" maxlength="24"><button class="btn sm" id="pSave" style="margin-top:10px">Speichern</button><div class="eyebrow" style="margin:14px 0 6px">Geburtstag (optional)</div><input class="field" type="date" id="pBday" value="'+(S.bday||"")+'"><p class="muted" style="font-size:12px;margin:6px 0 0">Am Geburtstag gibt es einen Bonus. Gespeichert nur auf diesem Gerät.</p></div>'+
- '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:8px">'+t("profile_lang")+'</div><div class="chips" style="padding:0;flex-wrap:wrap;overflow:visible">'+[["de","Deutsch"],["en","English"],["ua","Українська"],["ru","Русский"],["pl","Polski"],["tr","Türkçe"]].map(([c,n])=>'<button class="chip '+(S.lang===c?"on":"")+'" data-lang-btn="'+c+'">'+n+'</button>').join("")+'</div></div>'+
+ '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">Favoriten</div>'+(S.favs.length?S.favs.map(id=>PRODUCTS.find(x=>x.id===id)).filter(Boolean).map(p=>'<div class="row" data-open="'+p.id+'" style="cursor:pointer"><span>'+p.icon+' '+esc(p.name)+'</span><span class="price">'+eur(p.price)+'</span></div>').join(''):'<p class="muted" style="margin:0;font-size:14px">Noch keine Favoriten. Tippe auf das Herz.</p>')+'</div><div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:8px">'+t("profile_lang")+'</div><div class="chips" style="padding:0;flex-wrap:wrap;overflow:visible">'+[["de","Deutsch"],["en","English"],["ua","Українська"],["ru","Русский"],["pl","Polski"],["tr","Türkçe"]].map(([c,n])=>'<button class="chip '+(S.lang===c?"on":"")+'" data-lang-btn="'+c+'">'+n+'</button>').join("")+'</div></div>'+
 '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:4px">Favoriten</div><div class="muted" style="font-size:14px">'+S.favs.length+' gespeichert</div><button class="btn sm" data-go="shop" style="margin-top:10px">Zum Shop</button></div>'+
  '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:4px">Bestellungen</div>'+(S.orders.length?S.orders.slice(0,5).map(o=>'<div class="row"><span>'+new Date(o.t).toLocaleDateString("de-DE")+'</span><span class="price">'+eur(o.sum)+'</span></div>').join(""):'<p class="muted" style="font-size:14px">Noch keine Demo-Bestellungen.</p>')+'</div>'+
  '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:4px">Benachrichtigungen</div>'+
@@ -655,6 +685,7 @@ function renderProfile(){
  $$("#v-profile [data-n]").forEach(t=>t.onclick=()=>{S.notif[t.dataset.n]=!S.notif[t.dataset.n];save();t.classList.toggle("on",S.notif[t.dataset.n])});
  $$("#v-profile [data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
  $$("#v-profile [data-lang-btn]").forEach(b=>b.onclick=()=>setLang(b.dataset.langBtn));
+ bindCards($("#v-profile"));
  $("#logout").onclick=()=>{S.onboarded=false;save();location.reload()};
  $("#delAcc").onclick=()=>{if(confirm("Konto und alle Demo-Daten auf diesem Gerät löschen?")){localStorage.removeItem(KEY);location.reload()}};
  $("#adminOpen").onclick=()=>{const p=prompt("Mitarbeiter-PIN (Demo)");if(p===ADMIN_PIN)go("admin");else if(p!==null)toast("Falsche PIN")};
@@ -881,8 +912,8 @@ function renderFeedback(){
 /* --- Startseite: Kachel-Menü --- */
 function homeTiles(){
  return '<div class="eyebrow" style="margin:22px 0 4px">Entdecken</div><div class="tiles">'+
- [["spin","🎡","Glücksrad"],["news","📰","News"],["quiz","🧠","Quiz"],["ach","🏅","Erfolge"],["friends","👥","Freunde"],["events","📅","Events"],["feedback","💬","Feedback"],["finder","🔎","Z-Finder"],["loc","📍","Standort"]]
- .map(([v,i,t])=>'<button class="tile" data-go="'+v+'"><i>'+ICON({spin:"wheel",news:"news",quiz:"quiz",ach:"medal",friends:"friends",events:"cal",feedback:"chat",finder:"search",loc:"pin"}[v],24)+'</i>'+t+'</button>').join("")+'</div>';
+ [["spin","🎡","Glücksrad"],["news","📰","News"],["quiz","🧠","Quiz"],["ach","🏅","Erfolge"],["friends","👥","Freunde"],["events","📅","Events"],["feedback","💬","Feedback"],["finder","🔎","Z-Finder"],["discover","✨","Discover"],["loc","📍","Standort"]]
+ .map(([v,i,t])=>'<button class="tile" data-go="'+v+'"><i>'+ICON({spin:"wheel",news:"news",quiz:"quiz",ach:"medal",friends:"friends",events:"cal",feedback:"chat",finder:"search",loc:"pin",discover:"gift"}[v],24)+'</i>'+t+'</button>').join("")+'</div>';
 }
 
 
@@ -901,6 +932,7 @@ function zfMatch(q,budget){
  const list=PRODUCTS.filter(p=>canSellOnline(p)||p.alc===false||!p.alc)
   .filter(p=>!budget||p.price<=budget)
   .map(p=>{let sc=0,why=[];if(cats.size&&cats.has(p.cat)){sc+=3;why.push("passt zu deiner Wahl")}
+   if(S.taste&&S.taste.likes&&S.taste.likes.includes(p.cat)){sc+=1;why.push("passt zu deinem Geschmack")}
    if(budget){sc+=1;why.push("im Budget")}
    if(!cats.size)sc+=0.5;
    return {p,sc,why}})
@@ -909,18 +941,76 @@ function zfMatch(q,budget){
  return {list,tags:hits.map(h=>h.k)};
 }
 function renderFinder(){
- const q=S.zfQuery||"";const bud=S.zfBudget||"";
- const res=q||bud?zfMatch(q,+bud||0).list.slice(0,8).map(x=>x.p):[];
- $("#v-finder").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="home" style="width:auto;margin-bottom:12px">← Zurück</button><div class="eyebrow">Z-Finder</div><h1 style="font-size:28px">Was darf es sein?</h1><p class="muted" style="margin:4px 0 0">Schreib, worauf du Lust hast, z. B. „süß aber nicht zu schwer“.</p></div>'+
- '<div class="card" style="margin-top:14px"><input class="field" id="zfQ" placeholder="z. B. Energy zum Lernen" value="'+esc(q)+'"><div class="grid2" style="margin-top:10px"><input class="field" id="zfB" inputmode="decimal" placeholder="Budget in € (optional)" value="'+esc(bud)+'"><button class="btn primary" id="zfGo">Suchen</button></div></div>'+
- '<div class="note" style="margin-top:12px">Demo-Logik mit Stichwörtern. Kein KI-Modell. Preise und Verfügbarkeit kommen aus dem Katalog, nichts wird erfunden.</div>'+
- '<div class="eyebrow" style="margin:18px 0 10px">'+(res.length?"Passende Produkte":(q||bud?"Keine Treffer":"Vorschläge"))+'</div>'+
- '<div class="grid2">'+((res.length?res:PRODUCTS.filter(p=>!p.alc).slice(0,4)).map((p,i)=>pcard(p,i)).join(""))+'</div>'+
- '<button class="btn" id="zfSurprise" style="margin-top:14px">🎲 Überrasch mich</button>';
+ const likes=S.taste.likes||[];
+ const bubbles=(S.chat.length?S.chat:[{r:"b",m:"Hallo! Ich bin Z-Finder. Schreib, worauf du Lust hast, z. B. „süß, aber nicht zu schwer“ oder „Party für 20 Euro“. Ich nutze nur echte Katalogdaten."}]).map(msg=>
+   '<div class="bub '+msg.r+'"><div>'+esc(msg.m)+'</div>'+(msg.items&&msg.items.length?'<div class="bubitems">'+msg.items.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return p?'<button class="mini" data-open="'+p.id+'">'+p.icon+'<span>'+esc(p.name)+'<br><b class="price">'+eur(p.price)+'</b></span></button>':''}).join("")+'</div>':'')+(msg.bundle?'<button class="btn sm primary" data-bundle="'+msg.bundle+'" style="margin-top:8px">Set in den Warenkorb</button>':'')+'</div>').join("");
+ $("#v-finder").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="home" style="width:auto;margin-bottom:12px">← Zurück</button><div class="eyebrow">Z-Finder</div><h1 style="font-size:26px">Dein Berater</h1><p class="muted" style="font-size:13px;margin:4px 0 0">Regelbasiert, mit echtem Katalog. Kein KI-Modell.</p></div>'+
+ '<div class="card" style="margin-top:12px"><div class="eyebrow" style="margin-bottom:8px">Geschmacksprofil (optional)</div><div class="chips" style="padding:0;flex-wrap:wrap;overflow:visible">'+CATS.filter(c=>c[0]!=="all").map(([k,n])=>'<button class="chip '+(likes.includes(k)?"on":"")+'" data-like="'+k+'">'+n+'</button>').join("")+'</div></div>'+
+ '<div class="chat" id="chatBox">'+bubbles+'</div>'+
+ '<div class="chips" style="padding:6px 0">'+["süß, nicht zu schwer","Energy zum Lernen","Party für 20 €","Überrasch mich","Vergleich","Snack bis 3 €"].map(q=>'<button class="chip" data-q="'+q+'">'+q+'</button>').join("")+'</div>'+
+ '<form class="composer" id="zfForm" autocomplete="off"><input class="field" id="zfIn" placeholder="Frag Z-Finder …" style="flex:1"><button class="btn primary sm" style="width:auto" type="submit">Senden</button></form>';
  $$("#v-finder [data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
- $("#zfGo").onclick=()=>{S.zfQuery=$("#zfQ").value.trim();S.zfBudget=$("#zfB").value.replace(",",".").trim();save();renderFinder()};
- $("#zfSurprise").onclick=()=>{const pool=PRODUCTS.filter(p=>!p.alc&&!S.favs.includes(p.id));const p=pool[Math.floor(Math.random()*pool.length)];if(p)showProduct(p.id)};
+ $$("#v-finder [data-like]").forEach(c=>c.onclick=()=>{const k=c.dataset.like;const L=S.taste.likes||[];S.taste.likes=L.includes(k)?L.filter(x=>x!==k):[...L,k];save();renderFinder();toast("Geschmacksprofil gespeichert")});
+ $$("#v-finder [data-q]").forEach(c=>c.onclick=()=>zfAsk(c.dataset.q));
+ $("#zfForm").onsubmit=e=>{e.preventDefault();const v=$("#zfIn").value.trim();if(v){$("#zfIn").value="";zfAsk(v)}};
+ $("#chatBox").scrollTop=1e6;
  bindCards($("#v-finder"));
+ $$("#v-finder [data-bundle]").forEach(b=>b.onclick=()=>addBundle(BUNDLES.find(x=>x.id===b.dataset.bundle)));
+}
+function zfAsk(text){
+ S.chat=[...S.chat,{r:"u",m:text}].slice(-30);
+ const t=text.toLowerCase();
+ const bud=(t.match(/(\d+[.,]?\d*)\s*(€|euro|eur)/)||[])[1];
+ const budget=bud?+bud.replace(",","."):0;
+ let reply={r:"b",m:""};
+ if(/vergleich|compare/.test(t)){
+  const two=S.recent.slice(0,2).map(id=>PRODUCTS.find(x=>x.id===id)).filter(Boolean);
+  if(two.length<2)reply.m="Zum Vergleichen brauche ich zwei Produkte, die du dir angesehen hast. Öffne zwei Produkte und frag dann erneut.";
+  else{const [a,b]=two;reply.m=a.name+" kostet "+eur(a.price)+" ("+a.size+"), "+b.name+" kostet "+eur(b.price)+" ("+b.size+"). Preis pro Milliliter ist nicht angegeben, Zutaten sind für Testprodukte nicht hinterlegt.";reply.items=[a.id,b.id]}
+ }
+ else if(/überrasch|zufall|surpris/.test(t)){
+  const pool=PRODUCTS.filter(p=>!p.alc&&p.stock>0);const p=pool[Math.floor(Math.random()*pool.length)];
+  reply.m="Probier mal das hier, du hast es vielleicht noch nicht getestet:";reply.items=[p.id];
+ }
+ else if(/party|abend|freunde|film|gäste|set|box/.test(t)){
+  const bd=BUNDLES[t.includes("film")?0:t.includes("party")||t.includes("gäste")?1:2];
+  reply.m="Dafür passt das Set „"+bd.t+"“ ("+bd.d+"). Du kannst alle Artikel mit einem Klick in den Warenkorb legen.";reply.items=bd.items.slice(0,3);reply.bundle=bd.id;
+ }
+ else if(/zucker|kalor|zutat|inhalt|nährwert/.test(t)){
+  reply.m="Zutaten und Nährwerte sind für diese Testprodukte noch nicht hinterlegt. Ich erfinde keine Werte. Sie kommen mit den echten Produktdaten.";
+ }
+ else{
+  const res=zfMatch(text,budget).list.slice(0,4);
+  if(res.length){reply.m="Ich habe "+res.length+" passende Produkte gefunden"+(budget?" bis "+eur(budget):"")+". "+(res[0].why.length?"Erster Vorschlag: "+res[0].why.join(", ")+".":"");reply.items=res.map(x=>x.p.id)}
+  else reply.m="Dazu habe ich nichts gefunden. Versuch es mit Stichwörtern wie „süß“, „Energy“, „Snack“, „Wasser“ oder mit einem Budget wie „bis 3 €“.";
+ }
+ S.chat=[...S.chat,reply].slice(-30);save();renderFinder();
+}
+function addBundle(b){
+ if(!b)return;let added=0;
+ b.items.forEach(id=>{const p=PRODUCTS.find(x=>x.id===id);if(!p||!canSellOnline(p)||p.stock<=0)return;if((S.cart[id]||0)<p.stock){S.cart[id]=(S.cart[id]||0)+1;added++}});
+ save();updateBadge();toast(added?"✓ "+b.t+": "+added+" Artikel im Warenkorb":"Set aktuell nicht verfügbar");haptic(20);
+}
+/* --- Discover --- */
+function renderDiscover(){
+ const news=PRODUCTS.slice(-6).reverse();
+ const best=PRODUCTS.filter(p=>!p.alc&&p.stock>=15).slice(0,6);
+ const intl=PRODUCTS.filter(p=>p.cat==="intl");
+ $("#v-discover").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="home" style="width:auto;margin-bottom:12px">← Zurück</button><div class="eyebrow">Discover</div><h1 style="font-size:28px">Neu entdecken</h1></div>'+
+ '<div class="eyebrow" style="margin:18px 0 10px">Sets für jede Gelegenheit</div><div class="hscroll">'+BUNDLES.map(b=>'<div class="bundle" style="background:linear-gradient(160deg,'+b.c+'66,#0f0d15 70%)"><div class="eyebrow" style="color:#fff;opacity:.85">Set</div><h3 style="font-size:19px;margin:6px 0 4px">'+esc(b.t)+'</h3><p class="muted" style="font-size:12px;margin:0 0 12px">'+esc(b.d)+'</p><button class="btn sm" data-bundle="'+b.id+'" style="width:auto">In den Warenkorb</button></div>').join("")+'</div>'+
+ '<div class="eyebrow" style="margin:22px 0 10px">Neuheiten</div><div class="hscroll">'+news.map((p,i)=>pcard(p,i)).join("")+'</div>'+
+ '<div class="eyebrow" style="margin:22px 0 10px">Bestseller (Test)</div><div class="hscroll">'+best.map((p,i)=>pcard(p,i)).join("")+'</div>'+
+ '<div class="eyebrow" style="margin:22px 0 10px">Aus aller Welt</div><div class="hscroll">'+intl.map((p,i)=>pcard(p,i)).join("")+'</div>'+
+ '<div class="note" style="margin-top:14px">„Bestseller“ und „Neuheiten“ sind Auswahlen aus dem Testkatalog, keine echten Verkaufszahlen.</div>';
+ $$("#v-discover [data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+ $$("#v-discover [data-bundle]").forEach(b=>b.onclick=()=>addBundle(BUNDLES.find(x=>x.id===b.dataset.bundle)));
+ bindCards($("#v-discover"));
+}
+/* --- Benachrichtigungen --- */
+function openNotes(){
+ const list=(S.notes||[]);const unread=list.filter(n=>n.t>S.noteSeen).length;
+ openSheet('<div class="eyebrow">Mitteilungen</div><h2 style="font-size:22px;margin:4px 0 12px">'+(unread?unread+" neu":"Alles gelesen")+'</h2>'+(list.length?list.slice(0,25).map(n=>'<div class="row"><span style="font-size:14px">'+esc(n.m)+'</span><span class="muted" style="font-size:11px;white-space:nowrap">'+new Date(n.t).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+'</span></div>').join(""):'<p class="muted">Noch keine Mitteilungen.</p>')+'<button class="btn sm" data-close style="margin-top:14px">Schließen</button>');
+ S.noteSeen=Date.now();save();
 }
 
 
