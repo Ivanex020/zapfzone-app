@@ -330,27 +330,67 @@ function drawGrid(){
 }
 
 /* ================= CART ================= */
+
+/* Zone: nur Testwerte, vor dem Start mit echter Liefergebietsliste ersetzen */
+const ZONE_PLZ=["38100","38102","38104","38106","38108","38110","38112","38114","38116","38118","38120","38122","38124","38126"];
+const DELIVERY={fee:3.5,min:15,slots:["17:00–18:00","18:00–19:00","19:00–20:00","20:00–21:00"]};
+const PICKUP_SLOTS=["Jetzt bereit","17:00","18:00","19:00","20:00"];
+const STATUS=["Bestellt","Bestätigt","Unterwegs","Übergeben"];
 function renderCart(){
  const entries=Object.entries(S.cart).filter(([,q])=>q>0);
- $("#v-cart").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="shop" style="width:auto;margin-bottom:12px">← Shop</button><div class="eyebrow">Warenkorb</div><h1 style="font-size:28px">Deine Auswahl</h1></div>'+
- (entries.length?'<div class="card" style="margin-top:10px">'+entries.map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id);return '<div class="row"><div style="min-width:0"><b style="font-family:Space Grotesk">'+p.icon+" "+esc(p.name)+'</b><div class="muted" style="font-size:12px">'+eur(p.price)+' × '+q+'</div></div><div style="display:flex;gap:6px;align-items:center"><button class="btn sm" data-dec="'+id+'" style="width:34px;padding:0">−</button><span style="min-width:22px;text-align:center">'+q+'</span><button class="btn sm" data-inc="'+id+'" style="width:34px;padding:0">+</button></div></div>'}).join("")+
- '<div class="row" style="border-top:1px solid var(--line);margin-top:6px"><b>Summe</b><span class="price" style="font-size:20px">'+eur(cartTotal())+'</span></div></div>'+
- '<div class="note" style="margin-top:14px">Demo: Die Bestellung wird nur auf diesem Gerät gespeichert. Es gibt keine Zahlung und keine Abholung, bis Kasse und Abholsystem eingerichtet sind.</div>'+
- '<button class="btn primary" id="orderBtn" style="margin-top:14px">Bestellung bestätigen (Demo)</button>'
- :'<div class="card" style="margin-top:14px;text-align:center;padding:40px 18px"><div style="font-size:40px">🛒</div><p class="muted">Dein Warenkorb ist leer.</p><button class="btn sm" data-go="shop" style="width:auto">Zum Shop</button></div>');
- $$("#v-cart [data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
- $$("#v-cart [data-inc]").forEach(b=>b.onclick=()=>{S.cart[b.dataset.inc]=(S.cart[b.dataset.inc]||0)+1;save();updateBadge();renderCart()});
- $$("#v-cart [data-dec]").forEach(b=>b.onclick=()=>{const id=b.dataset.dec;S.cart[id]=(S.cart[id]||1)-1;if(S.cart[id]<=0)delete S.cart[id];save();updateBadge();renderCart()});
+ const hasBeer=entries.some(([id])=>PRODUCTS.find(x=>x.id===id)?.cat==="beer");
+ const sum=cartTotal();
+ const head='<div style="padding-top:6px"><button class="btn sm" data-go="shop" style="width:auto;margin-bottom:12px">← Shop</button><div class="eyebrow">Warenkorb</div><h1 style="font-size:28px">Deine Auswahl</h1></div>';
+ if(!entries.length){
+  $("#v-cart").innerHTML=head+'<div class="card" style="margin-top:14px;text-align:center;padding:40px 18px"><div style="font-size:40px">🛒</div><p class="muted">Dein Warenkorb ist leer.</p><button class="btn sm" data-go="shop" style="width:auto">Zum Shop</button></div>';
+  $$("#v-cart [data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+  return;
+ }
+ const list=entries.map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id);return '<div class="row"><div style="min-width:0"><b style="font-family:Space Grotesk">'+p.icon+" "+esc(p.name)+'</b><div class="muted" style="font-size:12px">'+eur(p.price)+' × '+q+'</div></div><div style="display:flex;gap:6px;align-items:center"><button class="btn sm" data-dec="'+id+'" style="width:34px;padding:0">−</button><span style="min-width:22px;text-align:center">'+q+'</span><button class="btn sm" data-inc="'+id+'" style="width:34px;padding:0">+</button></div></div>'}).join("");
+ const mode=S.mode||"pickup";
+ const plz=S.plz||"";
+ const inZone=ZONE_PLZ.includes(plz);
+ const fee=mode==="delivery"?DELIVERY.fee:0;
+ const minOk=mode!=="delivery"||sum>=DELIVERY.min;
+ const slots=mode==="delivery"?DELIVERY.slots:PICKUP_SLOTS;
+ $("#v-cart").innerHTML=head+
+ '<div class="card" style="margin-top:10px">'+list+'<div class="row" style="border-top:1px solid var(--line);margin-top:6px"><span>Waren</span><span>'+eur(sum)+'</span></div>'+(mode==="delivery"?'<div class="row"><span>Lieferung (Testwert)</span><span>'+eur(fee)+'</span></div>':'')+'<div class="row" style="border:0"><b>Gesamt</b><span class="price" style="font-size:20px">'+eur(sum+fee)+'</span></div></div>'+
+ '<div class="eyebrow" style="margin:18px 0 8px">Wie erhältst du deine Bestellung?</div>'+
+ '<div class="grid2"><button class="pcard" data-mode="delivery" style="padding:14px;text-align:left;'+(mode==="delivery"?"border-color:var(--p);box-shadow:0 0 18px #a855f755":"")+'"><b style="font-family:Space Grotesk">🛵 Lieferung</b><div class="muted" style="font-size:12px">Braunschweig, Testzone</div></button>'+
+ '<button class="pcard" data-mode="pickup" style="padding:14px;text-align:left;'+(mode==="pickup"?"border-color:var(--p);box-shadow:0 0 18px #a855f755":"")+'"><b style="font-family:Space Grotesk">🏪 Abholung</b><div class="muted" style="font-size:12px">Im Laden abholen</div></button></div>'+
+ (mode==="delivery"?'<div class="card" style="margin-top:12px"><div class="eyebrow" style="margin-bottom:8px">Postleitzahl</div><input class="field" id="plzIn" inputmode="numeric" maxlength="5" placeholder="z. B. 38100" value="'+esc(plz)+'"><div style="margin-top:8px;font-size:13px" class="'+(plz.length===5?(inZone?"pos":"neg"):"muted")+'">'+(plz.length<5?"Bitte PLZ eingeben.":inZone?"✓ Lieferung in deinem Gebiet möglich.":"Außerhalb der Testzone. Keine Lieferung möglich.")+'</div><p class="muted" style="font-size:12px;margin:8px 0 0">Mindestbestellwert (Test): '+eur(DELIVERY.min)+'</p></div>':'')+
+ '<div class="card" style="margin-top:12px"><div class="eyebrow" style="margin-bottom:8px">Zeitfenster</div><select class="select" id="slotIn" style="width:100%">'+slots.map(x=>'<option '+(S.slot===x?"selected":"")+'>'+x+'</option>').join("")+'</select></div>'+
+ (hasBeer?'<div class="note" style="margin-top:12px">Dein Warenkorb enthält Alkohol. Der Empfänger muss mindestens 18 Jahre alt sein und sich bei Übergabe ausweisen. Ohne Ausweis wird nicht übergeben.</div>':'')+
+ '<div class="note" style="margin-top:10px">Bezahlung bei Übergabe oder Abholung (bar oder Karte). Es gibt keine Online-Zahlung. Vor dem Start prüfen Jurist und Steuerberater Widerrufsrecht, Impressum, Datenschutz und Jugendschutz.</div>'+
+ '<button class="btn primary" id="orderBtn" style="margin-top:14px" '+((mode==="delivery"&&(!inZone||!minOk))?"disabled":"")+'>'+(mode==="delivery"?"Lieferung bestellen":"Abholung bestellen")+'</button>';
+ $("#v-cart").querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{S.cart[b.dataset.inc]=(S.cart[b.dataset.inc]||0)+1;save();updateBadge();renderCart()});
+ $("#v-cart").querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{const id=b.dataset.dec;S.cart[id]=(S.cart[id]||1)-1;if(S.cart[id]<=0)delete S.cart[id];save();updateBadge();renderCart()});
+ $("#v-cart").querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;S.slot=null;save();renderCart()});
+ const pi=$("#plzIn");if(pi)pi.oninput=()=>{S.plz=pi.value.replace(/\D/g,"").slice(0,5);save();renderCart();setTimeout(()=>{const x=$("#plzIn");if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length)}},0)};
+ $("#slotIn").onchange=e=>{S.slot=e.target.value;save()};
  const ob=$("#orderBtn");if(ob)ob.onclick=()=>{
-  const total=cartTotal();S.orders.unshift({t:Date.now(),items:{...S.cart},sum:total,status:"Demo – nicht übertragen"});
-  S.cart={};save();updateBadge();haptic(30);
-  addXP(Math.max(1,Math.floor(total)),"Demo-Bestellung");
-  toast("✓ Demo-Bestellung gespeichert");renderCart();
+  const slot=$("#slotIn").value;
+  const id="ZZ-"+uid(5);
+  const order={id,t:Date.now(),items:{...S.cart},sum:sum+fee,mode,slot,plz:mode==="delivery"?plz:"",step:0,status:"Demo"};
+  S.orders.unshift(order);S.cart={};save();updateBadge();haptic(30);
+  addXP(Math.max(1,Math.floor(sum)),"Bestellung "+id);
+  renderOrder(order.id);
  };
 }
-$("#cartBtn").addEventListener("click",()=>{haptic(8);go("cart")});
-$("#bellBtn").addEventListener("click",()=>toast("Keine neuen Mitteilungen"));
+function renderOrder(id){
+ const o=S.orders.find(x=>x.id===id);if(!o)return;
+ const pick=o.mode==="pickup";
+ const step=Math.min(o.step||0,STATUS.length-1);
+ $("#v-cart").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="profile" style="width:auto;margin-bottom:12px">← Profil</button><div class="eyebrow">Bestellung '+o.id+'</div><h1 style="font-size:26px">'+(pick?"Zum Abholen bereit":"Wird geliefert")+'</h1></div>'+
+ (pick?'<div class="card" style="margin-top:14px;text-align:center"><div class="qr">'+qrSvg("ZZ-ORDER|"+o.id)+'</div><p class="muted" style="font-size:12px;margin:0">Zeige diesen Code im Laden. Zeitfenster: '+o.slot+'.</p></div>':
+ '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:8px">Status (Demo)</div>'+STATUS.map((x,i)=>'<div class="row"><span style="'+(i<=step?"color:#fff":"color:#6b6680")+'">'+(i<=step?"●":"○")+" "+x+'</span></div>').join("")+'<p class="muted" style="font-size:12px;margin:8px 0 0">Zeitfenster: '+o.slot+' · PLZ '+esc(o.plz)+'</p></div>')+
+ '<div class="card" style="margin-top:14px"><div class="row" style="border:0"><b>Gesamt</b><span class="price">'+eur(o.sum)+'</span></div><p class="muted" style="font-size:12px;margin:6px 0 0">Bezahlung '+(pick?"bei Abholung":"bei Übergabe")+'.</p></div>'+
+ (!pick&&step<STATUS.length-1?'<button class="btn" id="nextStep" style="margin-top:14px">Nächster Status (nur Demo)</button>':'');
+ $("#v-cart").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+ const ns=$("#nextStep");if(ns)ns.onclick=()=>{o.step=Math.min(STATUS.length-1,(o.step||0)+1);save();renderOrder(id)};
+}
 
+$("#cartBtn").addEventListener("click",()=>{haptic(8);go("cart")});
 /* ================= Z-CLUB & QR ================= */
 function qrSvg(text){
  try{const q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return '<div class="muted" style="text-align:center;padding:30px">QR-Code braucht Internet (Bibliothek lädt nicht). Code: '+esc(text)+"</div>"}
