@@ -111,7 +111,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.01em}
 .sheet-body{width:100%;max-height:88svh;overflow-y:auto;background:var(--panel);border-radius:26px 26px 0 0;padding:14px 18px calc(var(--safe-b) + 22px);animation:up .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .grab{width:44px;height:5px;border-radius:9px;background:#3b3650;margin:0 auto 14px}
-.toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 150px);transform:translate(-50%,20px);opacity:0;background:#21172b;border:1px solid var(--p);padding:11px 16px;border-radius:14px;font-size:13px;z-index:60;transition:all .35s;max-width:88vw;text-align:center;pointer-events:none}
+.toast{position:fixed;left:50%;top:calc(var(--safe-t) + 62px);transform:translate(-50%,-14px);opacity:0;background:#21172b;border:1px solid var(--p);padding:11px 16px;border-radius:14px;font-size:13px;z-index:60;transition:all .35s;max-width:88vw;text-align:center;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .badge{position:absolute;top:-4px;right:-6px;min-width:18px;height:18px;border-radius:99px;background:var(--p);font:700 10px/18px "Space Grotesk",sans-serif;text-align:center;padding:0 5px}
 .note{font-size:12px;color:var(--muted);border:1px solid #fbbf2455;background:#fbbf2410;color:#fde68a;border-radius:12px;padding:10px 12px}
@@ -292,6 +292,76 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.01em}
 .spres .big{font:700 46px/1 "Space Grotesk",sans-serif;animation:pop .5s both}
 .spres p{margin:6px 0 0;color:#d6cce6;font-size:14px}
 .sum .row b{font-weight:500}
+
+/* ===== STAMMKARTE ===== */
+.skc{position:relative;border-radius:24px;padding:18px 18px 16px;overflow:hidden;isolation:isolate;background:radial-gradient(90% 70% at 100% 0%,#6d28d955,transparent 60%),radial-gradient(70% 60% at 0% 100%,#a855f722,transparent 60%),linear-gradient(160deg,#15101f,#060508 55%,#100a19);border:1px solid #a855f766;box-shadow:0 24px 60px #000c,inset 0 1px 0 #ffffff1a;text-align:left}
+.skc::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,#ffffff06 0 1px,transparent 1px 10px);pointer-events:none}
+.skc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}
+.skc-logo{height:30px;width:auto;max-width:none}
+.skc-no{font:700 11px "Space Grotesk",sans-serif;letter-spacing:.12em;color:#b9a9d6;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.skc-st{padding:3px 8px;border-radius:99px;border:1px solid #a855f777;color:#e9d5ff;letter-spacing:.05em;font-size:10.5px}
+.skc-st.done{background:#A855F7;border-color:#A855F7;color:#fff}
+.skc-title{font:700 min(28px,7.2vw)/1.05 "Space Grotesk",sans-serif;letter-spacing:.16em;margin:18px 0 6px}
+.skc-sub{margin:0;color:#d6cce6;font-size:13px}
+.skgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 16px}
+.sks{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;border:1.5px dashed #ffffff2e;background:#ffffff04;transition:border-color .3s,box-shadow .4s}
+.sks .skn{font:700 12px "Space Grotesk",sans-serif;color:#5f5873}
+.sks.last{border-color:#a855f799;background:radial-gradient(circle,#a855f722,transparent 70%)}
+.skr{color:#c084fc;display:grid;place-items:center}
+.sks.on{border:1.5px solid #A855F7;background:radial-gradient(circle at 50% 40%,#2c1748,#0a0810 75%);box-shadow:0 0 0 3px #a855f71a,0 0 16px #a855f766,inset 0 0 12px #a855f733}
+.sks.on img{position:absolute;left:50%;top:50%;height:62%;width:auto;max-width:none;transform:translate(-50%,-50%)}
+.sks.just{animation:press .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes press{0%{transform:scale(1.35)}55%{transform:scale(.9)}100%{transform:scale(1)}}
+.skburst{position:absolute;inset:-6px;border-radius:50%;border:2px solid #d8b4fe;animation:burst .7s ease-out forwards;pointer-events:none}
+@keyframes burst{from{opacity:1;transform:scale(.8)}to{opacity:0;transform:scale(1.7)}}
+.skc.full{border-color:#c084fc;box-shadow:0 24px 60px #000c,0 0 40px #a855f755,inset 0 1px 0 #ffffff22}
+.skc.full .sks.on{box-shadow:0 0 0 3px #a855f733,0 0 20px #a855f799,inset 0 0 14px #a855f744}
+.skc.sweep::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff40 50%,transparent 70%);transform:translateX(-100%);animation:sweep 1.1s ease forwards;pointer-events:none}
+@keyframes sweep{to{transform:translateX(100%)}}
+.skc.skm .sks.on{animation:litIn .5s cubic-bezier(.2,1.3,.4,1) var(--d) both}
+@keyframes litIn{from{opacity:0;transform:scale(.3)}}
+.skc-prog{display:flex;align-items:center;gap:14px}
+.skc-count{font:700 34px/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.skc-count span{font-size:16px;color:#9d97ab}
+.skc-count b{display:inline-block}
+.skc-count.bump b{animation:press .5s}
+.skc-line{flex:1;position:relative;height:2px;background:#2f2940;border-radius:2px;margin-right:6px}
+.skc-line i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#7e22ce,#c084fc);box-shadow:0 0 8px #a855f7;border-radius:2px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.skc-drop{position:absolute;top:-8px;width:11px;transform:translateX(-50%);transition:left .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px #a855f7)}
+.skc-foot{display:flex;justify-content:space-between;gap:6px 12px;margin-top:14px;font-size:12px;color:#b9a9d6;flex-wrap:wrap}
+.skc-rw b{color:#fff;font-weight:500}
+.skc.skm{padding:14px;box-shadow:none}
+.skc.skm .skc-title{font-size:17px;margin-top:10px}
+.skc.skm .skc-sub{font-size:12px}
+.skc.skm .skgrid{gap:7px;margin:12px 0 2px}
+.skc.skm .skc-logo{height:22px}
+.skdemo{width:100%;margin-top:12px;min-height:46px;border-radius:14px;border:1.5px dashed #fbbf2499;background:#fbbf240d;color:#fde68a;font:700 12.5px "Space Grotesk",sans-serif;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;transition:transform .15s}
+.skdemo:active{transform:scale(.97)}
+.skdemo.sm{min-height:36px;font-size:11px}
+.skdemo-tag{font-size:10px;padding:2px 7px;border-radius:6px;background:#fbbf24;color:#1a1300;letter-spacing:.1em}
+.skdemo-note{font-size:11.5px;color:#a8a29e;text-align:center;margin:6px 0 0}
+.skfly{position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:auto;max-width:none}
+.skdone{position:fixed;inset:0;z-index:58;background:radial-gradient(circle at 50% 30%,#3b1666f0,#050407f5 65%);display:grid;place-items:center;padding:calc(var(--safe-t) + 24px) 18px calc(var(--safe-b) + 24px);overflow-y:auto;animation:fade .3s}
+.skdone-in{width:100%;max-width:400px;text-align:center;position:relative;animation:up .5s cubic-bezier(.2,.8,.2,1)}
+.skdone-glow{position:absolute;left:50%;top:90px;width:360px;height:360px;transform:translate(-50%,-50%);background:radial-gradient(circle,#a855f766,transparent 65%);filter:blur(10px);z-index:-1}
+.skdone-h{font-size:30px;margin:24px 0 6px}
+.skdone-p{color:#e9d5ff;margin:0 0 14px}
+.skdone-rw{display:flex;gap:14px;align-items:center;text-align:left;border:1px solid #a855f788;border-radius:18px;padding:14px;background:#a855f714}
+.skdone-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#A855F7;flex:0 0 46px}
+.skdone-rw b{font:700 17px "Space Grotesk",sans-serif}
+.skdone-note{font-size:12px;color:#fde68a;margin-top:2px}
+.skdone-sim{font-size:12px;color:var(--muted);margin:12px 0 16px}
+.cstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.cstat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:left}
+.cstat .k{font:700 19px "Space Grotesk",sans-serif;display:block;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cstat .s{font-size:11px;color:var(--muted)}
+.seg{display:flex;background:#0c0a11;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;margin:4px 0 6px}
+.seg button{flex:1;min-height:34px;border-radius:9px;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--panel2);color:#fff;box-shadow:inset 0 0 0 1px #a855f766}
+.nrow{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.nrow:last-child{border-bottom:0}
+.nrow .ni{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;background:#a855f71a;border:1px solid #a855f755;color:#d8b4fe}
+.nrow .ni img{height:24px;width:auto}
 </style>
 </head>
 <body>
@@ -322,6 +392,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.01em}
     <section class="view" id="v-club" hidden></section>
     <section class="view" id="v-activities" hidden></section>
     <section class="view" id="v-challenge" hidden></section>
+    <section class="view" id="v-stamps" hidden></section>
     <section class="view" id="v-profile" hidden></section>
     <section class="view" id="v-cart" hidden></section>
     <section class="view" id="v-loc" hidden></section>
@@ -406,7 +477,7 @@ const PRODUCTS=[
 ];
 const CATS=[["all","Alle"],["energy","Energy"],["soft","Softdrinks"],["water","Wasser"],["beer","Bier & Biermix"],["sweet","Süßigkeiten"],["choco","Schokolade"],["snack","Snacks"],["chips","Chips"],["intl","International"],["eis","Eis"],["other","Weitere"]];
 const LEVELS=[{xp:0,name:"STARTER"},{xp:100,name:"REGULAR"},{xp:300,name:"INSIDER"},{xp:700,name:"VIP"},{xp:1500,name:"LEGEND"}];
-const REWARDS=[{lv:1,t:"Gratis-Stempel (Demo)"},{lv:2,t:"10 % Rabatt (Demo)"},{lv:3,t:"Gratis Getränk (Demo)"},{lv:4,t:"VIP-Tasting (Demo)"},{lv:5,t:"Legend-Paket (Demo)"}];
+const REWARDS=[{lv:1,t:"Willkommens-Bonus (Demo)"},{lv:2,t:"10 % Rabatt (Demo)"},{lv:3,t:"Gratis Getränk (Demo)"},{lv:4,t:"VIP-Tasting (Demo)"},{lv:5,t:"Legend-Paket (Demo)"}];
 const BANNERS=[
  {t:"Stempel-Bonus",p:"Doppelte Stempel an ausgewählten Tagen. Beispiel.",g:"linear-gradient(150deg,#4c1d95,#09080D 70%)"},
  {t:"Neu im Sortiment",p:"Ein frisches Getränk kommt bald. Bald mehr dazu.",g:"linear-gradient(150deg,#6d28d9,#09080D 70%)"},
@@ -512,16 +583,16 @@ function cartTotal(){return Object.entries(S.cart).reduce((a,[id,q])=>{const p=P
 function addXP(n,reason,notify=true){
  const before=levelOf(S.xp);
  S.xp+=n;
- S.history.unshift({t:Date.now(),d:"+"+n+" XP",r:reason,k:"in"});
+ S.history.unshift({t:Date.now(),d:"+"+n+" Z-Points",r:reason,k:"in"});
  const after=levelOf(S.xp);
  save();
- if(notify&&S.notif.xp)toast("+"+n+" XP · "+reason);
+ if(notify&&S.notif.xp)toast("+"+n+" Z-Points · "+reason);
  if(after>before){haptic(40);if(S.notif.lvl)setTimeout(()=>toast("🏆 Level "+(after+1)+": "+LEVELS[after].name),900)}
 }
-function spend(n,reason){S.xp=Math.max(0,S.xp-n);S.history.unshift({t:Date.now(),d:"-"+n+" XP",r:reason,k:"out"});save()}
+function spend(n,reason){S.xp=Math.max(0,S.xp-n);S.history.unshift({t:Date.now(),d:"-"+n+" Z-Points",r:reason,k:"out"});save()}
 
 /* ================= Navigation ================= */
-const VIEWS=["home","shop","club","activities","profile","cart","loc","admin","spin","news","quiz","ach","friends","events","feedback","discover","challenge"];
+const VIEWS=["home","shop","club","activities","profile","cart","loc","admin","spin","news","quiz","ach","friends","events","feedback","discover","challenge","stamps"];
 const MAIN=["home","shop","club","activities","profile"];
 let cur="home",lastTab="home";
 function go(v){
@@ -538,7 +609,7 @@ function go(v){
  const el=$("#v-"+v);if(el){el.scrollTop=0}
 }
 $$(".tab").forEach(t=>t.addEventListener("click",()=>{haptic(8);go(t.dataset.go)}));
-function render(v){({home:renderHome,shop:renderShop,club:renderClub,activities:renderActivities,challenge:renderChallenge,profile:renderProfile,cart:renderCart,loc:renderLoc,admin:renderAdmin,spin:renderSpin,news:renderNews,quiz:renderQuiz,ach:renderAch,friends:renderFriends,events:renderEvents,feedback:renderFeedback,discover:renderDiscover})[v]?.()}
+function render(v){({home:renderHome,shop:renderShop,club:renderClub,activities:renderActivities,challenge:renderChallenge,stamps:renderStamps,profile:renderProfile,cart:renderCart,loc:renderLoc,admin:renderAdmin,spin:renderSpin,news:renderNews,quiz:renderQuiz,ach:renderAch,friends:renderFriends,events:renderEvents,feedback:renderFeedback,discover:renderDiscover})[v]?.()}
 
 /* ================= Splash & Onboarding ================= */
 function start(){
@@ -607,7 +678,7 @@ function renderHome(){
  '<div style="padding-top:6px"><div class="eyebrow">'+t("hi")+'</div><h1 style="font-size:30px">'+esc(S.name||"du")+' 👋</h1><p class="muted" style="margin:4px 0 16px">'+t("home_q")+'</p></div>'+
  '<div class="banner" id="banner" style="background:'+BANNERS[bIdx].g+'"><div class="eyebrow" style="position:relative;color:#e9d5ff">Angebot</div><h2 id="bT">'+BANNERS[bIdx].t+'</h2><p id="bP">'+BANNERS[bIdx].p+'</p></div>'+
  '<div class="dots">'+BANNERS.map((_,i)=>'<i class="'+(i===bIdx?"on":"")+'" data-b="'+i+'"></i>').join("")+'</div>'+
- '<div class="card" style="margin:18px 0;padding:16px"><div class="row" style="border:0;padding:0"><div><div class="eyebrow">Z-Club</div><div class="lvl">'+LEVELS[l].name+'</div></div><div style="text-align:right"><div class="price" style="font-size:20px">'+S.xp+' XP</div><div class="muted" style="font-size:12px">'+(next?(next.xp-S.xp)+" bis "+next.name:"Höchstes Level")+'</div></div></div><div class="xpbar" style="margin-top:12px"><div class="xpfill" id="xpF" style="width:0"></div></div><button class="btn sm" style="margin-top:14px" data-go="club">Zu meinem QR-Code</button></div>'+
+ '<div class="card" style="margin:18px 0;padding:16px"><div class="row" style="border:0;padding:0"><div><div class="eyebrow">Z-Club</div><div class="lvl">'+LEVELS[l].name+'</div></div><div style="text-align:right"><div class="price" style="font-size:20px">'+S.xp+' Z-Points</div><div class="muted" style="font-size:12px">'+(next?(next.xp-S.xp)+" bis "+next.name:"Höchstes Level")+'</div></div></div><div class="xpbar" style="margin-top:12px"><div class="xpfill" id="xpF" style="width:0"></div></div><div class="row" style="border:0;padding:12px 0 0"><span class="muted" style="font-size:13px">'+esc(skt("title").charAt(0)+skt("title").slice(1).toLowerCase())+'</span><b style="font-family:Space Grotesk,sans-serif">'+skS().cur.stamps.length+'/10</b></div><button class="btn sm" style="margin-top:12px" data-go="club">Zum Z-Club</button></div>'+
  '<div class="eyebrow" style="margin:6px 0 10px">'+t("home_quick")+'</div>'+
  '<div class="card" style="padding:14px"><div class="muted" style="font-size:13px;margin-bottom:10px">Stimmung wählen – wir schlagen etwas vor</div><div class="chips" style="padding:0">'+
  [["light","🍋 Frisch"],["energy","⚡ Energie"],["snack","🥨 Herzhaft"],["sweet","🍬 Süß"]].map(([k,t])=>'<button class="chip '+(mood===k?"on":"")+'" data-mood="'+k+'">'+t+'</button>').join("")+'</div><div id="moodRes" style="margin-top:10px"></div></div>'+
@@ -726,8 +797,8 @@ function renderCart(){
   const order={id,t:Date.now(),items:{...S.cart},sum:total,fee,mode,slot:S.slot||slots[0],plz:mode==="lieferung"?plz:"",addr:mode==="versand"?{...S.addr}:null,step:0,payment:"ausstehend"};
   api.create(order);
   S.cart={};save();updateBadge();haptic(30);
-  stampAdd(1);
   renderOrder(id);
+  setTimeout(()=>stampAdd(1,"order",id),300);
  };
 }
 function renderOrder(id){
@@ -750,18 +821,35 @@ $("#bellBtn").addEventListener("click",()=>openNotes());
 function qrSvg(text){
  try{const q=qrcode(0,"M");q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return '<div class="muted" style="text-align:center;padding:30px">QR-Code braucht Internet (Bibliothek lädt nicht). Code: '+esc(text)+"</div>"}
 }
+let clubTab="points";
 function renderClub(){
  const l=levelOf(S.xp),next=LEVELS[l+1],base=LEVELS[l].xp,pct=next?Math.min(100,(S.xp-base)/(next.xp-base)*100):100;
- const payload="ZZ|"+S.memberId+"|"+S.name;
+ const sk=skS(),n=sk.cur.stamps.length,payload="ZZ|"+S.memberId+"|"+S.name;
+ const nextLv=REWARDS.find(r=>r.lv===l+2);
+ const stLog=[...sk.cur.stamps.map(x=>({...x,no:sk.cur.no})),...sk.done.flatMap(d=>(d.stamps||[]).map(x=>({...x,no:d.no})))].filter(x=>x.t).sort((a,b)=>b.t-a.t).slice(0,10);
+ const hist=clubTab==="points"
+  ?(S.history.length?S.history.slice(0,12).map(h=>'<div class="row"><div><b style="font-size:14px">'+esc(h.r)+'</b><div class="muted" style="font-size:11px">'+new Date(h.t).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+'</div></div><span class="'+(h.k==="in"?"pos":"neg")+'">'+h.d+"</span></div>").join(""):'<p class="muted">Noch keine Buchungen.</p>')
+  :(stLog.length?stLog.map(x=>'<div class="row"><div><b style="font-size:14px">'+esc(skSrc(x))+'</b><div class="muted" style="font-size:11px">'+esc(skt("card"))+' #'+String(x.no).padStart(2,"0")+' · '+skDate(x.t)+'</div></div><span class="pos">+1</span></div>').join(""):'<p class="muted">'+esc(skt("empty"))+'</p>')+'<button class="btn sm" data-go="stamps" style="margin-top:10px">'+esc(skt("open"))+'</button>';
  $("#v-club").innerHTML=
  '<div style="padding-top:6px"><div class="eyebrow">Z-Club</div><h1 style="font-size:28px">Hallo '+esc(S.name||"")+'</h1></div>'+
- '<div class="card" style="margin-top:14px;text-align:center"><div class="eyebrow">Mitgliedsnummer</div><div style="font:700 20px Space Grotesk,sans-serif;letter-spacing:.12em;margin:4px 0 4px">'+S.memberId+'</div><div class="qr">'+qrSvg(payload)+'</div><p class="muted" style="font-size:12px;margin:0">Zeige diesen Code an der Kasse. Der Code wird auf dem Gerät erzeugt. Echte Prüfung erfolgt später über einen Server.</p></div>'+
- '<div class="card" style="margin-top:14px"><div class="row" style="border:0;padding:0"><div><div class="eyebrow">Level '+(l+1)+'</div><div class="lvl">'+LEVELS[l].name+'</div></div><div style="text-align:right"><div class="price" style="font-size:20px">'+S.xp+' XP</div><div class="muted" style="font-size:12px">'+(next?(next.xp-S.xp)+" bis "+next.name:"Max. Level")+'</div></div></div><div class="xpbar" style="margin-top:12px"><div class="xpfill" id="xpC" style="width:0"></div></div>'+
- '<div class="grid2" style="margin-top:14px">'+REWARDS.map(r=>'<div class="rew '+(l+1>=r.lv?"on":"")+'">'+(l+1>=r.lv?"✓ ":"🔒 ")+r.t+"</div>").join("")+'</div></div>'+
- '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">Verlauf</div>'+(S.history.length?S.history.slice(0,12).map(h=>'<div class="row"><div><b style="font-size:14px">'+esc(h.r)+'</b><div class="muted" style="font-size:11px">'+new Date(h.t).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+'</div></div><span class="'+(h.k==="in"?"pos":"neg")+'">'+h.d+"</span></div>").join(""):'<p class="muted">Noch keine Buchungen.</p>')+'</div>'+
- '<div class="card" style="margin-top:14px;text-align:center"><div class="eyebrow">Aktivitäten</div><p class="muted" style="margin:6px 0 12px">Glücksrad, Tageschallenge, Quiz und Missionen bringen dir XP.</p><button class="btn primary" data-go="activities">Zu den Aktivitäten</button></div>';
+ '<div class="cstats"><div class="cstat"><span class="s">Z-Points</span><span class="k">'+S.xp+'</span></div><div class="cstat"><span class="s">Level '+(l+1)+'</span><span class="k">'+LEVELS[l].name+'</span></div><button class="cstat" data-go="stamps"><span class="s">'+esc(skt("title").charAt(0)+skt("title").slice(1).toLowerCase())+'</span><span class="k">'+n+'/10</span></button></div>'+
+ skBlockHTML()+
+ '<button class="btn sm" data-go="stamps" style="margin-top:10px;width:100%">'+esc(skt("open"))+'</button>'+
+ '<div class="sec"><h2>'+esc(skt("next"))+'</h2></div>'+
+ '<div class="card" style="padding:4px 16px">'+
+  '<div class="nrow"><span class="ni"><img alt="" src="'+DROP_IMG+'"></span><div style="flex:1"><b style="font-size:14px">'+esc(skReward())+'</b><div class="muted" style="font-size:12px">'+esc(n>=SK_MAX?skt("left0"):skt("left",{n:SK_MAX-n}))+' · '+esc(skt("rewardNote"))+'</div></div></div>'+
+  '<div class="nrow"><span class="ni">'+ICON("club",20)+'</span><div style="flex:1"><b style="font-size:14px">'+(next?next.name+(nextLv?" · "+esc(nextLv.t):""):"Höchstes Level erreicht")+'</b><div class="muted" style="font-size:12px">'+(next?"Noch "+(next.xp-S.xp)+" Z-Points":"Alle Vorteile frei")+'</div></div></div>'+
+ '</div>'+
+ '<div class="card" style="margin-top:14px"><div class="row" style="border:0;padding:0"><div><div class="eyebrow">Level '+(l+1)+'</div><div class="lvl">'+LEVELS[l].name+'</div></div><div style="text-align:right"><div class="price" style="font-size:20px">'+S.xp+' Z-Points</div><div class="muted" style="font-size:12px">'+(next?(next.xp-S.xp)+" bis "+next.name:"Max. Level")+'</div></div></div><div class="xpbar" style="margin-top:12px"><div class="xpfill" id="xpC" style="width:0"></div></div>'+
+ '<div class="eyebrow" style="margin:16px 0 8px">Verfügbare Vorteile</div><div class="grid2">'+REWARDS.map(r=>'<div class="rew '+(l+1>=r.lv?"on":"")+'">'+(l+1>=r.lv?"✓ ":"🔒 ")+r.t+"</div>").join("")+'</div></div>'+
+ '<div class="card" style="margin-top:14px;text-align:center"><div class="eyebrow">Mitgliedskarte</div><div style="font:700 20px Space Grotesk,sans-serif;letter-spacing:.12em;margin:4px 0 4px">'+S.memberId+'</div><div class="qr">'+qrSvg(payload)+'</div><p class="muted" style="font-size:12px;margin:0">Zeige diesen Code an der Kasse. Der Code wird auf dem Gerät erzeugt. Echte Prüfung erfolgt später über einen Server.</p></div>'+
+ '<div class="sec"><h2>Treue-Verlauf</h2></div>'+
+ '<div class="card"><div class="seg" role="tablist"><button class="'+(clubTab==="points"?"on":"")+'" data-ctab="points" role="tab" aria-selected="'+(clubTab==="points")+'">Z-Points</button><button class="'+(clubTab==="stamps"?"on":"")+'" data-ctab="stamps" role="tab" aria-selected="'+(clubTab==="stamps")+'">'+esc(skt("history"))+'</button></div>'+hist+'</div>'+
+ '<div class="card" style="margin-top:14px;text-align:center"><div class="eyebrow">Aktivitäten</div><p class="muted" style="margin:6px 0 12px">Glücksrad, Z-REACTION und Quiz haben eigene Punkte. Z-Points gibt es für Quiz, Missionen und Freunde.</p><button class="btn primary" data-go="activities">Zu den Aktivitäten</button></div>'+
+ '<div class="note" style="margin-top:12px">Demo: Z-Points, Stempel und Verlauf liegen nur in diesem Browser.</div>';
  requestAnimationFrame(()=>{const f=$("#xpC");if(f)f.style.width=pct+"%"});
- $$("#v-club [data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+ bindGo($("#v-club"));skBind($("#v-club"));
+ $$("#v-club [data-ctab]").forEach(b=>b.onclick=()=>{clubTab=b.dataset.ctab;const sc=$("#v-club").scrollTop;renderClub();$("#v-club").scrollTop=sc});
 }
 
 /* (Angebote-Seite ersetzt durch Aktivitäten, siehe unten) */
@@ -784,9 +872,9 @@ function renderProfile(){
  '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">Favoriten</div>'+(S.favs.length?S.favs.map(id=>PRODUCTS.find(x=>x.id===id)).filter(Boolean).map(p=>'<div class="row" data-open="'+p.id+'" style="cursor:pointer"><span>'+p.icon+' '+esc(p.name)+'</span><span class="price">'+eur(p.price)+'</span></div>').join(''):'<p class="muted" style="margin:0;font-size:14px">Noch keine Favoriten. Tippe auf das Herz.</p>')+'</div><div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:8px">'+t("profile_lang")+'</div><div class="chips" style="padding:0;flex-wrap:wrap;overflow:visible">'+[["de","Deutsch"],["en","English"],["ua","Українська"],["ru","Русский"],["pl","Polski"],["tr","Türkçe"]].map(([c,n])=>'<button class="chip '+(S.lang===c?"on":"")+'" data-lang-btn="'+c+'">'+n+'</button>').join("")+'</div></div>'+
  '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:4px">Bestellungen</div>'+(S.orders.length?S.orders.slice(0,5).map(o=>'<div class="row"><span>'+new Date(o.t).toLocaleDateString("de-DE")+'</span><span class="price">'+eur(o.sum)+'</span></div>').join(""):'<p class="muted" style="font-size:14px">Noch keine Demo-Bestellungen.</p>')+'</div>'+
  '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:4px">Benachrichtigungen</div>'+
- [["promo","Neue Aktionen"],["newp","Neue Produkte"],["xp","XP-Gutschriften"],["lvl","Level-Aufstieg"]].map(([k,t])=>'<div class="row"><span>'+t+'</span><button class="toggle '+(n[k]?"on":"")+'" data-n="'+k+'" aria-label="'+t+'"></button></div>').join("")+'</div>'+
+ [["promo","Neue Aktionen"],["newp","Neue Produkte"],["xp","Z-Points-Gutschriften"],["lvl","Level-Aufstieg"]].map(([k,t])=>'<div class="row"><span>'+t+'</span><button class="toggle '+(n[k]?"on":"")+'" data-n="'+k+'" aria-label="'+t+'"></button></div>').join("")+'</div>'+
  '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">Datenschutz</div><p class="muted" style="font-size:13px;margin:0 0 10px">Deine Daten liegen nur auf diesem Gerät (Demo). Beim echten Start mit Server gilt die DSGVO: Auskunft, Berichtigung und Löschung.</p><button class="btn sm" id="delAcc" style="color:#fca5a5">Konto & Daten löschen</button></div>'+
- '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">Demo-Werkzeuge</div><p class="muted" style="font-size:13px;margin:0 0 10px">Nur zum Testen der Demo. Im echten Betrieb gibt es diese Knöpfe nicht.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn sm" data-reset="wheel">Glücksrad heute zurücksetzen</button><button class="btn sm" data-reset="ch">Tageschallenge zurücksetzen</button><button class="btn sm" data-reset="quiz">Quiz-Wertung zurücksetzen</button><button class="btn sm" data-reset="ms">Z-Missionen zurücksetzen</button></div></div>'+
+ '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">Demo-Werkzeuge</div><p class="muted" style="font-size:13px;margin:0 0 10px">Nur zum Testen der Demo. Im echten Betrieb gibt es diese Knöpfe nicht.</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn sm" data-reset="wheel">Glücksrad heute zurücksetzen</button><button class="btn sm" data-reset="ch">Tageschallenge zurücksetzen</button><button class="btn sm" data-reset="quiz">Quiz-Wertung zurücksetzen</button><button class="btn sm" data-reset="ms">Z-Missionen zurücksetzen</button><button class="btn sm" data-reset="sk">'+esc(skt("reset"))+'</button></div></div>'+
  '<button class="btn" id="logout" style="margin-top:14px">Abmelden</button>'+
  '<button class="btn" id="adminOpen" style="margin-top:10px;opacity:.7">Mitarbeiter-Bereich (Demo)</button>';
  $("#pSave").onclick=()=>{const v=$("#pName").value.trim();if(v.length<2){toast("Name zu kurz");return}S.name=v;S.bday=$("#pBday").value||null;save();toast("Gespeichert");renderProfile()};
@@ -794,7 +882,7 @@ function renderProfile(){
  $$("#v-profile [data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
  $$("#v-profile [data-lang-btn]").forEach(b=>b.onclick=()=>setLang(b.dataset.langBtn));
  bindCards($("#v-profile"));
- $$("#v-profile [data-reset]").forEach(b=>b.onclick=()=>{const k=b.dataset.reset;if(k==="wheel")delete S.wheel;if(k==="ch")delete S.ch;if(k==="quiz")delete S.quizDay;if(k==="ms")delete S.ms;save();toast("Zurückgesetzt (Demo): "+b.textContent.replace(" zurücksetzen",""))});
+ $$("#v-profile [data-reset]").forEach(b=>b.onclick=()=>{const k=b.dataset.reset;if(k==="sk"){if(!confirm(skt("resetQ")))return;delete S.sk;S.stampsTotal=0;save();toast(skt("resetOk"));return}if(k==="wheel")delete S.wheel;if(k==="ch")delete S.ch;if(k==="quiz")delete S.quizDay;if(k==="ms")delete S.ms;save();toast("Zurückgesetzt (Demo): "+b.textContent.replace(" zurücksetzen",""))});
  $("#logout").onclick=()=>{S.onboarded=false;save();location.reload()};
  $("#delAcc").onclick=()=>{if(confirm("Konto und alle Demo-Daten auf diesem Gerät löschen?")){localStorage.removeItem(KEY);location.reload()}};
  $("#adminOpen").onclick=()=>{const p=prompt("Mitarbeiter-PIN (Demo)");if(p===ADMIN_PIN)go("admin");else if(p!==null)toast("Falsche PIN")};
@@ -804,7 +892,7 @@ function renderProfile(){
 function renderAdmin(){
  $("#v-admin").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="profile" style="width:auto;margin-bottom:12px">← Profil</button><div class="eyebrow">Mitarbeiter</div><h1 style="font-size:26px">XP gutschreiben</h1></div>'+
  '<div class="note" style="margin-top:12px">Demo: Diese Funktion läuft nur auf diesem Gerät. Echte Gutschriften müssen über einen Server laufen, der jeden QR-Code einmalig prüft.</div>'+
- '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:8px">QR-Inhalt scannen</div><input class="field" id="aCode" placeholder="ZZ|ZZ-XXXXXX|Name"><div class="grid2" style="margin-top:10px"><input class="field" id="aXP" type="number" min="1" max="200" value="10" placeholder="XP"><button class="btn primary" id="aGo">Gutschreiben</button></div></div>'+
+ '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:8px">QR-Inhalt scannen</div><input class="field" id="aCode" placeholder="ZZ|ZZ-XXXXXX|Name"><div class="grid2" style="margin-top:10px"><input class="field" id="aXP" type="number" min="1" max="200" value="10" placeholder="Z-Points"><button class="btn primary" id="aGo">Gutschreiben</button></div></div>'+
  '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">Letzte Buchungen (dieses Gerät)</div>'+(S.history.filter(h=>h.k==="in").slice(0,8).map(h=>'<div class="row"><span>'+esc(h.r)+'</span><span class="pos">'+h.d+"</span></div>").join("")||'<p class="muted">Keine.</p>')+'</div>';
  $("#aGo").onclick=()=>{
   const code=$("#aCode").value.trim();const xp=Math.min(200,Math.max(1,+$("#aXP").value||0));
@@ -812,9 +900,9 @@ function renderAdmin(){
   if(parts.length<3||parts[0]!=="ZZ"||!/^ZZ-[A-Z0-9]{6}$/.test(parts[1])){toast("Ungültiger QR-Inhalt");return}
   const token=code;
   if(S.usedTokens.includes(token)){toast("Dieser Code wurde schon verwendet");return}
-  S.usedTokens.push(token);S.history.unshift({t:Date.now(),d:"+"+xp+" XP",r:"Kassenbon (Demo) "+parts[1],k:"in"});
+  S.usedTokens.push(token);S.history.unshift({t:Date.now(),d:"+"+xp+" Z-Points",r:"Kassenbon (Demo) "+parts[1],k:"in"});
   if(parts[1]===S.memberId){S.xp+=xp}
-  save();haptic(24);toast("✓ "+xp+" XP gutgeschrieben (Demo)");renderAdmin();
+  save();haptic(24);toast("✓ "+xp+" Z-Points gutgeschrieben (Demo)");renderAdmin();
  };
 }
 
@@ -831,11 +919,7 @@ function dailyCheck(){
  const now=new Date();const md=String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
  if(S.bday&&S.bday.slice(5)===md&&S.bdayYear!==now.getFullYear()){S.bdayYear=now.getFullYear();save();addXP(50,"Geburtstags-Bonus 🎂")}
 }
-function stampAdd(n=1){
- S.stamps=(S.stamps||0)+n;S.stampsTotal=(S.stampsTotal||0)+n;
- if(S.stamps>=10){S.stamps-=10;S.coupons=[...(S.coupons||[]),"Gratis-Getränk (Demo)"];toast("🎉 Stammkarte voll · Gutschein (Demo)")}
- save();
-}
+function stampAdd(n=1,src="order",ref){for(let i=0;i<n;i++)skCollect(src,ref)}
 function confetti(n=40){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const cols=["#A855F7","#e9d5ff","#fbbf24","#ffffff","#6d28d9"];
@@ -856,7 +940,7 @@ function renderAch(){
  const got=ACH.filter(a=>a.ok()).length;
  $("#v-ach").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="back" style="width:auto;margin-bottom:12px">← Zurück</button><div class="eyebrow">Erfolge</div><h1 style="font-size:28px">'+got+' / '+ACH.length+' freigeschaltet</h1></div>'+
  '<div class="card" style="margin-top:14px">'+ACH.map(a=>{const on=a.ok();return '<div class="ach '+(on?"on":"off")+'"><div class="ic">'+a.ic+'</div><div style="flex:1"><b style="font-family:Space Grotesk,sans-serif">'+a.t+'</b><div class="muted" style="font-size:12px">'+a.d+'</div></div><span>'+(on?"✓":"🔒")+'</span></div>'}).join("")+'</div>'+
- '<div class="eyebrow" style="margin:22px 0 8px">Gutscheine (Demo)</div><div class="card">'+((S.coupons&&S.coupons.length)?S.coupons.map(c=>'<div class="row"><span>🎟️ '+esc(c)+'</span><button class="btn sm" data-use="'+esc(c)+'" style="width:auto">Einlösen</button></div>').join(""):'<p class="muted" style="margin:0">Noch keine. Sammle 10 Stempel bei Bestellungen oder im Glücksrad.</p>')+'</div>'+
+ '<div class="eyebrow" style="margin:22px 0 8px">Gutscheine (Demo)</div><div class="card">'+((S.coupons&&S.coupons.length)?S.coupons.map(c=>'<div class="row"><span>🎟️ '+esc(c)+'</span><button class="btn sm" data-use="'+esc(c)+'" style="width:auto">Einlösen</button></div>').join(""):'<p class="muted" style="margin:0">Noch keine. Gutscheine gibt es über die Freunde-Stufen.</p>')+'</div>'+
  '<div class="note" style="margin-top:12px">Gutscheine sind Demo-Beispiele und werden nur auf diesem Gerät eingelöst.</div>';
  $$("#v-ach [data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
  $$("#v-ach [data-use]").forEach(b=>b.onclick=()=>{S.coupons=S.coupons.filter(c=>c!==b.dataset.use);save();toast("✓ Eingelöst (Demo)");renderAch()});
@@ -876,8 +960,8 @@ function renderNews(){
 }
 /* --- Freunde einladen (Empfehlungsprogramm, Demo) --- */
 const TIERS=[
- {n:1,t:"25 XP",x:25},
- {n:3,t:"100 XP + 1 Stempel",x:100,s:1},
+ {n:1,t:"25 Z-Points",x:25},
+ {n:3,t:"100 Z-Points",x:100},
  {n:5,t:"Gratis-Getränk (Demo)",c:"Gratis-Getränk (Demo)"},
  {n:10,t:"VIP-Tasting (Demo)",c:"VIP-Tasting (Demo)"}
 ];
@@ -1007,7 +1091,7 @@ function bindGo(root){root.querySelectorAll("[data-go]").forEach(b=>b.addEventLi
 /* ---------- Z-Missionen (wöchentlich) ---------- */
 const MISSIONS=[
  {id:"m_finder",t:"Frag Z-FINDER dreimal",k:"finder",n:3,x:30,go:"finder"},
- {id:"m_game",t:"Spiel zwei Runden Tropf-Spiel",k:"game",n:2,x:25,go:"challenge"},
+ {id:"m_game",t:"Spiel zwei Runden Z-REACTION",k:"game",n:2,x:25,go:"challenge"},
  {id:"m_cart",t:"Leg drei Artikel in den Warenkorb",k:"cart",n:3,x:20,go:"shop"},
  {id:"m_fav",t:"Speicher zwei Favoriten",k:"fav",n:2,x:15,go:"shop"},
  {id:"m_quiz",t:"Schließ das Tagesquiz ab",k:"quiz",n:1,x:20,go:"quiz"},
@@ -1018,8 +1102,8 @@ function missionsS(){const wk=weekKey();if(!S.ms||S.ms.wk!==wk)S.ms={wk,c:{},cla
 function bump(k,n=1){const m=missionsS();m.c[k]=(m.c[k]||0)+n;save()}
 function missionRow(m){
  const ms=missionsS(),have=Math.min(m.n,ms.c[m.k]||0),claimed=ms.claimed.includes(m.id),ready=have>=m.n&&!claimed;
- const btn=claimed?'<button class="mbtn ok" disabled>✓ Erledigt</button>':ready?'<button class="mbtn claim" data-claim="'+m.id+'">+'+m.x+' XP holen</button>':'<button class="mbtn" data-go="'+m.go+'">Los</button>';
- return '<div class="mis"><div><b>'+esc(m.t)+'</b><div class="s">'+have+' / '+m.n+' · '+m.x+' XP</div></div>'+btn+'<div class="bar"><i style="width:'+(have/m.n*100)+'%"></i></div></div>';
+ const btn=claimed?'<button class="mbtn ok" disabled>✓ Erledigt</button>':ready?'<button class="mbtn claim" data-claim="'+m.id+'">+'+m.x+' Z-Points holen</button>':'<button class="mbtn" data-go="'+m.go+'">Los</button>';
+ return '<div class="mis"><div><b>'+esc(m.t)+'</b><div class="s">'+have+' / '+m.n+' · '+m.x+' Z-Points</div></div>'+btn+'<div class="bar"><i style="width:'+(have/m.n*100)+'%"></i></div></div>';
 }
 function bindMissions(root,after){
  root.querySelectorAll("[data-claim]").forEach(b=>b.onclick=()=>{
@@ -1080,8 +1164,8 @@ function renderSpin(showRound,flip){
  const w=wheelS();
  const drawR=showRound||(w.over?Math.max(1,w.res.length):w.round);
  const last=w.last;
- const res=last?'<div class="big">+'+last.v+'</div><p>'+esc(last.m)+'</p>':'<p class="muted">Dreh das Rad. Die Punkte werden sofort als XP gutgeschrieben.</p>';
- const sum=w.res.length?'<div class="card sum" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:4px">Heutige Sitzung</div>'+w.res.map((v,i)=>{const ok=i===2||v>=WHEELS[i].need;return '<div class="row"><b>Runde '+(i+1)+'</b><span class="'+(ok?"pos":"neg")+'">'+v+' Punkte '+(i<2?(ok?"· weiter":"· Ende"):"· Finale")+'</span></div>'}).join("")+'<div class="row" style="border:0"><b>Gesamt</b><span class="price" style="font-size:18px">'+wheelTotal(w)+' Punkte</span></div></div>':'';
+ const res=last?'<div class="big">+'+last.v+'</div><p>'+esc(last.m)+'</p>':'<p class="muted">Rad-Punkte zählen nur im Glücksrad. Getrennt von Z-Points und Stempeln.</p>';
+ const sum=w.res.length?'<div class="card sum" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:4px">Heutige Sitzung</div>'+w.res.map((v,i)=>{const ok=i===2||v>=WHEELS[i].need;return '<div class="row"><b>Runde '+(i+1)+'</b><span class="'+(ok?"pos":"neg")+'">'+v+' Punkte '+(i<2?(ok?"· weiter":"· Ende"):"· Finale")+'</span></div>'}).join("")+'<div class="row"><b>Gesamt heute</b><span class="price" style="font-size:18px">'+wheelTotal(w)+' Punkte</span></div><div class="row" style="border:0"><span class="muted">Rad-Punkte insgesamt</span><span>'+(S.wheelPts||0)+'</span></div></div>':'';
  $("#v-spin").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="back" style="width:auto;margin-bottom:12px">← Zurück</button><div class="eyebrow">Glücksrad · Tagessitzung</div><h1 style="font-size:28px">'+(w.over?"Für heute fertig":"Runde "+w.round+" von 3")+'</h1><p class="muted" style="margin:6px 0 0;font-size:14px">Runde 1: ab 50 Punkten geht es weiter. Runde 2: ab 70 Punkten. Runde 3 ist das Finale.</p></div>'+
   trackHTML(w)+
   '<div class="wheelbox'+(flip?" flip":"")+'" id="wbox">'+bulbsHTML()+'<div class="wheelptr">'+PTR_SVG+'</div><canvas id="wheelC" width="600" height="600" style="transform:rotate('+wheelRot+'deg)" role="img" aria-label="Glücksrad Runde '+drawR+'"></canvas><div class="wheelhub"><img alt="" src="'+DROP_IMG+'"></div></div>'+
@@ -1105,8 +1189,7 @@ function spin(){
  if(passed)w.round=round+1;else w.over=true;
  const msg=passed?"Geschafft! Runde "+(round+1)+" ist freigeschaltet.":round===3?"Finale beendet. Heute gesamt: "+wheelTotal(w)+" Punkte.":"Knapp. Für Runde "+(round+1)+" brauchst du "+W.need+" Punkte. Morgen geht es weiter.";
  w.last={v,m:msg};
- S.wheel=w;S.spins=(S.spins||0)+1;save();
- addXP(v,"Glücksrad · Runde "+round,false);
+ S.wheel=w;S.spins=(S.spins||0)+1;S.wheelPts=(S.wheelPts||0)+v;save();
  if(w.over)bump("wheel");
  const jit=(Math.random()-.5)*step*.6;
  const tMod=((360-(k*step+step/2)+jit)%360+360)%360,cMod=((wheelRot%360)+360)%360;
@@ -1119,22 +1202,22 @@ function spin(){
  setTimeout(()=>{
   spinning=false;
   if(cur==="spin")renderSpin(round);
-  toast("+"+v+" XP · Glücksrad Runde "+round);haptic(30);
+  toast("+"+v+" Rad-Punkte · Runde "+round);haptic(30);
   if(passed||round===3)confetti(passed?40:60);
   if(passed)setTimeout(()=>{if(cur==="spin"&&!spinning)renderSpin(null,true)},1700);
  },reduced()?60:4300);
 }
 
-/* ---------- Tageschallenge (Tropf-Spiel) ---------- */
+/* ---------- Tageschallenge (Z-REACTION) ---------- */
 const CH_TARGETS=[90,100,110,120,140];
 function chTarget(){return CH_TARGETS[dayHash()%CH_TARGETS.length]}
 function challengeS(){const d=todayKey();if(!S.ch||S.ch.day!==d)S.ch={day:d,best:0,won:false,runs:0};return S.ch}
 const GAME_XP_RUNS=5;
 function renderChallenge(){
  const ch=challengeS(),tg=chTarget();
- $("#v-challenge").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="back" style="width:auto;margin-bottom:12px">← Zurück</button><div class="eyebrow">Tageschallenge</div><h1 style="font-size:28px">Schaff heute '+tg+' Punkte</h1><p class="muted" style="margin:6px 0 0;font-size:14px">Tipp die Tropfen an, bevor sie verschwinden. Wer das Tagesziel knackt, bekommt einmalig 30 XP.</p></div>'+
- '<div class="card" style="margin-top:14px"><div class="row" style="border:0;padding:0 0 10px"><span class="muted" style="font-size:13px">Bestwert heute</span><b id="chBest" style="font-family:Space Grotesk,sans-serif">'+ch.best+' / '+tg+'</b></div><div class="bar"><i id="chBar" style="width:'+Math.min(100,ch.best/tg*100)+'%"></i></div><div id="chState" style="font-size:13px;margin-top:10px" class="'+(ch.won?"pos":"muted")+'">'+(ch.won?"✓ Geschafft! +30 XP sind gutgeschrieben.":"Noch nicht geschafft.")+'</div></div>'+
- '<div class="card" id="tap" style="margin-top:14px;text-align:center;padding:22px 16px;background:radial-gradient(circle at 50% 0%,#7e22ce55,transparent 70%),#121018"><div class="eyebrow">Tropf-Spiel · 20 Sekunden</div><div id="gInfo" class="muted" style="font-size:13px;min-height:20px;margin-top:6px">Bereit?</div><div class="grid2" id="gBoard" style="grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0"></div><button class="btn primary" id="gStart">Start</button><p class="muted" style="font-size:12px;margin:10px 0 0">Spiel-XP gibt es für die ersten '+GAME_XP_RUNS+' Runden am Tag (heute: <span id="chRuns">'+Math.min(ch.runs,GAME_XP_RUNS)+'</span> / '+GAME_XP_RUNS+').</p></div>'+
+ $("#v-challenge").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="back" style="width:auto;margin-bottom:12px">← Zurück</button><div class="eyebrow">Tageschallenge</div><h1 style="font-size:28px">Schaff heute '+tg+' Punkte</h1><p class="muted" style="margin:6px 0 0;font-size:14px">Tipp die Tropfen an, bevor sie verschwinden. Z-REACTION-Punkte zählen nur hier und werden nicht umgerechnet.</p></div>'+
+ '<div class="card" style="margin-top:14px"><div class="row" style="border:0;padding:0 0 10px"><span class="muted" style="font-size:13px">Bestwert heute</span><b id="chBest" style="font-family:Space Grotesk,sans-serif">'+ch.best+' / '+tg+'</b></div><div class="bar"><i id="chBar" style="width:'+Math.min(100,ch.best/tg*100)+'%"></i></div><div id="chState" style="font-size:13px;margin-top:10px" class="'+(ch.won?"pos":"muted")+'">'+(ch.won?"✓ Tagesziel geschafft!":"Noch nicht geschafft.")+'</div></div>'+
+ '<div class="card" id="tap" style="margin-top:14px;text-align:center;padding:22px 16px;background:radial-gradient(circle at 50% 0%,#7e22ce55,transparent 70%),#121018"><div class="eyebrow">Z-REACTION · 20 Sekunden</div><div id="gInfo" class="muted" style="font-size:13px;min-height:20px;margin-top:6px">Bereit?</div><div class="grid2" id="gBoard" style="grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0"></div><button class="btn primary" id="gStart">Start</button><p class="muted" style="font-size:12px;margin:10px 0 0">Runden heute: <span id="chRuns">'+ch.runs+'</span></p></div>'+
  '<div class="note" style="margin-top:12px">Demo: Punkte werden nur im Browser gezählt.</div>';
  bindGo($("#v-challenge"));
  initGame();
@@ -1173,16 +1256,15 @@ function gEnd(){
  const ch=challengeS(),tg=chTarget();ch.runs++;
  const first=g.score>ch.best;ch.best=Math.max(ch.best,g.score);
  let msg="Zeit vorbei! "+g.score+" Punkte"+(first&&g.score?" · neuer Tagesbestwert":"");
- const xp=ch.runs<=GAME_XP_RUNS?Math.round(g.score/2):0;
- if(ch.runs>GAME_XP_RUNS)msg+=" · Spiel-XP für heute aufgebraucht";
+ const xp=0;
  save();bump("game");
  gInfo(msg);
  const st=$("#gStart");if(st){st.disabled=false;st.textContent="Nochmal"}
- if(xp>0)addXP(xp,"Tropf-Spiel");
- if(!ch.won&&g.score>=tg){ch.won=true;save();setTimeout(()=>addXP(30,"Tageschallenge geschafft"),700);confetti(50);haptic(40)}
- const b=$("#chBest");if(b)b.textContent=ch.best+" / "+tg;const rn=$("#chRuns");if(rn)rn.textContent=Math.min(ch.runs,GAME_XP_RUNS);
+ if(xp>0)addXP(xp,"Z-REACTION");
+ if(!ch.won&&g.score>=tg){ch.won=true;save();setTimeout(()=>toast("🏆 Tagesziel geschafft"),700);confetti(50);haptic(40)}
+ const b=$("#chBest");if(b)b.textContent=ch.best+" / "+tg;const rn=$("#chRuns");if(rn)rn.textContent=ch.runs;
  const bar=$("#chBar");if(bar)bar.style.width=Math.min(100,ch.best/tg*100)+"%";
- const s2=$("#chState");if(s2){s2.className=ch.won?"pos":"muted";s2.textContent=ch.won?"✓ Geschafft! +30 XP sind gutgeschrieben.":"Noch "+(tg-ch.best)+" Punkte bis zum Ziel."}
+ const s2=$("#chState");if(s2){s2.className=ch.won?"pos":"muted";s2.textContent=ch.won?"✓ Tagesziel geschafft!":"Noch "+(tg-ch.best)+" Punkte bis zum Ziel."}
 }
 
 /* ---------- Tagesquiz ---------- */
@@ -1206,7 +1288,7 @@ function renderQuiz(){
  const scored=S.quizDay===todayKey();
  if(qz.i>=Q5.length){
   let line;
-  if(!scored){const xp=qz.s*4;S.quizDay=todayKey();S.quizBest=Math.max(S.quizBest||0,qz.s);save();bump("quiz");if(xp>0)addXP(xp,"Tagesquiz");line="Gewertet: +"+xp+" XP";}
+  if(!scored){const xp=qz.s*4;S.quizDay=todayKey();S.quizBest=Math.max(S.quizBest||0,qz.s);save();bump("quiz");if(xp>0)addXP(xp,"Tagesquiz");line="Gewertet: +"+xp+" Z-Points";}
   else{S.quizBest=Math.max(S.quizBest||0,qz.s);save();line="Heute schon gewertet. Diese Runde war zum Üben."}
   $("#v-quiz").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="back" style="width:auto;margin-bottom:12px">← Zurück</button><div class="eyebrow">Tagesquiz beendet</div><h1 style="font-size:40px">'+qz.s+' / '+Q5.length+'</h1></div><div class="card" style="margin-top:14px;text-align:center"><p style="margin:0">'+line+'</p><p class="muted" style="margin:6px 0 0;font-size:13px">Morgen gibt es neue Fragen.</p><button class="btn primary" id="qAgain" style="margin-top:14px">Nochmal üben</button><button class="btn" data-go="activities" style="margin-top:10px">Zu den Aktivitäten</button></div>';
   if(qz.s>=4||!scored)confetti(qz.s>=4?40:0);
@@ -1268,8 +1350,8 @@ function renderActivities(){
   trackHTML(w)+
   '<button class="btn primary" data-go="spin" style="margin-top:14px">'+(w.over?"Ergebnis ansehen":w.res.length?"Weiter zu Runde "+w.round:"Jetzt drehen")+'</button></div>'+
  '<div class="grid2" style="margin-top:12px">'+
-  '<button class="acard'+(ch.won?" won":"")+'" data-go="challenge"><div class="eyebrow">Tageschallenge</div><h3>Tropf-Spiel</h3><div class="k">'+ch.best+'<span class="s"> / '+tg+'</span></div><div class="bar"><i style="width:'+Math.min(100,ch.best/tg*100)+'%"></i></div><div class="s">'+(ch.won?"✓ Geschafft, +30 XP":"Ziel heute: "+tg+" Punkte")+'</div><span class="go">'+(ch.won?"Weiterspielen":"Challenge starten")+'</span></button>'+
-  '<button class="acard'+(qd?" won":"")+'" data-go="quiz"><div class="eyebrow">Quiz</div><h3>Tagesquiz</h3><div class="k">5<span class="s"> Fragen</span></div><div class="s">'+(qd?"✓ Heute gewertet · Bestwert "+(S.quizBest||0)+"/5":"Bis zu 20 XP · neue Fragen jeden Tag")+'</div><span class="go">'+(qd?"Zum Üben":"Quiz starten")+'</span></button>'+
+  '<button class="acard'+(ch.won?" won":"")+'" data-go="challenge"><div class="eyebrow">Tageschallenge</div><h3>Z-REACTION</h3><div class="k">'+ch.best+'<span class="s"> / '+tg+'</span></div><div class="bar"><i style="width:'+Math.min(100,ch.best/tg*100)+'%"></i></div><div class="s">'+(ch.won?"✓ Tagesziel geschafft":"Ziel heute: "+tg+" Punkte")+'</div><span class="go">'+(ch.won?"Weiterspielen":"Challenge starten")+'</span></button>'+
+  '<button class="acard'+(qd?" won":"")+'" data-go="quiz"><div class="eyebrow">Quiz</div><h3>Tagesquiz</h3><div class="k">5<span class="s"> Fragen</span></div><div class="s">'+(qd?"✓ Heute gewertet · Bestwert "+(S.quizBest||0)+"/5":"Bis zu 20 Z-Points · neue Fragen jeden Tag")+'</div><span class="go">'+(qd?"Zum Üben":"Quiz starten")+'</span></button>'+
  '</div>'+
  '<div class="sec"><h2>Z-Missionen</h2><span>'+mDone+' / '+MISSIONS.length+' diese Woche · neu ab Montag</span></div>'+
  '<div class="card" style="padding:4px 16px" id="misBox">'+MISSIONS.map(missionRow).join("")+'</div>'+
@@ -1350,10 +1432,14 @@ function zfReply(text){
  }
  if(/glücksrad|gluecksrad|\brad\b|drehen/.test(t)){
   const w=wheelS();
-  return R("Das Glücksrad hat jeden Tag eine Sitzung mit bis zu drei Runden. Ab 50 Punkten in Runde 1 geht es weiter, ab 70 Punkten in Runde 2. Runde 3 ist das Finale mit bis zu 300 Punkten. "+(w.over?"Heute bist du schon fertig, morgen geht es weiter.":"Du bist gerade bei Runde "+w.round+"."),{acts:[["spin","Zum Glücksrad"]]});
+  return R("Das Glücksrad hat jeden Tag eine Sitzung mit bis zu drei Runden. Ab 50 Punkten in Runde 1 geht es weiter, ab 70 Punkten in Runde 2. Runde 3 ist das Finale mit bis zu 300 Rad-Punkten. Rad-Punkte sind ein eigener Zähler, getrennt von Z-Points und Stempeln. "+(w.over?"Heute bist du schon fertig, morgen geht es weiter.":"Du bist gerade bei Runde "+w.round+"."),{acts:[["spin","Zum Glücksrad"]]});
  }
- if(/punkte|\bxp\b|level|stufe|club|stempel/.test(t)){
-  return R("Du hast "+S.xp+" XP und bist auf Level "+(l+1)+" ("+LEVELS[l].name+"). "+(nx?"Noch "+(nx.xp-S.xp)+" XP bis "+nx.name+".":"Das ist das höchste Level.")+" Punkte bekommst du im Glücksrad, in der Tageschallenge, im Quiz und mit Z-Missionen.",{acts:[["club","Z-Club öffnen"],["activities","Punkte sammeln"]]});
+ if(/stempel|stammkarte|treue|loyal/.test(t)){
+  const sk=skS(),n=sk.cur.stamps.length;
+  return R("Deine Stammkarte hat "+n+" von 10 Stempeln. Pro Einkauf in der Zone gibt es einen Stempel, bei zehn wartet "+skReward()+" (Demo-Belohnung, nicht einlösbar). Stempel sind ein eigenes System, getrennt von Z-Points.",{acts:[["club","Zur Stammkarte"],["stamps","Stempel-Verlauf"]]});
+ }
+ if(/punkte|\bxp\b|z-points|level|stufe|club/.test(t)){
+  return R("Du hast "+S.xp+" Z-Points und bist auf Level "+(l+1)+" ("+LEVELS[l].name+"). "+(nx?"Noch "+(nx.xp-S.xp)+" Z-Points bis "+nx.name+".":"Das ist das höchste Level.")+" Z-Points bekommst du im Tagesquiz, mit Z-Missionen und über Freunde. Glücksrad und Z-REACTION haben eigene Punkte, die Stammkarte eigene Stempel.",{acts:[["club","Z-Club öffnen"],["activities","Punkte sammeln"]]});
  }
  if(/challenge|quiz|mission|aktivit|spiel|event/.test(t)){
   const ch=challengeS();
@@ -1403,6 +1489,148 @@ $("#zfChat").addEventListener("click",e=>{
  else if(el.dataset.act){closeFinder();go(el.dataset.act)}
  else if(el.dataset.like){const k=el.dataset.like,L=S.taste.likes||[];S.taste.likes=L.includes(k)?L.filter(x=>x!==k):[...L,k];save();el.classList.toggle("on");const sm=$("#zfChat .taste summary");if(sm)sm.textContent="Geschmacksprofil "+(S.taste.likes.length?"("+S.taste.likes.length+" gewählt)":"(optional)")}
 });
+
+/* =====================================================================
+   STAMMKARTE · 10 digitale Stempel (DEMO)
+   Eigenes System: getrennt von Z-Points, Z-REACTION und Glücksrad.
+   Stempel = originales ZAPFZONE-Logo-Icon (nur proportional skaliert).
+   ===================================================================== */
+const SK_MAX=10;
+const SK_REWARD={de:"1 Getränk deiner Wahl",en:"1 drink of your choice",ua:"1 напій на твій вибір",ru:"1 напиток на твой выбор",pl:"1 napój do wyboru",tr:"Seçeceğin 1 içecek"};
+const SK_T={
+de:{title:"STAMMKARTE",sub:"Deine Treue. Deine Belohnung.",card:"Karte",progress:"{n} von 10 Stempeln",left:"Noch {n} bis zur Belohnung",left0:"Belohnung freigeschaltet",active:"Aktiv",complete:"Vollständig",empty:"Noch keine Stempel. Pro Einkauf in der Zone gibt es einen Stempel.",reward:"Belohnung",rewardNote:"Demo-Belohnung · nicht einlösbar",demoBtn:"Demo: Stempel simulieren",demoNote:"Nur zur Vorschau. Kein Kauf, keine echte Treuebuchung.",got:"Stempel {n} von 10 gesammelt",done:"Stammkarte vollständig!",doneTxt:"Zehn Stempel, zehnmal ZAPFZONE. Deine Demo-Belohnung:",doneNote:"Simuliert. Es wurde kein echter Gutschein ausgestellt.",newCard:"Neue Karte starten",history:"Stempel-Verlauf",current:"Aktuelle Karte",completed:"Vollständige Karten",noneDone:"Noch keine vollständige Karte.",started:"Begonnen am {d}",doneOn:"Vollständig am {d} (Demo)",rsShown:"Belohnung angezeigt · Demo",rsMarked:"Als eingelöst markiert · Demo",mark:"Demo: als eingelöst markieren",srcDemo:"Demo-Stempel",srcOrder:"Demo-Bestellung",srcOld:"Früherer Stempel",open:"Verlauf ansehen",reset:"Stammkarte zurücksetzen",resetQ:"Alle Demo-Stempel und Karten löschen?",resetOk:"Stammkarte zurückgesetzt (Demo)",full:"Karte voll. Starte eine neue Karte.",onCard:"Stempel auf dieser Karte",none:"Noch keine Stempel auf dieser Karte.",back:"Zurück",slotE:"Feld {n}: leer",slotF:"Feld {n}: gestempelt",slotR:"Feld 10: Belohnung",total:"Stempel gesamt",status:"Status",next:"Nächste Belohnung",toHist:"Zum Verlauf",showDone:"Feier ansehen",how:"So funktioniert es",howTxt:"Pro Einkauf in der ZAPFZONE gibt es einen Stempel. Bei zehn Stempeln wartet deine Belohnung, danach beginnt eine neue Karte.",demo:"DEMO"},
+en:{title:"LOYALTY CARD",sub:"Your loyalty. Your reward.",card:"Card",progress:"{n} of 10 stamps",left:"{n} more to your reward",left0:"Reward unlocked",active:"Active",complete:"Complete",empty:"No stamps yet. You get one stamp per purchase in the Zone.",reward:"Reward",rewardNote:"Demo reward · not redeemable",demoBtn:"Demo: simulate a stamp",demoNote:"Preview only. No purchase, no real loyalty transaction.",got:"Stamp {n} of 10 collected",done:"Loyalty card complete!",doneTxt:"Ten stamps, ten times ZAPFZONE. Your demo reward:",doneNote:"Simulated. No real voucher has been issued.",newCard:"Start a new card",history:"Stamp history",current:"Current card",completed:"Completed cards",noneDone:"No completed card yet.",started:"Started on {d}",doneOn:"Completed on {d} (demo)",rsShown:"Reward shown · demo",rsMarked:"Marked as redeemed · demo",mark:"Demo: mark as redeemed",srcDemo:"Demo stamp",srcOrder:"Demo order",srcOld:"Earlier stamp",open:"View history",reset:"Reset loyalty card",resetQ:"Delete all demo stamps and cards?",resetOk:"Loyalty card reset (demo)",full:"Card full. Start a new card.",onCard:"Stamps on this card",none:"No stamps on this card yet.",back:"Back",slotE:"Slot {n}: empty",slotF:"Slot {n}: stamped",slotR:"Slot 10: reward",total:"Total stamps",status:"Status",next:"Next reward",toHist:"Go to history",showDone:"View celebration",how:"How it works",howTxt:"Every purchase at ZAPFZONE earns one stamp. Ten stamps unlock your reward, then a new card begins.",demo:"DEMO"},
+ua:{title:"КАРТКА ЛОЯЛЬНОСТІ",sub:"Твоя вірність. Твоя винагорода.",card:"Картка",progress:"{n} з 10 штампів",left:"Ще {n} до винагороди",left0:"Винагороду відкрито",active:"Активна",complete:"Заповнена",empty:"Ще немає штампів. За кожну покупку в Zone — один штамп.",reward:"Винагорода",rewardNote:"Демо-винагорода · не можна використати",demoBtn:"Демо: імітувати штамп",demoNote:"Лише для перегляду. Без покупки й без справжнього нарахування.",got:"Штамп {n} з 10 отримано",done:"Картку заповнено!",doneTxt:"Десять штампів, десять разів ZAPFZONE. Твоя демо-винагорода:",doneNote:"Імітація. Справжній ваучер не видано.",newCard:"Почати нову картку",history:"Історія штампів",current:"Поточна картка",completed:"Заповнені картки",noneDone:"Ще немає заповненої картки.",started:"Почато {d}",doneOn:"Заповнено {d} (демо)",rsShown:"Винагороду показано · демо",rsMarked:"Позначено як використану · демо",mark:"Демо: позначити використаною",srcDemo:"Демо-штамп",srcOrder:"Демо-замовлення",srcOld:"Попередній штамп",open:"Переглянути історію",reset:"Скинути картку",resetQ:"Видалити всі демо-штампи та картки?",resetOk:"Картку скинуто (демо)",full:"Картка заповнена. Почни нову.",onCard:"Штампи на цій картці",none:"На цій картці ще немає штампів.",back:"Назад",slotE:"Поле {n}: порожнє",slotF:"Поле {n}: зі штампом",slotR:"Поле 10: винагорода",total:"Усього штампів",status:"Статус",next:"Наступна винагорода",toHist:"До історії",showDone:"Переглянути святкування",how:"Як це працює",howTxt:"За кожну покупку в ZAPFZONE — один штамп. Десять штампів відкривають винагороду, потім починається нова картка.",demo:"ДЕМО"},
+ru:{title:"КАРТА ЛОЯЛЬНОСТИ",sub:"Твоя верность. Твоя награда.",card:"Карта",progress:"{n} из 10 штампов",left:"Ещё {n} до награды",left0:"Награда открыта",active:"Активна",complete:"Заполнена",empty:"Пока нет штампов. За каждую покупку в Zone — один штамп.",reward:"Награда",rewardNote:"Демо-награда · нельзя использовать",demoBtn:"Демо: имитировать штамп",demoNote:"Только для предпросмотра. Без покупки и без реального начисления.",got:"Штамп {n} из 10 получен",done:"Карта заполнена!",doneTxt:"Десять штампов, десять раз ZAPFZONE. Твоя демо-награда:",doneNote:"Имитация. Настоящий ваучер не выдан.",newCard:"Начать новую карту",history:"История штампов",current:"Текущая карта",completed:"Заполненные карты",noneDone:"Пока нет заполненных карт.",started:"Начата {d}",doneOn:"Заполнена {d} (демо)",rsShown:"Награда показана · демо",rsMarked:"Отмечена как использованная · демо",mark:"Демо: отметить использованной",srcDemo:"Демо-штамп",srcOrder:"Демо-заказ",srcOld:"Ранее полученный штамп",open:"Смотреть историю",reset:"Сбросить карту",resetQ:"Удалить все демо-штампы и карты?",resetOk:"Карта сброшена (демо)",full:"Карта заполнена. Начни новую.",onCard:"Штампы на этой карте",none:"На этой карте пока нет штампов.",back:"Назад",slotE:"Ячейка {n}: пустая",slotF:"Ячейка {n}: со штампом",slotR:"Ячейка 10: награда",total:"Всего штампов",status:"Статус",next:"Следующая награда",toHist:"К истории",showDone:"Посмотреть праздник",how:"Как это работает",howTxt:"За каждую покупку в ZAPFZONE — один штамп. Десять штампов открывают награду, затем начинается новая карта.",demo:"ДЕМО"},
+pl:{title:"KARTA STAŁEGO KLIENTA",sub:"Twoja lojalność. Twoja nagroda.",card:"Karta",progress:"{n} z 10 pieczątek",left:"Jeszcze {n} do nagrody",left0:"Nagroda odblokowana",active:"Aktywna",complete:"Pełna",empty:"Brak pieczątek. Za każdy zakup w Zone dostajesz jedną pieczątkę.",reward:"Nagroda",rewardNote:"Nagroda demo · nie do wykorzystania",demoBtn:"Demo: symuluj pieczątkę",demoNote:"Tylko podgląd. Bez zakupu i bez prawdziwej transakcji.",got:"Zebrano pieczątkę {n} z 10",done:"Karta pełna!",doneTxt:"Dziesięć pieczątek, dziesięć razy ZAPFZONE. Twoja nagroda demo:",doneNote:"Symulacja. Nie wydano prawdziwego vouchera.",newCard:"Zacznij nową kartę",history:"Historia pieczątek",current:"Aktualna karta",completed:"Pełne karty",noneDone:"Brak pełnych kart.",started:"Rozpoczęta {d}",doneOn:"Ukończona {d} (demo)",rsShown:"Nagroda pokazana · demo",rsMarked:"Oznaczona jako wykorzystana · demo",mark:"Demo: oznacz jako wykorzystaną",srcDemo:"Pieczątka demo",srcOrder:"Zamówienie demo",srcOld:"Wcześniejsza pieczątka",open:"Zobacz historię",reset:"Resetuj kartę",resetQ:"Usunąć wszystkie pieczątki i karty demo?",resetOk:"Karta zresetowana (demo)",full:"Karta pełna. Zacznij nową.",onCard:"Pieczątki na tej karcie",none:"Na tej karcie nie ma jeszcze pieczątek.",back:"Wstecz",slotE:"Pole {n}: puste",slotF:"Pole {n}: z pieczątką",slotR:"Pole 10: nagroda",total:"Łącznie pieczątek",status:"Status",next:"Następna nagroda",toHist:"Do historii",showDone:"Zobacz świętowanie",how:"Jak to działa",howTxt:"Za każdy zakup w ZAPFZONE dostajesz pieczątkę. Dziesięć pieczątek odblokowuje nagrodę, potem zaczyna się nowa karta.",demo:"DEMO"},
+tr:{title:"SADAKAT KARTI",sub:"Sadakatin. Ödülün.",card:"Kart",progress:"10 damgadan {n}",left:"Ödüle {n} damga kaldı",left0:"Ödül açıldı",active:"Aktif",complete:"Tamamlandı",empty:"Henüz damga yok. Zone'daki her alışverişte bir damga alırsın.",reward:"Ödül",rewardNote:"Demo ödül · kullanılamaz",demoBtn:"Demo: damga simüle et",demoNote:"Yalnızca önizleme. Satın alma veya gerçek sadakat işlemi yok.",got:"10 damgadan {n}. damga alındı",done:"Sadakat kartı tamamlandı!",doneTxt:"On damga, on kez ZAPFZONE. Demo ödülün:",doneNote:"Simülasyon. Gerçek bir kupon verilmedi.",newCard:"Yeni kart başlat",history:"Damga geçmişi",current:"Mevcut kart",completed:"Tamamlanan kartlar",noneDone:"Henüz tamamlanan kart yok.",started:"Başlangıç: {d}",doneOn:"Tamamlanma: {d} (demo)",rsShown:"Ödül gösterildi · demo",rsMarked:"Kullanıldı olarak işaretlendi · demo",mark:"Demo: kullanıldı olarak işaretle",srcDemo:"Demo damga",srcOrder:"Demo sipariş",srcOld:"Önceki damga",open:"Geçmişi gör",reset:"Kartı sıfırla",resetQ:"Tüm demo damgalar ve kartlar silinsin mi?",resetOk:"Kart sıfırlandı (demo)",full:"Kart dolu. Yeni bir kart başlat.",onCard:"Bu karttaki damgalar",none:"Bu kartta henüz damga yok.",back:"Geri",slotE:"Alan {n}: boş",slotF:"Alan {n}: damgalı",slotR:"Alan 10: ödül",total:"Toplam damga",status:"Durum",next:"Sonraki ödül",toHist:"Geçmişe git",showDone:"Kutlamayı gör",how:"Nasıl çalışır",howTxt:"ZAPFZONE'daki her alışveriş bir damga kazandırır. On damga ödülünü açar, ardından yeni bir kart başlar.",demo:"DEMO"}
+};
+function skt(k,v={}){const L=SK_T[S.lang]?S.lang:"de";return String(SK_T[L][k]??SK_T.de[k]).replace(/\{(\w+)\}/g,(_,x)=>v[x]??"")}
+function skReward(){return SK_REWARD[S.lang]||SK_REWARD.de}
+function skDate(t){const loc={de:"de-DE",en:"en-GB",ua:"uk-UA",ru:"ru-RU",pl:"pl-PL",tr:"tr-TR"}[S.lang]||"de-DE";return new Date(t).toLocaleDateString(loc,{day:"2-digit",month:"2-digit",year:"numeric"})}
+function skS(){
+ if(!S.sk){ /* Migration alter Zähler */
+  const old=Math.min(SK_MAX-1,S.stamps||0),now=Date.now();
+  S.sk={n:1,cur:{no:1,started:now,stamps:Array.from({length:old},()=>({t:now,src:"old"}))},done:[]};
+  delete S.stamps;save();
+ }
+ return S.sk;
+}
+function skSrc(st){return st.src==="order"?skt("srcOrder")+(st.ref?" "+st.ref:""):st.src==="old"?skt("srcOld"):skt("srcDemo")}
+function skSlots(card,anim){
+ let h="";
+ for(let i=0;i<SK_MAX;i++){
+  const on=i<card.stamps.length;
+  const lab=on?skt("slotF",{n:i+1}):(i===SK_MAX-1?skt("slotR"):skt("slotE",{n:i+1}));
+  h+='<div class="sks'+(on?" on":"")+(i===SK_MAX-1?" last":"")+'" data-slot="'+i+'" role="img" aria-label="'+esc(lab)+'" style="--d:'+(anim?i*90:0)+'ms">'+
+   (on?'<img alt="" src="'+DROP_IMG+'">':(i===SK_MAX-1?'<span class="skr">'+ICON("gift",20)+'</span>':'<span class="skn">'+(i+1)+'</span>'))+'</div>';
+ }
+ return h;
+}
+function skCardHTML(card,opts={}){
+ const n=card.stamps.length,full=n>=SK_MAX,left=SK_MAX-n,pct=n/SK_MAX*100;
+ return '<article class="skc'+(full?" full":"")+(opts.mini?" skm":"")+'" aria-label="'+esc(skt("title"))+'">'+
+  '<div class="skc-top"><img class="skc-logo" alt="ZAPFZONE" src="'+$(".sp-logo").src+'"><div class="skc-no">'+esc(skt("card"))+' #'+String(card.no).padStart(2,"0")+'<span class="skc-st '+(full?"done":"")+'">'+esc(full?skt("complete"):skt("active"))+'</span></div></div>'+
+  '<h2 class="skc-title">'+esc(skt("title"))+'</h2><p class="skc-sub">'+esc(skt("sub"))+'</p>'+
+  '<div class="skgrid">'+skSlots(card,opts.anim)+'</div>'+
+  (opts.mini?'':'<div class="skc-prog"><div class="skc-count"><b data-sk-count>'+n+'</b><span>/10</span></div><div class="skc-line"><i data-sk-bar style="width:'+pct+'%"></i><svg class="skc-drop" viewBox="0 0 20 28" aria-hidden="true" style="left:'+pct+'%"><path d="M10 1C10 1 2 11.5 2 18a8 8 0 0 0 16 0C18 11.5 10 1 10 1z" fill="#A855F7"/></svg></div></div>'+
+  '<div class="skc-foot"><span data-sk-left>'+esc(full?skt("left0"):skt("left",{n:left}))+'</span><span class="skc-rw">'+esc(skt("reward"))+': <b>'+esc(card.reward||skReward())+'</b></span></div>')+
+ '</article>';
+}
+function skBlockHTML(){
+ const sk=skS(),c=sk.cur,full=c.stamps.length>=SK_MAX;
+ return '<div class="skwrap">'+skCardHTML(c)+
+  '<p class="muted" style="font-size:12px;margin:10px 2px 0">'+esc(c.stamps.length?skt("progress",{n:c.stamps.length})+" · "+skt("rewardNote"):skt("empty"))+'</p>'+
+  (full?'<button class="btn primary" data-sk-new style="margin-top:12px">'+esc(skt("newCard"))+'</button><button class="btn sm" data-sk-show style="margin-top:8px;width:100%">'+esc(skt("showDone"))+'</button>'
+       :'<button class="skdemo" data-sk-demo><span class="skdemo-tag">'+esc(skt("demo"))+'</span>'+esc(skt("demoBtn"))+'</button><p class="skdemo-note">'+esc(skt("demoNote"))+'</p>')+
+ '</div>';
+}
+function skBind(root){
+ root.querySelectorAll("[data-sk-demo]").forEach(b=>b.onclick=()=>skCollect("demo",null,b));
+ root.querySelectorAll("[data-sk-new]").forEach(b=>b.onclick=skNewCard);
+ root.querySelectorAll("[data-sk-show]").forEach(b=>b.onclick=()=>skCelebrate(skS().done.slice(-1)[0]));
+}
+let skBusy=false;
+/* Stempel hinzufügen: src "demo" (Demo-Knopf) oder "order" (Demo-Bestellung) */
+function skCollect(src,ref,originEl){
+ const sk=skS();
+ if(sk.cur.stamps.length>=SK_MAX){
+  if(src==="order"){sk.cur={no:++sk.n,started:Date.now(),stamps:[]};}
+  else{toast(skt("full"));return}
+ }
+ if(skBusy&&src==="demo")return;
+ sk.cur.stamps.push({t:Date.now(),src,ref:ref||null});
+ S.stampsTotal=(S.stampsTotal||0)+1;
+ const n=sk.cur.stamps.length,full=n>=SK_MAX;
+ if(full){sk.cur.completed=Date.now();sk.done.push({no:sk.cur.no,started:sk.cur.started,completed:sk.cur.completed,reward:skReward(),status:"shown",stamps:sk.cur.stamps.slice()})}
+ save();
+ const view=$("#v-"+cur),slot=view&&view.querySelector('.skc:not(.skm) [data-slot="'+(n-1)+'"]');
+ if(!slot){toast("✦ "+skt("got",{n}));if(full)setTimeout(()=>skCelebrate(sk.done.slice(-1)[0]),400);return}
+ skBusy=true;haptic(14);
+ const land=()=>{
+  slot.classList.add("on","just");slot.setAttribute("aria-label",skt("slotF",{n}));
+  slot.innerHTML='<img alt="" src="'+DROP_IMG+'"><i class="skburst"></i>';
+  const c=view.querySelector("[data-sk-count]");if(c){c.textContent=n;c.parentElement.classList.remove("bump");void c.offsetWidth;c.parentElement.classList.add("bump")}
+  const bar=view.querySelector("[data-sk-bar]");if(bar)bar.style.width=(n*10)+"%";
+  const dr=view.querySelector(".skc:not(.skm) .skc-drop");if(dr)dr.style.left=(n*10)+"%";
+  const lf=view.querySelector("[data-sk-left]");if(lf)lf.textContent=full?skt("left0"):skt("left",{n:SK_MAX-n});
+  haptic(28);toast("✦ "+skt("got",{n}));
+  setTimeout(()=>{skBusy=false;if(full){const card=view.querySelector(".skc:not(.skm)");if(card)card.classList.add("full","sweep");setTimeout(()=>{skCelebrate(sk.done.slice(-1)[0]);render(cur)},900)}else render(cur)},full?200:700);
+ };
+ if(reduced()||!slot.animate){land();return}
+ const to=slot.getBoundingClientRect(),fr=(originEl||slot).getBoundingClientRect();
+ const fly=document.createElement("img");fly.src=DROP_IMG;fly.alt="";fly.className="skfly";
+ const hgt=to.height*.62;fly.style.height=hgt+"px";
+ document.body.appendChild(fly);
+ const w=fly.getBoundingClientRect().width||hgt*120/153;
+ const sx=fr.left+fr.width/2-w/2,sy=fr.top+fr.height/2-hgt/2,ex=to.left+to.width/2-w/2,ey=to.top+to.height/2-hgt/2;
+ const mx=(sx+ex)/2,my=Math.min(sy,ey)-70;
+ fly.animate([
+  {transform:"translate("+sx+"px,"+sy+"px) scale(2.4)",opacity:0,filter:"drop-shadow(0 0 0 #a855f7)"},
+  {transform:"translate("+mx+"px,"+my+"px) scale(1.8)",opacity:1,filter:"drop-shadow(0 0 18px #a855f7)",offset:.45},
+  {transform:"translate("+ex+"px,"+ey+"px) scale(1.15)",opacity:1,filter:"drop-shadow(0 0 12px #a855f7)",offset:.88},
+  {transform:"translate("+ex+"px,"+ey+"px) scale(1)",opacity:1,filter:"drop-shadow(0 0 4px #a855f7)"}
+ ],{duration:760,easing:"cubic-bezier(.3,.7,.2,1)",fill:"forwards"}).onfinish=()=>{fly.remove();land()};
+}
+function skNewCard(){const sk=skS();if(sk.cur.stamps.length<SK_MAX)return;sk.cur={no:++sk.n,started:Date.now(),stamps:[]};save();closeSkDone();haptic(16);render(cur)}
+function closeSkDone(){const o=$("#skDone");if(o)o.remove()}
+function skCelebrate(rec){
+ if(!rec)return;closeSkDone();
+ const card={no:rec.no,stamps:rec.stamps||Array(SK_MAX).fill({}),reward:rec.reward};
+ const sk=skS(),canNew=sk.cur.stamps.length>=SK_MAX;
+ const o=document.createElement("div");o.id="skDone";o.className="skdone";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",skt("done"));
+ o.innerHTML='<div class="skdone-in"><div class="skdone-glow"></div>'+skCardHTML(card,{mini:true,anim:true})+
+  '<h2 class="skdone-h">'+esc(skt("done"))+'</h2><p class="skdone-p">'+esc(skt("doneTxt"))+'</p>'+
+  '<div class="skdone-rw"><span class="skdone-ic">'+ICON("gift",26)+'</span><div><b>'+esc(rec.reward)+'</b><div class="skdone-note">'+esc(skt("rewardNote"))+'</div></div></div>'+
+  '<p class="skdone-sim">'+esc(skt("doneNote"))+'</p>'+
+  (canNew?'<button class="btn primary" data-sk-new>'+esc(skt("newCard"))+'</button>':'')+
+  '<button class="btn" data-sk-hist style="margin-top:10px">'+esc(skt("toHist"))+'</button></div>';
+ document.body.appendChild(o);
+ o.querySelectorAll("[data-sk-new]").forEach(b=>b.onclick=skNewCard);
+ o.querySelector("[data-sk-hist]").onclick=()=>{closeSkDone();go("stamps")};
+ o.addEventListener("click",e=>{if(e.target===o)closeSkDone()});
+ confetti(70);haptic(50);setTimeout(()=>confetti(40),700);
+}
+function renderStamps(){
+ const sk=skS(),c=sk.cur;
+ const log=c.stamps.length?c.stamps.slice().reverse().map((st,i)=>'<div class="row"><span><b style="font-family:Space Grotesk,sans-serif">#'+(c.stamps.length-i)+'</b> · '+esc(skSrc(st))+'</span><span class="muted" style="font-size:12px">'+skDate(st.t)+'</span></div>').join(""):'<p class="muted" style="margin:6px 0">'+esc(skt("none"))+'</p>';
+ const done=sk.done.slice().reverse();
+ $("#v-stamps").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="back" style="width:auto;margin-bottom:12px">← '+esc(skt("back"))+'</button><div class="eyebrow">Z-Club</div><h1 style="font-size:28px">'+esc(skt("history"))+'</h1></div>'+
+ '<div class="grid2" style="margin-top:14px"><div class="card" style="padding:14px"><div class="eyebrow">'+esc(skt("current"))+'</div><div class="lvl">'+c.stamps.length+'/10</div></div><div class="card" style="padding:14px"><div class="eyebrow">'+esc(skt("completed"))+'</div><div class="lvl">'+sk.done.length+'</div></div></div>'+
+ '<div style="margin-top:14px">'+skBlockHTML()+'</div>'+
+ '<div class="card" style="margin-top:16px"><div class="eyebrow" style="margin-bottom:4px">'+esc(skt("onCard"))+' · '+esc(skt("card"))+' #'+String(c.no).padStart(2,"0")+'</div><p class="muted" style="font-size:12px;margin:0 0 4px">'+esc(skt("started",{d:skDate(c.started)}))+'</p>'+log+'</div>'+
+ '<div class="sec"><h2>'+esc(skt("completed"))+'</h2><span>'+esc(skt("total"))+': '+(S.stampsTotal||0)+'</span></div>'+
+ (done.length?done.map((d,i)=>'<div class="card skh" style="margin-bottom:12px">'+skCardHTML({no:d.no,stamps:d.stamps||Array(SK_MAX).fill({}),reward:d.reward},{mini:true})+
+   '<div class="row" style="border:0;padding:12px 0 4px"><span>'+esc(skt("doneOn",{d:skDate(d.completed)}))+'</span></div>'+
+   '<div class="row" style="border:0;padding:0 0 4px"><span class="muted">'+esc(skt("reward"))+'</span><b>'+esc(d.reward)+'</b></div>'+
+   '<div class="row" style="border:0;padding:0"><span class="muted">'+esc(skt("status"))+'</span><span class="'+(d.status==="marked"?"pos":"")+'" style="font-size:13px">'+esc(d.status==="marked"?skt("rsMarked"):skt("rsShown"))+'</span></div>'+
+   (d.status==="marked"?'':'<button class="skdemo sm" data-sk-mark="'+d.no+'" style="margin-top:10px"><span class="skdemo-tag">'+esc(skt("demo"))+'</span>'+esc(skt("mark"))+'</button>')+
+   '</div>').join(""):'<div class="card"><p class="muted" style="margin:0">'+esc(skt("noneDone"))+'</p></div>')+
+ '<div class="card" style="margin-top:14px"><b>'+esc(skt("how"))+'</b><p class="muted" style="font-size:13px;margin:6px 0 0">'+esc(skt("howTxt"))+'</p></div>'+
+ '<div class="note" style="margin-top:12px">'+esc(skt("demoNote"))+' '+esc(skt("doneNote"))+'</div>';
+ bindGo($("#v-stamps"));skBind($("#v-stamps"));
+ $$("#v-stamps [data-sk-mark]").forEach(b=>b.onclick=()=>{const d=skS().done.find(x=>x.no===+b.dataset.skMark);if(d){d.status="marked";save();toast(skt("rsMarked"));renderStamps()}});
+}
 
 /* ================= i18n (DE, EN, UA, RU, PL, TR) ================= */
 const I18N={
