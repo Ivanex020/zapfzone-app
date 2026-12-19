@@ -1,0 +1,11 @@
+{
+  "name": "ZAPFZONE",
+  "short_name": "ZAPFZONE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#09080D",
+  "theme_color": "#09080D",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "282x273", "type": "image/png" }
+  ]
+}
