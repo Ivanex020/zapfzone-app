@@ -144,6 +144,19 @@ input.field:focus{border-color:var(--p)}
 .stampgrid i{aspect-ratio:1;border-radius:50%;border:1px dashed var(--line);display:grid;place-items:center;font-style:normal;color:var(--p)}
 .stampgrid i.on{border:1px solid var(--p);background:radial-gradient(circle,#a855f755,transparent 70%);box-shadow:0 0 12px #a855f755}
 .stampgrid i.on::after{content:"✦"}
+
+.pk{display:inline-block;width:52px;height:62px;vertical-align:middle}
+.pk svg{width:100%;height:100%;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+.part .pk{width:104px;height:124px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pcard:hover .part .pk,.pcard:active .part .pk{transform:translateY(-4px) rotate(-3deg)}
+.ic{flex:0 0 auto}
+.tabbar .tab i{display:flex;align-items:center;justify-content:center;height:24px}
+.tile i{display:flex;justify-content:center;height:26px;margin-bottom:6px}
+.tile i .ic{color:#d8b4fe}
+.stock{display:inline-block;font-size:11px;padding:3px 8px;border-radius:99px;margin-top:4px;border:1px solid var(--line)}
+.stock.ok{color:#86efac;border-color:#4ade8055}
+.stock.low{color:#fde68a;border-color:#fbbf2466}
+.stock.out{color:#fca5a5;border-color:#fb718566}
 </style>
 </head>
 <body>
@@ -182,6 +195,7 @@ input.field:focus{border-color:var(--p)}
     <section class="view" id="v-friends" hidden></section>
     <section class="view" id="v-events" hidden></section>
     <section class="view" id="v-feedback" hidden></section>
+    <section class="view" id="v-finder" hidden></section>
   </div>
   <nav class="tabbar">
     <button class="tab on" data-go="home"><i>⌂</i><span>Home</span></button>
@@ -198,25 +212,44 @@ input.field:focus{border-color:var(--p)}
 "use strict";
 /* ================= Daten (Testdaten) ================= */
 const PRODUCTS=[
-{id:"e1",cat:"energy",name:"Energy Drink Original",size:"250 ml",c:"#7c3aed",icon:"⚡",price:1.99,desc:"Frischer Energy Drink mit Koffein. Testprodukt, Preis Beispiel."},
-{id:"e2",cat:"energy",name:"Energy Drink Zero",size:"250 ml",c:"#5b21b6",icon:"⚡",price:1.99,desc:"Zuckerfrei, kräftig und fruchtig. Testprodukt."},
-{id:"e3",cat:"energy",name:"Energy Drink Tropical",size:"250 ml",c:"#c084fc",icon:"⚡",price:2.19,desc:"Tropische Note mit Frische. Testprodukt."},
-{id:"s1",cat:"soft",name:"Cola Klassik",size:"330 ml",c:"#6b21a8",icon:"🥤",price:1.69,desc:"Der Klassiker, eiskalt. Testprodukt."},
-{id:"s2",cat:"soft",name:"Cola Zero",size:"330 ml",c:"#4c1d95",icon:"🥤",price:1.69,desc:"Ohne Zucker, voller Geschmack. Testprodukt."},
-{id:"s3",cat:"soft",name:"Limonade Zitrone",size:"330 ml",c:"#a78bfa",icon:"🍋",price:1.49,desc:"Spritzig und erfrischend. Testprodukt."},
-{id:"w1",cat:"water",name:"Mineralwasser still",size:"0,5 l",c:"#38bdf8",icon:"💧",price:0.99,desc:"Klar und leicht. Testprodukt."},
-{id:"w2",cat:"water",name:"Mineralwasser classic",size:"0,5 l",c:"#7dd3fc",icon:"💧",price:0.99,desc:"Mit feiner Kohlensäure. Testprodukt."},
-{id:"n1",cat:"snack",name:"Chips Paprika",size:"150 g",c:"#fb923c",icon:"🥨",price:2.29,desc:"Knusprig mit Paprika. Testprodukt."},
-{id:"n2",cat:"snack",name:"Salznüsse",size:"200 g",c:"#fbbf24",icon:"🥜",price:2.49,desc:"Leicht gesalzen. Testprodukt."},
-{id:"n3",cat:"snack",name:"Laugenbrezel",size:"200 g",c:"#d97706",icon:"🥨",price:1.99,desc:"Frisch im Geschmack. Testprodukt."},
-{id:"z1",cat:"sweet",name:"Fruchtgummi",size:"200 g",c:"#f472b6",icon:"🍬",price:1.79,desc:"Fruchtig und bunt. Testprodukt."},
-{id:"z2",cat:"sweet",name:"Schokoriegel",size:"50 g",c:"#e879f9",icon:"🍫",price:1.29,desc:"Knackig und cremig. Testprodukt."},
-{id:"i1",cat:"ice",name:"Milch-Eis Vanille",size:"90 ml",c:"#f0abfc",icon:"🍦",price:1.89,desc:"Klassische Vanille. Testprodukt."},
-{id:"i2",cat:"ice",name:"Eis am Stiel Erdbeere",size:"Stiel",c:"#fda4af",icon:"🍓",price:1.59,desc:"Fruchtig am Stiel. Testprodukt."},
-{id:"b1",cat:"beer",name:"Pils aus der Dose",size:"0,5 l",c:"#d97706",icon:"🍺",price:2.19,desc:"Herb und frisch. Testprodukt, Altersprüfung nötig."},
-{id:"b2",cat:"beer",name:"Weizen aus der Flasche",size:"0,5 l",c:"#b45309",icon:"🍺",price:2.79,desc:"Fruchtig und weich. Testprodukt, Altersprüfung nötig."}
+{id:"e1",cat:"energy",name:"Energy Original",size:"250 ml",kind:"can",c:"#7c3aed",price:1.99,stock:24,desc:"Frisch, spritzig, mit Koffein. Testprodukt."},
+{id:"e2",cat:"energy",name:"Energy Zero",size:"250 ml",kind:"can",c:"#0891b2",price:1.99,stock:18,desc:"Zuckerfrei und kräftig. Testprodukt."},
+{id:"e3",cat:"energy",name:"Energy Tropical",size:"250 ml",kind:"can",c:"#db2777",price:2.19,stock:9,desc:"Tropische Früchte, leicht süß. Testprodukt."},
+{id:"e4",cat:"energy",name:"Energy Limette",size:"500 ml",kind:"can",c:"#65a30d",price:2.89,stock:0,desc:"Große Dose, Limette und Kräuter. Testprodukt, aktuell ausverkauft."},
+{id:"s1",cat:"soft",name:"Cola Klassik",size:"330 ml",kind:"bottle",c:"#451a03",price:1.69,stock:30,desc:"Der Klassiker, eiskalt. Testprodukt."},
+{id:"s2",cat:"soft",name:"Cola Zero",size:"330 ml",kind:"bottle",c:"#1f2937",price:1.69,stock:22,desc:"Ohne Zucker, voller Geschmack. Testprodukt."},
+{id:"s3",cat:"soft",name:"Limonade Zitrone",size:"330 ml",kind:"bottle",c:"#facc15",price:1.49,stock:15,desc:"Spritzig und erfrischend. Testprodukt."},
+{id:"s4",cat:"soft",name:"Orangenlimo",size:"330 ml",kind:"bottle",c:"#fb923c",price:1.49,stock:12,desc:"Fruchtig mit feiner Säure. Testprodukt."},
+{id:"s5",cat:"soft",name:"Eistee Pfirsich",size:"330 ml",kind:"bottle",c:"#fdba74",price:1.59,stock:8,desc:"Schwarztee mit Pfirsich. Testprodukt."},
+{id:"s6",cat:"soft",name:"Ginger Ale",size:"330 ml",kind:"can",c:"#a3e635",price:1.79,stock:14,desc:"Mit echter Ingwerschärfe. Testprodukt."},
+{id:"w1",cat:"water",name:"Mineralwasser still",size:"0,5 l",kind:"bottle",c:"#0ea5e9",price:0.99,stock:40,desc:"Klar und leicht. Testprodukt."},
+{id:"w2",cat:"water",name:"Mineralwasser classic",size:"0,5 l",kind:"bottle",c:"#38bdf8",price:0.99,stock:40,desc:"Mit feiner Kohlensäure. Testprodukt."},
+{id:"w3",cat:"water",name:"Wasser Gurke-Minze",size:"0,5 l",kind:"bottle",c:"#4ade80",price:1.49,stock:10,desc:"Mit Geschmack, ohne Zucker. Testprodukt."},
+{id:"b1",cat:"beer",name:"Pils aus der Dose",size:"0,5 l",kind:"can",c:"#d97706",price:2.19,stock:50,desc:"Herb und frisch. Nur vor Ort, Altersprüfung nötig."},
+{id:"b2",cat:"beer",name:"Helles Flasche",size:"0,5 l",kind:"bottle",c:"#b45309",price:2.29,stock:30,desc:"Mild und malzig. Nur vor Ort, Altersprüfung nötig."},
+{id:"b3",cat:"beer",name:"Weizen Flasche",size:"0,5 l",kind:"bottle",c:"#f59e0b",price:2.79,stock:20,desc:"Fruchtig und weich. Nur vor Ort, Altersprüfung nötig."},
+{id:"z1",cat:"sweet",name:"Fruchtgummi bunt",size:"200 g",kind:"bag",c:"#f472b6",price:1.79,stock:26,desc:"Fruchtig und bunt. Testprodukt."},
+{id:"z2",cat:"sweet",name:"Lakritz Schnecken",size:"150 g",kind:"bag",c:"#1f2937",price:1.99,stock:11,desc:"Salzig-süß, klassische Form. Testprodukt."},
+{id:"z3",cat:"sweet",name:"Brausepulver Mix",size:"100 g",kind:"bag",c:"#e879f9",price:1.29,stock:17,desc:"Prickelnd im Mund. Testprodukt."},
+{id:"c1",cat:"choco",name:"Milchschokolade",size:"100 g",kind:"bar",c:"#92400e",price:1.89,stock:20,desc:"Zart und cremig. Testprodukt."},
+{id:"c2",cat:"choco",name:"Zartbitter 70 %",size:"100 g",kind:"bar",c:"#3f1d0b",price:2.29,stock:13,desc:"Kräftig und dunkel. Testprodukt."},
+{id:"c3",cat:"choco",name:"Karamell-Riegel",size:"50 g",kind:"bar",c:"#d97706",price:1.29,stock:0,desc:"Karamell mit Schokoladenmantel. Testprodukt, ausverkauft."},
+{id:"n1",cat:"snack",name:"Paprika-Nüsse",size:"200 g",kind:"bag",c:"#fb923c",price:2.29,stock:16,desc:"Geröstet mit Paprika. Testprodukt."},
+{id:"n2",cat:"snack",name:"Salznüsse",size:"200 g",kind:"bag",c:"#fbbf24",price:2.49,stock:19,desc:"Leicht gesalzen. Testprodukt."},
+{id:"n3",cat:"snack",name:"Laugenbrezel",size:"200 g",kind:"bag",c:"#d97706",price:1.99,stock:7,desc:"Knusprig und frisch. Testprodukt."},
+{id:"ch1",cat:"chips",name:"Chips Classic",size:"150 g",kind:"bag",c:"#facc15",price:2.19,stock:23,desc:"Klassisch gesalzen. Testprodukt."},
+{id:"ch2",cat:"chips",name:"Chips Sour Cream",size:"150 g",kind:"bag",c:"#e5e7eb",price:2.19,stock:12,desc:"Cremig-säuerlich. Testprodukt."},
+{id:"ch3",cat:"chips",name:"Tortilla Chili",size:"125 g",kind:"bag",c:"#ef4444",price:2.39,stock:6,desc:"Scharf und würzig. Testprodukt."},
+{id:"x1",cat:"intl",name:"Kirsch-Limo aus Tschechien",size:"330 ml",kind:"bottle",c:"#be123c",price:2.49,stock:5,desc:"Internationale Auswahl. Testprodukt."},
+{id:"x2",cat:"intl",name:"Matcha-Limo aus Japan",size:"330 ml",kind:"bottle",c:"#86efac",price:2.99,stock:4,desc:"Grüner Tee, leicht süß. Testprodukt."},
+{id:"x3",cat:"intl",name:"Ginger Beer aus England",size:"330 ml",kind:"can",c:"#f59e0b",price:2.69,stock:6,desc:"Kräftige Ingwernote. Testprodukt."},
+{id:"i1",cat:"eis",name:"Milch-Eis Vanille",size:"90 ml",kind:"cup",c:"#f0abfc",price:1.89,stock:10,ship:false,desc:"Nur Lieferung und Abholung, kein Versand."},
+{id:"i2",cat:"eis",name:"Eis am Stiel Erdbeere",size:"Stiel",kind:"stick",c:"#fda4af",price:1.59,stock:14,ship:false,desc:"Nur Lieferung und Abholung, kein Versand."},
+{id:"i3",cat:"eis",name:"Eis am Stiel Schoko",size:"Stiel",kind:"stick",c:"#78350f",price:1.59,stock:0,ship:false,desc:"Nur Lieferung und Abholung. Ausverkauft."},
+{id:"o1",cat:"other",name:"Kaugummi Minze",size:"14 Stück",kind:"box",c:"#34d399",price:0.99,stock:33,desc:"Frisch, zuckerfrei. Testprodukt."},
+{id:"o2",cat:"other",name:"Snack-Box klein",size:"Set",kind:"box",c:"#a855f7",price:4.99,stock:8,desc:"Mix aus Snacks und Süßem. Testprodukt."}
 ];
-const CATS=[["all","Alle"],["energy","Energy"],["soft","Softdrinks"],["water","Wasser"],["snack","Snacks"],["sweet","Süßes"],["ice","Eis"],["beer","Bier & Getränke"]];
+const CATS=[["all","Alle"],["energy","Energy"],["soft","Softdrinks"],["water","Wasser"],["beer","Bier & Biermix"],["sweet","Süßigkeiten"],["choco","Schokolade"],["snack","Snacks"],["chips","Chips"],["intl","International"],["eis","Eis"],["other","Weitere"]];
 const LEVELS=[{xp:0,name:"STARTER"},{xp:100,name:"REGULAR"},{xp:300,name:"INSIDER"},{xp:700,name:"VIP"},{xp:1500,name:"LEGEND"}];
 const REWARDS=[{lv:1,t:"Gratis-Stempel (Demo)"},{lv:2,t:"10 % Rabatt (Demo)"},{lv:3,t:"Gratis Getränk (Demo)"},{lv:4,t:"VIP-Tasting (Demo)"},{lv:5,t:"Legend-Paket (Demo)"}];
 const BANNERS=[
@@ -225,6 +258,70 @@ const BANNERS=[
  {t:"Dein Platz in der Zone",p:"Mitnehmen oder kurz bleiben. Bald mit Sitzecke.",g:"linear-gradient(150deg,#7e22ce,#09080D 70%)"}
 ];
 const ADMIN_PIN="1234";
+/* ================= KATALOG-SCHEMA ================= */
+/* ================= VISUALS (eigene Zeichnungen, keine Marken) ================= */
+const ICONS={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ shop:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ club:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z"/>',
+ offers:'<path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+ cart:'<path d="M3 4h2l2.4 11h10.2L20 7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+ wheel:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>',
+ news:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+ quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5"/><circle cx="12" cy="17" r=".6"/>',
+ medal:'<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-2 5 2-2-8"/>',
+ friends:'<circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3-5 6-5s5.2 1.5 6 5M15 15c2.6 0 4.5 1.4 5 4"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',
+ back:'<path d="M15 6l-6 6 6 6"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ gift:'<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M4 13h16M12 9v11M12 9c-2-4-6-3-5-1s5 1 5 1zM12 9c2-4 6-3 5-1s-5 1-5 1z"/>'
+};
+const ICON=(k,size=22,cls='')=>'<svg class="ic '+cls+'" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[k]||'')+'</svg>';
+/* Verpackungs-Zeichnungen: nur Formen und Farben, keine Schrift, keine Logos */
+function pack(p){
+ const c=p.c, id="g"+p.id;
+ const defs='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".45" stop-color="'+c+'" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>';
+ const sh='<ellipse cx="50" cy="113" rx="26" ry="4" fill="#000" opacity=".45"/>';
+ let body='';
+ switch(p.kind){
+  case "can": body='<rect x="30" y="20" width="40" height="88" rx="6" fill="url(#'+id+')"/><rect x="30" y="20" width="40" height="10" rx="4" fill="#cbd5e1"/><rect x="30" y="60" width="40" height="14" fill="#ffffff" opacity=".2"/><ellipse cx="50" cy="20" rx="20" ry="3" fill="#e2e8f0"/>'; break;
+  case "bottle": body='<path d="M42 10h16v12c0 4 6 8 6 16v62a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6V38c0-8 6-12 6-16z" fill="url(#'+id+')"/><rect x="38" y="52" width="24" height="26" rx="4" fill="#ffffff" opacity=".22"/><rect x="42" y="6" width="16" height="6" rx="2" fill="#94a3b8"/>'; break;
+  case "bag": body='<path d="M24 26q26-6 52 0l4 84q-30 6-60 0z" fill="url(#'+id+')"/><path d="M24 26q13 4 26 0t26 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><rect x="36" y="50" width="28" height="22" rx="3" fill="#ffffff" opacity=".2"/>'; break;
+  case "bar": body='<rect x="22" y="44" width="56" height="34" rx="4" fill="url(#'+id+')"/><path d="M40 44v34M60 44v34" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"/>'; break;
+  case "cup": body='<path d="M30 56h40l-6 44H36z" fill="url(#'+id+')"/><rect x="26" y="44" width="48" height="12" rx="4" fill="#e2e8f0"/>'; break;
+  case "stick": body='<rect x="48" y="78" width="4" height="30" rx="2" fill="#d6c7a1"/><path d="M34 18a16 16 0 0 1 32 0v56a16 16 0 0 1-32 0z" fill="url(#'+id+')"/><path d="M34 40h32" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>'; break;
+  case "box": body='<rect x="24" y="36" width="52" height="46" rx="6" fill="url(#'+id+')"/><rect x="24" y="36" width="52" height="10" rx="4" fill="#ffffff" opacity=".25"/>'; break;
+  default: body='<rect x="30" y="30" width="40" height="70" rx="8" fill="url(#'+id+')"/>';
+ }
+ return '<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+defs+sh+body+'</svg>';
+}
+PRODUCTS.forEach(p=>{p.icon='<span class="pk">'+pack(p)+'</span>'});
+
+const FLAGS={};
+PRODUCTS.forEach(p=>Object.assign(p,{alc:p.cat==="beer",ship:p.cat!=="eis"&&p.cat!=="beer"}));
+const FEATURES={alcoholSales:false,onlinePayment:false,lucidRegistered:false};
+/* Zahlungsanbieter: bewusst nicht verbunden. Keine Scheinzahlung. */
+const PAYMENT={provider:null};
+const SHIP={fee:4.9,freeFrom:40,days:"2–4 Werktage (Schätzung)"};
+const API_BASE=null; /* später: Supabase/Backend-URL */
+const api={
+ orders(){return S.orders||[]},
+ create(o){S.orders=[o,...(S.orders||[])];save();return o},
+ setStep(id,step){const o=(S.orders||[]).find(x=>x.id===id);if(o){o.step=step;save()}},
+ products(){return PRODUCTS}
+};
+function canSellOnline(p){ return !p.alc || FEATURES.alcoholSales }
+function stockInfo(p){
+ if(p.stock<=0)return {cls:"out",txt:"Ausverkauft (Test)"};
+ if(p.stock<=5)return {cls:"low",txt:"Nur noch "+p.stock+" (Test)"};
+ return {cls:"ok",txt:"Auf Lager (Test)"};
+}
+
 
 /* ================= Zustand (nur lokal, Demo) ================= */
 const KEY="zapfzone-app-v1";
@@ -253,7 +350,7 @@ function addXP(n,reason,notify=true){
 function spend(n,reason){S.xp=Math.max(0,S.xp-n);S.history.unshift({t:Date.now(),d:"-"+n+" XP",r:reason,k:"out"});save()}
 
 /* ================= Navigation ================= */
-const VIEWS=["home","shop","club","offers","profile","cart","loc","admin","spin","news","quiz","ach","friends","events","feedback"];
+const VIEWS=["home","shop","club","offers","profile","cart","loc","admin","spin","news","quiz","ach","friends","events","feedback","finder"];
 let cur="home";
 function go(v){
  if(!VIEWS.includes(v))return;
@@ -263,7 +360,7 @@ function go(v){
  const el=$("#v-"+v);if(el){el.scrollTop=0}
 }
 $$(".tab").forEach(t=>t.addEventListener("click",()=>{haptic(8);go(t.dataset.go)}));
-function render(v){({home:renderHome,shop:renderShop,club:renderClub,offers:renderOffers,profile:renderProfile,cart:renderCart,loc:renderLoc,admin:renderAdmin,spin:renderSpin,news:renderNews,quiz:renderQuiz,ach:renderAch,friends:renderFriends,events:renderEvents,feedback:renderFeedback})[v]?.()}
+function render(v){({home:renderHome,shop:renderShop,club:renderClub,offers:renderOffers,profile:renderProfile,cart:renderCart,loc:renderLoc,admin:renderAdmin,spin:renderSpin,news:renderNews,quiz:renderQuiz,ach:renderAch,friends:renderFriends,events:renderEvents,feedback:renderFeedback,finder:renderFinder})[v]?.()}
 
 /* ================= Splash & Onboarding ================= */
 function start(){
@@ -302,19 +399,21 @@ function bindCards(root){
 }
 function showProduct(id){
  const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
- const sim=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
+ const sim=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id&&x.stock>0).slice(0,4);
+ const st=stockInfo(p);
  const q=S.cart[id]||0;
  openSheet('<div class="part" style="--c:'+p.c+';height:190px;border-radius:20px;font-size:72px;margin-bottom:14px">'+p.icon+'</div>'+
  '<div class="eyebrow">'+esc(CATS.find(c=>c[0]===p.cat)[1])+'</div><h2 style="font-size:24px;margin:6px 0">'+esc(p.name)+'</h2><p class="muted">'+esc(p.desc)+'</p>'+
- '<div class="row"><span class="price" style="font-size:20px">'+eur(p.price)+'</span><span class="muted">'+p.size+'</span></div>'+
+ '<div class="row"><span class="price" style="font-size:20px">'+eur(p.price)+'</span><span class="muted">'+p.size+'</span></div><span class="stock '+st.cls+'">'+st.txt+'</span>'+
  '<div class="note" style="margin:10px 0">Testpreis und Testprodukt. Echte Preise und Bilder werden vor dem Start eingetragen.</div>'+
  '<div style="display:flex;gap:10px;margin-top:12px"><button class="btn" id="qMinus">−</button><span style="min-width:44px;text-align:center;align-self:center;font-size:18px" id="qVal">'+q+'</span><button class="btn" id="qPlus">+</button></div>'+
  '<button class="btn primary" id="addCart" style="margin-top:12px">In den Warenkorb</button>'+
  (sim.length?'<div class="eyebrow" style="margin:20px 0 10px">Ähnliche Produkte</div><div class="hscroll">'+sim.map((x,i)=>pcard(x,i)).join("")+'</div>':''));
  const set=n=>{S.cart[id]=Math.max(0,n);if(!S.cart[id])delete S.cart[id];save();$("#qVal").textContent=S.cart[id]||0};
- $("#qPlus").onclick=()=>{set((S.cart[id]||0)+1);haptic(8)};
+ $("#qPlus").onclick=()=>{if(!canSellOnline(p)){toast("Alkohol ist online noch nicht verkäuflich");return}if((S.cart[id]||0)>=p.stock){toast("Nicht mehr auf Lager (Test)");return}set((S.cart[id]||0)+1);haptic(8)};
  $("#qMinus").onclick=()=>{set((S.cart[id]||0)-1)};
- $("#addCart").onclick=()=>{set((S.cart[id]||0)+1);toast("✓ "+p.name+" im Warenkorb");haptic(14);updateBadge();closeSheet()};
+ if(p.stock<=0){$("#addCart").disabled=true;$("#addCart").textContent="Ausverkauft (Test)"}
+ $("#addCart").onclick=()=>{if(!canSellOnline(p)){toast("Alkohol ist online noch nicht verkäuflich");return}if((S.cart[id]||0)>=p.stock){toast("Nicht mehr auf Lager (Test)");return}set((S.cart[id]||0)+1);toast("✓ "+p.name+" im Warenkorb");haptic(14);updateBadge();closeSheet()};
  const sh=$("#sheetBody");bindCards(sh);
 }
 function updateBadge(){const n=cartCount();const b=$("#cartBadge");if(b){b.textContent=n;b.hidden=!n}}
@@ -348,24 +447,26 @@ function renderHome(){
 }
 
 /* ================= SHOP ================= */
-let sCat="all",sQ="",sSort="name";
+let sCat="all",sQ="",sSort="name",sPrice=0,sShip=false;
 function renderShop(){
  const shell=!$("#shopGrid");
  if(shell){
   $("#v-shop").innerHTML='<div style="padding-top:6px"><div class="eyebrow">Sortiment</div><h1 style="font-size:28px">Shop</h1></div>'+
   '<input class="search" id="sQ" placeholder="Produkt suchen …" value="'+esc(sQ)+'">'+
-  '<div class="chips" id="sChips">'+CATS.map(([k,t])=>'<button class="chip '+(sCat===k?"on":"")+'" data-c="'+k+'">'+t+'</button>').join("")+'</div>'+
+  '<div class="chips" id="sPrice">'+[[0,"Alle Preise"],[2,"bis 2 €"],[4,"bis 4 €"]].map(([v,t])=>'<button class="chip '+(sPrice===v?"on":"")+'" data-pr="'+v+'">'+t+'</button>').join("")+'<button class="chip '+(sShip?"on":"")+'" id="sShipBtn">📦 Versand möglich</button></div><div class="chips" id="sChips">'+CATS.map(([k,t])=>'<button class="chip '+(sCat===k?"on":"")+'" data-c="'+k+'">'+t+'</button>').join("")+'</div>'+
   '<div class="row" style="border:0;padding:4px 0 12px"><span class="muted" style="font-size:13px" id="sCount"></span><select class="select" id="sSort"><option value="name">Name</option><option value="asc">Preis ↑</option><option value="desc">Preis ↓</option></select></div>'+
   '<div class="grid2" id="shopGrid"><div class="sk"></div><div class="sk"></div></div>';
   $("#sSort").value=sSort;
   $("#sQ").addEventListener("input",e=>{sQ=e.target.value;drawGrid()});
   $("#sSort").addEventListener("change",e=>{sSort=e.target.value;drawGrid()});
+  $$("#sPrice [data-pr]").forEach(b=>b.addEventListener("click",()=>{sPrice=+b.dataset.pr;$$("#sPrice [data-pr]").forEach(x=>x.classList.toggle("on",x===b));drawGrid()}));
+  $("#sShipBtn").addEventListener("click",e=>{sShip=!sShip;e.currentTarget.classList.toggle("on",sShip);drawGrid()});
   $$("#sChips [data-c]").forEach(c=>c.addEventListener("click",()=>{sCat=c.dataset.c;$$("#sChips .chip").forEach(x=>x.classList.toggle("on",x===c));drawGrid()}));
   setTimeout(drawGrid,380);
  }else drawGrid();
 }
 function drawGrid(){
- let list=PRODUCTS.filter(p=>(sCat==="all"||p.cat===sCat)&&(p.name+" "+p.desc).toLowerCase().includes(sQ.trim().toLowerCase()));
+ let list=PRODUCTS.filter(p=>(sCat==="all"||p.cat===sCat)&&(p.name+" "+p.desc).toLowerCase().includes(sQ.trim().toLowerCase())&&(!sPrice||p.price<=sPrice)&&(!sShip||(p.ship&&!p.alc)));
  if(sSort==="asc")list.sort((a,b)=>a.price-b.price);else if(sSort==="desc")list.sort((a,b)=>b.price-a.price);else list.sort((a,b)=>a.name.localeCompare(b.name));
  const g=$("#shopGrid");if(!g)return;
  g.innerHTML=list.length?list.map((p,i)=>pcard(p,i)).join(""):'<div class="muted" style="grid-column:1/-1;text-align:center;padding:30px 0">Nichts gefunden.</div>';
@@ -375,65 +476,88 @@ function drawGrid(){
 
 /* ================= CART ================= */
 
-/* Zone: nur Testwerte, vor dem Start mit echter Liefergebietsliste ersetzen */
+/* Zone & Testwerte */
 const ZONE_PLZ=["38100","38102","38104","38106","38108","38110","38112","38114","38116","38118","38120","38122","38124","38126"];
-const DELIVERY={fee:3.5,min:15,slots:["17:00–18:00","18:00–19:00","19:00–20:00","20:00–21:00"]};
+const LOCAL={fee:3.5,min:15,slots:["17:00–18:00","18:00–19:00","19:00–20:00","20:00–21:00"]};
 const PICKUP_SLOTS=["Jetzt bereit","17:00","18:00","19:00","20:00"];
-const STATUS=["Bestellt","Bestätigt","Unterwegs","Übergeben"];
+const STATUS=["Bestellt","Zahlung bestätigt","Versandt / unterwegs","Übergeben"];
+function cartEntries(){return Object.entries(S.cart).filter(([,q])=>q>0).map(([id,q])=>({p:PRODUCTS.find(x=>x.id===id),q})).filter(x=>x.p)}
+function cartSum(){return cartEntries().reduce((a,e)=>a+e.p.price*e.q,0)}
+function shipFee(sum){return sum>=SHIP.freeFrom?0:SHIP.fee}
 function renderCart(){
- const entries=Object.entries(S.cart).filter(([,q])=>q>0);
- const hasBeer=entries.some(([id])=>PRODUCTS.find(x=>x.id===id)?.cat==="beer");
- const sum=cartTotal();
+ const items=cartEntries();
+ const sum=cartSum();
+ const hasAlc=items.some(e=>e.p.alc);
+ const allShip=items.every(e=>e.p.ship && canSellOnline(e.p));
+ const mode=S.mode||"abholung";
  const head='<div style="padding-top:6px"><button class="btn sm" data-go="shop" style="width:auto;margin-bottom:12px">← Shop</button><div class="eyebrow">Warenkorb</div><h1 style="font-size:28px">Deine Auswahl</h1></div>';
- if(!entries.length){
+ if(!items.length){
   $("#v-cart").innerHTML=head+'<div class="card" style="margin-top:14px;text-align:center;padding:40px 18px"><div style="font-size:40px">🛒</div><p class="muted">Dein Warenkorb ist leer.</p><button class="btn sm" data-go="shop" style="width:auto">Zum Shop</button></div>';
   $$("#v-cart [data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
   return;
  }
- const list=entries.map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id);return '<div class="row"><div style="min-width:0"><b style="font-family:Space Grotesk">'+p.icon+" "+esc(p.name)+'</b><div class="muted" style="font-size:12px">'+eur(p.price)+' × '+q+'</div></div><div style="display:flex;gap:6px;align-items:center"><button class="btn sm" data-dec="'+id+'" style="width:34px;padding:0">−</button><span style="min-width:22px;text-align:center">'+q+'</span><button class="btn sm" data-inc="'+id+'" style="width:34px;padding:0">+</button></div></div>'}).join("");
- const mode=S.mode||"pickup";
+ const list=items.map(e=>'<div class="row"><div style="min-width:0"><b style="font-family:Space Grotesk">'+e.p.icon+" "+esc(e.p.name)+'</b><div class="muted" style="font-size:12px">'+eur(e.p.price)+' × '+e.q+(e.p.ship?"":" · nur vor Ort")+'</div></div><div style="display:flex;gap:6px;align-items:center"><button class="btn sm" data-dec="'+e.p.id+'" style="width:34px;padding:0">−</button><span style="min-width:22px;text-align:center">'+e.q+'</span><button class="btn sm" data-inc="'+e.p.id+'" style="width:34px;padding:0">+</button></div></div>').join("");
+ const modeBtn=(k,t,sub,ok)=>'<button class="pcard" data-mode="'+k+'" '+(ok?"":"disabled")+' style="padding:12px;text-align:left;'+(mode===k?"border-color:var(--p);box-shadow:0 0 18px #a855f755;":"")+(ok?"":"opacity:.4")+'"><b style="font-family:Space Grotesk">'+t+'</b><div class="muted" style="font-size:11px">'+sub+'</div></button>';
  const plz=S.plz||"";
  const inZone=ZONE_PLZ.includes(plz);
- const fee=mode==="delivery"?DELIVERY.fee:0;
- const minOk=mode!=="delivery"||sum>=DELIVERY.min;
- const slots=mode==="delivery"?DELIVERY.slots:PICKUP_SLOTS;
+ const a=S.addr||{};
+ const fee= mode==="versand"?shipFee(sum): mode==="lieferung"?LOCAL.fee:0;
+ const total=sum+fee;
+ const slots= mode==="lieferung"?LOCAL.slots:PICKUP_SLOTS;
+ let form="";
+ if(mode==="versand"){
+  form='<div class="card" style="margin-top:12px"><div class="eyebrow" style="margin-bottom:8px">Versandadresse</div>'+
+   '<input class="field" id="aName" placeholder="Vor- und Nachname" value="'+esc(a.name||"")+'" style="margin-bottom:8px">'+
+   '<input class="field" id="aStreet" placeholder="Straße und Hausnummer" value="'+esc(a.street||"")+'" style="margin-bottom:8px">'+
+   '<div class="grid2"><input class="field" id="aPlz" inputmode="numeric" maxlength="5" placeholder="PLZ" value="'+esc(a.plz||"")+'"><input class="field" id="aCity" placeholder="Ort" value="'+esc(a.city||"")+'"></div>'+
+   '<p class="muted" style="font-size:12px;margin:10px 0 0">Versand '+SHIP.days+'. Versandkosten: '+(fee?eur(SHIP.fee):"kostenlos")+' (ab '+eur(SHIP.freeFrom)+' kostenlos). Testwerte.</p></div>';
+ } else if(mode==="lieferung"){
+  form='<div class="card" style="margin-top:12px"><div class="eyebrow" style="margin-bottom:8px">Postleitzahl (Braunschweig)</div><input class="field" id="plzIn" inputmode="numeric" maxlength="5" placeholder="z. B. 38100" value="'+esc(plz)+'"><div style="margin-top:8px;font-size:13px" class="'+(plz.length===5?(inZone?"pos":"neg"):"muted")+'">'+(plz.length<5?"Bitte PLZ eingeben.":inZone?"✓ Lieferung in deinem Gebiet möglich.":"Außerhalb der Testzone. Nur Versand möglich, falls Artikel versandfähig sind.")+'</div><p class="muted" style="font-size:12px;margin:8px 0 0">Mindestbestellwert (Test): '+eur(LOCAL.min)+'</p></div>';
+ }
+ const slotBlock= mode==="versand"?"":'<div class="card" style="margin-top:12px"><div class="eyebrow" style="margin-bottom:8px">'+(mode==="lieferung"?"Lieferzeit":"Abholzeit")+'</div><select class="select" id="slotIn" style="width:100%">'+slots.map(x=>'<option '+(S.slot===x?"selected":"")+'>'+x+'</option>').join("")+'</select></div>';
+ const ok=(mode==="versand"&&a.name&&a.street&&a.plz&&a.plz.length===5&&a.city&&S.agb&&allShip)||(mode==="lieferung"&&inZone&&sum>=LOCAL.min&&S.agb&&!hasAlc)||(mode==="abholung"&&S.agb);
  $("#v-cart").innerHTML=head+
- '<div class="card" style="margin-top:10px">'+list+'<div class="row" style="border-top:1px solid var(--line);margin-top:6px"><span>Waren</span><span>'+eur(sum)+'</span></div>'+(mode==="delivery"?'<div class="row"><span>Lieferung (Testwert)</span><span>'+eur(fee)+'</span></div>':'')+'<div class="row" style="border:0"><b>Gesamt</b><span class="price" style="font-size:20px">'+eur(sum+fee)+'</span></div></div>'+
- '<div class="eyebrow" style="margin:18px 0 8px">Wie erhältst du deine Bestellung?</div>'+
- '<div class="grid2"><button class="pcard" data-mode="delivery" style="padding:14px;text-align:left;'+(mode==="delivery"?"border-color:var(--p);box-shadow:0 0 18px #a855f755":"")+'"><b style="font-family:Space Grotesk">🛵 Lieferung</b><div class="muted" style="font-size:12px">Braunschweig, Testzone</div></button>'+
- '<button class="pcard" data-mode="pickup" style="padding:14px;text-align:left;'+(mode==="pickup"?"border-color:var(--p);box-shadow:0 0 18px #a855f755":"")+'"><b style="font-family:Space Grotesk">🏪 Abholung</b><div class="muted" style="font-size:12px">Im Laden abholen</div></button></div>'+
- (mode==="delivery"?'<div class="card" style="margin-top:12px"><div class="eyebrow" style="margin-bottom:8px">Postleitzahl</div><input class="field" id="plzIn" inputmode="numeric" maxlength="5" placeholder="z. B. 38100" value="'+esc(plz)+'"><div style="margin-top:8px;font-size:13px" class="'+(plz.length===5?(inZone?"pos":"neg"):"muted")+'">'+(plz.length<5?"Bitte PLZ eingeben.":inZone?"✓ Lieferung in deinem Gebiet möglich.":"Außerhalb der Testzone. Keine Lieferung möglich.")+'</div><p class="muted" style="font-size:12px;margin:8px 0 0">Mindestbestellwert (Test): '+eur(DELIVERY.min)+'</p></div>':'')+
- '<div class="card" style="margin-top:12px"><div class="eyebrow" style="margin-bottom:8px">Zeitfenster</div><select class="select" id="slotIn" style="width:100%">'+slots.map(x=>'<option '+(S.slot===x?"selected":"")+'>'+x+'</option>').join("")+'</select></div>'+
- (hasBeer?'<div class="note" style="margin-top:12px">Dein Warenkorb enthält Alkohol. Der Empfänger muss mindestens 18 Jahre alt sein und sich bei Übergabe ausweisen. Ohne Ausweis wird nicht übergeben.</div>':'')+
- '<div class="note" style="margin-top:10px">Bezahlung bei Übergabe oder Abholung (bar oder Karte). Es gibt keine Online-Zahlung. Vor dem Start prüfen Jurist und Steuerberater Widerrufsrecht, Impressum, Datenschutz und Jugendschutz.</div>'+
- '<button class="btn primary" id="orderBtn" style="margin-top:14px" '+((mode==="delivery"&&(!inZone||!minOk))?"disabled":"")+'>'+(mode==="delivery"?"Lieferung bestellen":"Abholung bestellen")+'</button>';
- $("#v-cart").querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{S.cart[b.dataset.inc]=(S.cart[b.dataset.inc]||0)+1;save();updateBadge();renderCart()});
- $("#v-cart").querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{const id=b.dataset.dec;S.cart[id]=(S.cart[id]||1)-1;if(S.cart[id]<=0)delete S.cart[id];save();updateBadge();renderCart()});
- $("#v-cart").querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;S.slot=null;save();renderCart()});
+  '<div class="card" style="margin-top:10px">'+list+'<div class="row" style="border-top:1px solid var(--line);margin-top:6px"><span>Waren</span><span>'+eur(sum)+'</span></div>'+(fee?'<div class="row"><span>'+(mode==="versand"?"Versand":"Lieferung")+'</span><span>'+eur(fee)+'</span></div>':'')+'<div class="row" style="border:0"><b>Gesamt</b><span class="price" style="font-size:20px">'+eur(total)+'</span></div></div>'+
+  (hasAlc?'<div class="note" style="margin-top:12px">Alkohol ist online noch nicht verkaufbar. Entferne ihn oder hole ihn im Laden ab.</div>':'')+
+  '<div class="eyebrow" style="margin:18px 0 8px">Wie erhältst du deine Bestellung?</div>'+
+  '<div class="grid2">'+modeBtn("abholung","🏪 Abholung","Im Laden",true)+modeBtn("lieferung","🛵 Lieferung","Braunschweig",!hasAlc)+'</div>'+
+  '<div class="grid2" style="margin-top:8px">'+modeBtn("versand","📦 Versand","Deutschland, nur verpackte Artikel",allShip)+'<div></div></div>'+
+  form+slotBlock+
+  '<div class="card" style="margin-top:12px"><div class="eyebrow" style="margin-bottom:8px">Zahlung</div><p class="muted" style="font-size:13px;margin:0">'+(PAYMENT.provider?"":"Online-Zahlung ist noch nicht angebunden. Die Bestellung wird mit Status „Zahlung ausstehend“ angelegt. Es wird nichts abgebucht.")+'</p></div>'+
+  '<label class="check" style="margin-top:12px"><input type="checkbox" id="agbIn" '+(S.agb?"checked":"")+'><span>Ich habe die AGB, die Widerrufsbelehrung und die Datenschutzerklärung gelesen. <i>(Platzhalter, vor Start durch Jurist prüfen)</i></span></label>'+
+  '<button class="btn primary" id="orderBtn" style="margin-top:14px" '+(ok?"":"disabled")+'>Bestellung anlegen</button>'+
+  '<p class="muted" style="font-size:12px;margin:10px 0 0;text-align:center">Gesamt '+eur(total)+' · Zahlung ausstehend</p>';
+ $$("#v-cart [data-inc]").forEach(b=>b.onclick=()=>{S.cart[b.dataset.inc]=(S.cart[b.dataset.inc]||0)+1;save();updateBadge();renderCart()});
+ $$("#v-cart [data-dec]").forEach(b=>b.onclick=()=>{const id=b.dataset.dec;S.cart[id]=(S.cart[id]||1)-1;if(S.cart[id]<=0)delete S.cart[id];save();updateBadge();renderCart()});
+ $$("#v-cart [data-mode]").forEach(b=>b.onclick=()=>{if(b.disabled)return;S.mode=b.dataset.mode;S.slot=null;save();renderCart()});
  const pi=$("#plzIn");if(pi)pi.oninput=()=>{S.plz=pi.value.replace(/\D/g,"").slice(0,5);save();renderCart();setTimeout(()=>{const x=$("#plzIn");if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length)}},0)};
- $("#slotIn").onchange=e=>{S.slot=e.target.value;save()};
- const ob=$("#orderBtn");if(ob)ob.onclick=()=>{
-  const slot=$("#slotIn").value;
+ ["aName","aStreet","aPlz","aCity"].forEach(id=>{const el=$("#"+id);if(el)el.oninput=()=>{S.addr=S.addr||{};const k={aName:"name",aStreet:"street",aPlz:"plz",aCity:"city"}[id];S.addr[k]=el.value.replace(/\s+$/,"").slice(0,60);if(k==="plz")S.addr.plz=el.value.replace(/\D/g,"").slice(0,5);save();const btn=$("#orderBtn");if(btn){}}});
+ const sl=$("#slotIn");if(sl)sl.onchange=e=>{S.slot=e.target.value;save()};
+ $("#agbIn").onchange=e=>{S.agb=e.target.checked;save();renderCart()};
+ const ob=$("#orderBtn");
+ if(ob)ob.onclick=()=>{
   const id="ZZ-"+uid(5);
-  const order={id,t:Date.now(),items:{...S.cart},sum:sum+fee,mode,slot,plz:mode==="delivery"?plz:"",step:0,status:"Demo"};
-  S.orders.unshift(order);S.cart={};save();updateBadge();haptic(30);
-  addXP(Math.max(1,Math.floor(sum)),"Bestellung "+id);stampAdd(1);
-  renderOrder(order.id);
+  const order={id,t:Date.now(),items:{...S.cart},sum:total,fee,mode,slot:S.slot||slots[0],plz:mode==="lieferung"?plz:"",addr:mode==="versand"?{...S.addr}:null,step:0,payment:"ausstehend"};
+  api.create(order);
+  S.cart={};save();updateBadge();haptic(30);
+  stampAdd(1);
+  renderOrder(id);
  };
 }
 function renderOrder(id){
- const o=S.orders.find(x=>x.id===id);if(!o)return;
- const pick=o.mode==="pickup";
+ const o=(S.orders||[]).find(x=>x.id===id);if(!o)return;
+ const mode=o.mode;
  const step=Math.min(o.step||0,STATUS.length-1);
- $("#v-cart").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="profile" style="width:auto;margin-bottom:12px">← Profil</button><div class="eyebrow">Bestellung '+o.id+'</div><h1 style="font-size:26px">'+(pick?"Zum Abholen bereit":"Wird geliefert")+'</h1></div>'+
- (pick?'<div class="card" style="margin-top:14px;text-align:center"><div class="qr">'+qrSvg("ZZ-ORDER|"+o.id)+'</div><p class="muted" style="font-size:12px;margin:0">Zeige diesen Code im Laden. Zeitfenster: '+o.slot+'.</p></div>':
- '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:8px">Status (Demo)</div>'+STATUS.map((x,i)=>'<div class="row"><span style="'+(i<=step?"color:#fff":"color:#6b6680")+'">'+(i<=step?"●":"○")+" "+x+'</span></div>').join("")+'<p class="muted" style="font-size:12px;margin:8px 0 0">Zeitfenster: '+o.slot+' · PLZ '+esc(o.plz)+'</p></div>')+
- '<div class="card" style="margin-top:14px"><div class="row" style="border:0"><b>Gesamt</b><span class="price">'+eur(o.sum)+'</span></div><p class="muted" style="font-size:12px;margin:6px 0 0">Bezahlung '+(pick?"bei Abholung":"bei Übergabe")+'.</p></div>'+
- (!pick&&step<STATUS.length-1?'<button class="btn" id="nextStep" style="margin-top:14px">Nächster Status (nur Demo)</button>':'');
+ const timeline=STATUS.map((x,i)=>'<div class="row"><span style="'+(i<=step?"color:#fff":"color:#6b6680")+'">'+(i<=step?"●":"○")+" "+x+'</span></div>').join("");
+ const body= mode==="abholung"
+  ? '<div class="card" style="margin-top:14px;text-align:center"><div class="qr">'+qrSvg("ZZ-ORDER|"+o.id)+'</div><p class="muted" style="font-size:12px;margin:0">Zeige diesen Code im Laden. Zeitfenster: '+esc(o.slot)+'.</p></div>'
+  : '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:8px">Status (Demo)</div>'+timeline+(mode==="versand"?'<p class="muted" style="font-size:12px;margin:8px 0 0">Sendungsnummer: wird nach dem Versand eingetragen (Platzhalter).</p>':'<p class="muted" style="font-size:12px;margin:8px 0 0">Zeitfenster: '+esc(o.slot)+'</p>')+'</div>';
+ $("#v-cart").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="profile" style="width:auto;margin-bottom:12px">← Profil</button><div class="eyebrow">Bestellung '+o.id+'</div><h1 style="font-size:26px">'+({abholung:"Zum Abholen",lieferung:"Wird geliefert",versand:"Versand"}[mode])+'</h1></div>'+body+
+ '<div class="card" style="margin-top:14px"><div class="row" style="border:0"><b>Gesamt</b><span class="price">'+eur(o.sum)+'</span></div><p class="muted" style="font-size:12px;margin:6px 0 0">Zahlung: '+(o.payment==="ausstehend"?"ausstehend (kein Zahlungsanbieter verbunden)":"bestätigt")+'</p></div>'+
+ (mode!=="abholung"&&step<STATUS.length-1?'<button class="btn" id="nextStep" style="margin-top:14px">Nächster Status (nur Demo)</button>':'');
  $("#v-cart").querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
- const ns=$("#nextStep");if(ns)ns.onclick=()=>{o.step=Math.min(STATUS.length-1,(o.step||0)+1);save();renderOrder(id)};
+ const ns=$("#nextStep");if(ns)ns.onclick=()=>{api.setStep(id,Math.min(STATUS.length-1,(o.step||0)+1));renderOrder(id)};
 }
-
 $("#cartBtn").addEventListener("click",()=>{haptic(8);go("cart")});
 /* ================= Z-CLUB & QR ================= */
 function qrSvg(text){
@@ -754,12 +878,51 @@ function renderFeedback(){
 /* --- Startseite: Kachel-Menü --- */
 function homeTiles(){
  return '<div class="eyebrow" style="margin:22px 0 4px">Entdecken</div><div class="tiles">'+
- [["spin","🎡","Glücksrad"],["news","📰","News"],["quiz","🧠","Quiz"],["ach","🏅","Erfolge"],["friends","👥","Freunde"],["events","📅","Events"],["feedback","💬","Feedback"],["loc","📍","Standort"]]
- .map(([v,i,t])=>'<button class="tile" data-go="'+v+'"><i>'+i+'</i>'+t+'</button>').join("")+'</div>';
+ [["spin","🎡","Glücksrad"],["news","📰","News"],["quiz","🧠","Quiz"],["ach","🏅","Erfolge"],["friends","👥","Freunde"],["events","📅","Events"],["feedback","💬","Feedback"],["finder","🔎","Z-Finder"],["loc","📍","Standort"]]
+ .map(([v,i,t])=>'<button class="tile" data-go="'+v+'"><i>'+ICON({spin:"wheel",news:"news",quiz:"quiz",ach:"medal",friends:"friends",events:"cal",feedback:"chat",finder:"search",loc:"pin"}[v],24)+'</i>'+t+'</button>').join("")+'</div>';
+}
+
+
+/* ================= Z-FINDER (Struktur; aktuell Regel-Logik, KEINE KI) ================= */
+const Z_TAGS=[
+ {k:"sweet",w:["süß","suess","sweet","zucker","naschen","schoko","gummi"],cats:["sweet","choco"]},
+ {k:"energy",w:["energy","energie","wach","munter","power"],cats:["energy"]},
+ {k:"snack",w:["salz","chips","snack","herzhaft","knabber","nuss"],cats:["snack","chips"]},
+ {k:"fresh",w:["erfrisch","durst","wasser","leicht","limo","frisch"],cats:["water","soft"]},
+ {k:"party",w:["party","abend","freunde","film","gaming"],cats:["snack","chips","sweet","choco","energy","soft"]}
+];
+function zfMatch(q,budget){
+ const t=q.toLowerCase();
+ const hits=Z_TAGS.filter(x=>x.w.some(w=>t.includes(w)));
+ const cats=new Set(hits.flatMap(h=>h.cats));
+ const list=PRODUCTS.filter(p=>canSellOnline(p)||p.alc===false||!p.alc)
+  .filter(p=>!budget||p.price<=budget)
+  .map(p=>{let sc=0,why=[];if(cats.size&&cats.has(p.cat)){sc+=3;why.push("passt zu deiner Wahl")}
+   if(budget){sc+=1;why.push("im Budget")}
+   if(!cats.size)sc+=0.5;
+   return {p,sc,why}})
+  .filter(x=>cats.size===0||x.sc>=3)
+  .sort((a,b)=>b.sc-a.sc||a.p.price-b.p.price);
+ return {list,tags:hits.map(h=>h.k)};
+}
+function renderFinder(){
+ const q=S.zfQuery||"";const bud=S.zfBudget||"";
+ const res=q||bud?zfMatch(q,+bud||0).list.slice(0,8).map(x=>x.p):[];
+ $("#v-finder").innerHTML='<div style="padding-top:6px"><button class="btn sm" data-go="home" style="width:auto;margin-bottom:12px">← Zurück</button><div class="eyebrow">Z-Finder</div><h1 style="font-size:28px">Was darf es sein?</h1><p class="muted" style="margin:4px 0 0">Schreib, worauf du Lust hast, z. B. „süß aber nicht zu schwer“.</p></div>'+
+ '<div class="card" style="margin-top:14px"><input class="field" id="zfQ" placeholder="z. B. Energy zum Lernen" value="'+esc(q)+'"><div class="grid2" style="margin-top:10px"><input class="field" id="zfB" inputmode="decimal" placeholder="Budget in € (optional)" value="'+esc(bud)+'"><button class="btn primary" id="zfGo">Suchen</button></div></div>'+
+ '<div class="note" style="margin-top:12px">Demo-Logik mit Stichwörtern. Kein KI-Modell. Preise und Verfügbarkeit kommen aus dem Katalog, nichts wird erfunden.</div>'+
+ '<div class="eyebrow" style="margin:18px 0 10px">'+(res.length?"Passende Produkte":(q||bud?"Keine Treffer":"Vorschläge"))+'</div>'+
+ '<div class="grid2">'+((res.length?res:PRODUCTS.filter(p=>!p.alc).slice(0,4)).map((p,i)=>pcard(p,i)).join(""))+'</div>'+
+ '<button class="btn" id="zfSurprise" style="margin-top:14px">🎲 Überrasch mich</button>';
+ $$("#v-finder [data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+ $("#zfGo").onclick=()=>{S.zfQuery=$("#zfQ").value.trim();S.zfBudget=$("#zfB").value.replace(",",".").trim();save();renderFinder()};
+ $("#zfSurprise").onclick=()=>{const pool=PRODUCTS.filter(p=>!p.alc&&!S.favs.includes(p.id));const p=pool[Math.floor(Math.random()*pool.length)];if(p)showProduct(p.id)};
+ bindCards($("#v-finder"));
 }
 
 /* ================= Start ================= */
 updateBadge();
+$$(".tab").forEach(t=>{const m={home:"home",shop:"shop",club:"club",offers:"offers",profile:"user"}[t.dataset.go];const i=t.querySelector("i");if(i&&m)i.innerHTML=ICON(m,22)});
 window.addEventListener("error",()=>{});
 </script>
 </body>
