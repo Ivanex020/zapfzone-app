@@ -39,7 +39,7 @@
       e_email: "Diese E-Mail-Adresse wird nicht akzeptiert.", e_signup_off: "Registrierung ist gerade geschlossen.", e_same_pw: "Bitte wähle ein anderes Passwort als bisher.",
       e_smtp: "E-Mail-Versand ist noch nicht eingerichtet. Bitte später erneut versuchen.", e_session: "Deine Sitzung ist abgelaufen. Bitte melde dich neu an.",
       e_not_configured: "Konten sind noch nicht freigeschaltet.",
-      onb_or: "oder", onb_account: "Mit Konto anmelden", onb_create: "Konto erstellen", onb_guest_hint: "Ohne Konto weiter: Daten bleiben auf diesem Gerät.",
+      onb_or: "oder", onb_account: "Mit Konto anmelden", onb_create: "Konto erstellen", onb_guest_hint: "Ohne Konto weiter: Daten bleiben auf diesem Gerät.", onb_acc_sub: "Dein Konto für die Zone", onb_acc_p: "Ein Konto für App und Kiosk: Z-Club, Glücksrad und Favoriten auf jedem Gerät.", au_ref: "Einladungscode (optional)", v_ref: "Code: ZZ- und 6 Zeichen, z. B. ZZ-AB12CD.",
       pd_title: "Persönliche Daten", pd_phone: "Telefon (optional)", pd_saved: "Gespeichert und synchronisiert.", pd_email_ro: "E-Mail (Anmeldung)",
       cp_title: "Meine Gutscheine", cp_empty: "Noch keine Gutscheine. Gutscheine aus dem Z-Club erscheinen hier.", cp_used: "eingelöst", cp_test: "Test",
       help_title: "Hilfe & Support", help_q1: "Wie bekomme ich echte Z-Points?", help_a1: "Echte Z-Points werden nur nach einem bestätigten Kauf im Kiosk auf dein Konto gebucht. Zeige dafür deinen Mitglieds-QR.",
@@ -94,7 +94,7 @@
       e_email: "This e-mail address is not accepted.", e_signup_off: "Sign-up is closed right now.", e_same_pw: "Please choose a different password.",
       e_smtp: "E-mail sending is not set up yet. Please try again later.", e_session: "Your session expired. Please sign in again.",
       e_not_configured: "Accounts are not open yet.",
-      onb_or: "or", onb_account: "Sign in with account", onb_create: "Create account", onb_guest_hint: "Continue without an account: data stays on this device.",
+      onb_or: "or", onb_account: "Sign in with account", onb_create: "Create account", onb_guest_hint: "Continue without an account: data stays on this device.", onb_acc_sub: "Your account for the zone", onb_acc_p: "One account for app and kiosk: Z-Club, lucky wheel and favourites on every device.", au_ref: "Invite code (optional)", v_ref: "Code: ZZ- and 6 characters, e.g. ZZ-AB12CD.",
       pd_title: "Personal data", pd_phone: "Phone (optional)", pd_saved: "Saved and synced.", pd_email_ro: "E-mail (sign-in)",
       cp_title: "My coupons", cp_empty: "No coupons yet. Coupons from Z-Club appear here.", cp_used: "redeemed", cp_test: "Test",
       help_title: "Help & support", help_q1: "How do I get real Z-Points?", help_a1: "Real Z-Points are booked to your account only after a confirmed purchase in the kiosk. Show your member QR.",
@@ -149,7 +149,7 @@
       e_email: "Ця адреса не приймається.", e_signup_off: "Реєстрацію зараз закрито.", e_same_pw: "Обери інший пароль.",
       e_smtp: "Надсилання листів ще не налаштовано. Спробуй пізніше.", e_session: "Сесія закінчилась. Увійди знову.",
       e_not_configured: "Акаунти ще не відкриті.",
-      onb_or: "або", onb_account: "Увійти в акаунт", onb_create: "Створити акаунт", onb_guest_hint: "Без акаунта: дані залишаються на цьому пристрої.",
+      onb_or: "або", onb_account: "Увійти в акаунт", onb_create: "Створити акаунт", onb_guest_hint: "Без акаунта: дані залишаються на цьому пристрої.", onb_acc_sub: "Твій акаунт для Zone", onb_acc_p: "Один акаунт для застосунку й кіоску: Z-Club, колесо фортуни й улюблене на будь-якому пристрої.", au_ref: "Код запрошення (необов'язково)", v_ref: "Код: ZZ- і 6 символів, напр. ZZ-AB12CD.",
       pd_title: "Особисті дані", pd_phone: "Телефон (необов'язково)", pd_saved: "Збережено й синхронізовано.", pd_email_ro: "E-mail (вхід)",
       cp_title: "Мої купони", cp_empty: "Купонів ще немає. Купони Z-Club з'являться тут.", cp_used: "використано", cp_test: "Тест",
       help_title: "Допомога та підтримка", help_q1: "Як отримати справжні Z-Points?", help_a1: "Справжні Z-Points нараховуються лише після підтвердженої покупки в кіоску. Покажи свій QR учасника.",
@@ -204,7 +204,7 @@
       e_email: "Этот адрес не принимается.", e_signup_off: "Регистрация сейчас закрыта.", e_same_pw: "Выбери другой пароль.",
       e_smtp: "Отправка писем ещё не настроена. Попробуй позже.", e_session: "Сессия истекла. Войди снова.",
       e_not_configured: "Аккаунты ещё не открыты.",
-      onb_or: "или", onb_account: "Войти в аккаунт", onb_create: "Создать аккаунт", onb_guest_hint: "Без аккаунта: данные остаются на этом устройстве.",
+      onb_or: "или", onb_account: "Войти в аккаунт", onb_create: "Создать аккаунт", onb_guest_hint: "Без аккаунта: данные остаются на этом устройстве.", onb_acc_sub: "Твой аккаунт для Zone", onb_acc_p: "Один аккаунт для приложения и киоска: Z-Club, колесо удачи и избранное на любом устройстве.", au_ref: "Код приглашения (необязательно)", v_ref: "Код: ZZ- и 6 символов, напр. ZZ-AB12CD.",
       pd_title: "Личные данные", pd_phone: "Телефон (необязательно)", pd_saved: "Сохранено и синхронизировано.", pd_email_ro: "E-mail (вход)",
       cp_title: "Мои купоны", cp_empty: "Купонов пока нет. Купоны Z-Club появятся здесь.", cp_used: "использован", cp_test: "Тест",
       help_title: "Помощь и поддержка", help_q1: "Как получить настоящие Z-Points?", help_a1: "Настоящие Z-Points начисляются только после подтверждённой покупки в киоске. Покажи свой QR участника.",
@@ -303,6 +303,7 @@
         field("auPw", T("au_pw"), "password", 'autocomplete="new-password" maxlength="72" required aria-describedby="auPwHint"') +
         '<p class="v1-hint" id="auPwHint">' + h(T("au_pw_hint")) + '</p>' +
         field("auPw2", T("au_pw2"), "password", 'autocomplete="new-password" maxlength="72" required') +
+        field("auRef", T("au_ref"), "text", 'autocomplete="off" autocapitalize="characters" maxlength="9" placeholder="ZZ-XXXXXX"', data.ref || refCode()) +
         '<label class="check"><input type="checkbox" id="auAge"><span>' + h(T("au_age")) + '</span></label><div class="ferr" id="auAgeErr"></div>' +
         '<label class="check"><input type="checkbox" id="auTerms"><span>' + h(T("au_terms")) + ' <button type="button" class="linkbtn" id="auPriv">' + h(T("au_terms_link")) + '</button></span></label><div class="ferr" id="auTermsErr"></div>' +
         '<div class="ferr" id="auErr" role="alert"></div>' +
@@ -352,18 +353,23 @@
     if (mode === "register") form.onsubmit = function (ev) {
       ev.preventDefault();
       var o = { firstName: g("auFirst").value.trim(), lastName: g("auLast").value.trim(), email: g("auMail").value.trim(), password: g("auPw").value, language: lang(), terms: g("auTerms").checked };
-      ["auFirst", "auMail", "auPw", "auPw2", "auAge", "auTerms"].forEach(function (i) { setErr(i); }); g("auErr").textContent = "";
+      ["auFirst", "auMail", "auPw", "auPw2", "auRef", "auAge", "auTerms"].forEach(function (i) { setErr(i); }); g("auErr").textContent = "";
+      var ref = (g("auRef").value || "").trim().toUpperCase();
       var first = null, bad = function (id, msg) { setErr(id, msg); if (!first) first = id; };
       if (o.firstName.length < 2 || o.firstName.length > 40) bad("auFirst", T("v_first"));
       if (!emailOk(o.email)) bad("auMail", T("v_email"));
       if (!pwOk(o.password)) bad("auPw", T("v_pw"));
       if (g("auPw2").value !== o.password) bad("auPw2", T("v_pw2"));
+      if (ref && !/^ZZ-[A-Z0-9]{6}$/.test(ref)) bad("auRef", T("v_ref"));
+      else if (ref) o.referredBy = ref;
       if (!g("auAge").checked) bad("auAge", T("v_age"));
       if (!o.terms) bad("auTerms", T("v_terms"));
       if (first) { g(first).focus(); return; }
       var btn = g("auGo"); busy(btn, true);
       B.signUp(o).then(function (r) {
-        if (!S.name) { S.name = o.firstName; save(); }
+        if (!S.name) S.name = o.firstName;
+        if (o.referredBy && o.referredBy !== S.memberId) S.referredBy = o.referredBy;
+        save();
         if (r.needsConfirm) { resendUntil = Date.now() + 60000; openAuth("confirm", { email: o.email, maybe: r.maybeExists }); }
         else { closeSheet(); onboardDone(); }
       }).catch(function (e) { busy(btn, false); g("auErr").textContent = errText(e); });
@@ -413,22 +419,43 @@
   function onboardDone() {
     if (!S.onboarded) {
       S.onboarded = true; if (!S.memberId) S.memberId = "ZZ-" + uid(6);
+      try {
+        if (!S.history.length) addXP(10, "hr_welcome");
+        if (S.referredBy && !S.refBonusDone) { S.refBonusDone = true; addXP(25, "hr_ref"); }
+      } catch (e) { /* ignore */ }
       save(); var o = $("#onb"); if (o) o.hidden = true; $("#app").hidden = false; go("home");
     }
   }
 
-  /* ---------------- Onboarding: Konto-Optionen ---------------- */
+  /* ---------------- Onboarding: nur Anmelden / Registrieren ----------------
+     With a backend the start screen asks for no name any more: an account is
+     needed for the app. Name and invite code are part of the registration. */
+  function refCode() {
+    var q = new URLSearchParams(location.search).get("ref") || ($("#obRef") || {}).value || "";
+    q = String(q).trim().toUpperCase();
+    return /^ZZ-[A-Z0-9]{6}$/.test(q) ? q : "";
+  }
   function onbButtons() {
-    var go1 = $("#obGo"); if (!go1 || $("#v1Onb")) return;
+    var go1 = $("#obGo"), onb = $("#onb"); if (!go1 || !onb || $("#v1Onb")) return;
+    if (!B.configured) return;   /* device mode: old guest start screen */
+    onb.classList.add("v1-onb-acc");
+    ["#obName", "#obRef", "#obGo"].forEach(function (sel) { var e = $(sel); if (e) e.style.display = "none"; });
+    Array.prototype.forEach.call(onb.querySelectorAll("label.check"), function (l) { l.style.display = "none"; });
+    var ft = onb.querySelector('[data-t="onb_foot"]'); if (ft) ft.style.display = "none";
+    var ey = onb.querySelector(".eyebrow"); if (ey) { ey.removeAttribute("data-t"); ey.textContent = T("onb_acc_sub"); }
     var box = document.createElement("div"); box.id = "v1Onb"; box.className = "v1-onb";
-    if (B.configured) {
-      box.innerHTML = '<div class="v1-or"><span>' + h(T("onb_or")) + '</span></div>' +
-        '<button class="btn" id="obLogin">' + h(T("onb_account")) + '</button><button class="btn" id="obReg" style="margin-top:10px">' + h(T("onb_create")) + '</button>' +
-        '<p class="muted v1-hint" style="text-align:center">' + h(T("onb_guest_hint")) + '</p>';
-    } else return;
+    box.innerHTML = '<p class="muted v1-onb-p">' + h(T("onb_acc_p")) + '</p>' +
+      '<button class="btn primary" id="obLogin">' + h(T("onb_account")) + '</button><button class="btn" id="obReg">' + h(T("onb_create")) + '</button>';
     go1.insertAdjacentElement("afterend", box);
-    var a = $("#obLogin"); if (a) a.onclick = function () { openAuth("login"); };
-    var r = $("#obReg"); if (r) r.onclick = function () { openAuth("register", { first: ($("#obName") || {}).value || "" }); };
+    $("#obLogin").onclick = function () { openAuth("login"); };
+    $("#obReg").onclick = function () { openAuth("register", { ref: refCode() }); };
+  }
+  /* account required: without a session the start screen is shown */
+  function needAccount() {
+    if (!B.configured || B.signedIn()) return;
+    if (S.onboarded) { S.onboarded = false; applying = true; try { save(); } finally { applying = false; } }
+    var o = $("#onb"), a = $("#app"); if (o) o.hidden = false; if (a) a.hidden = true;
+    try { closeSheet(); } catch (e) { /* ignore */ }
   }
   function refreshOnb() { var o = $("#v1Onb"); if (o) { o.remove(); } onbButtons(); }
 
@@ -517,8 +544,8 @@
     return T(k) + (B.syncState === "idle" && B.lastSync ? " · " + ago(B.lastSync) : "") + (B.syncState === "error" && B.lastError ? " · " + T(B.lastError) : "");
   }
   B.onChange(function (ev) {
-    if (ev && ev.type === "pulled") applyPulled(ev);
-    else if (ev === "signedout") onSignedOut();
+    if (ev && ev.type === "pulled") { applyPulled(ev); if (!S.onboarded) onboardDone(); }
+    else if (ev === "signedout") { onSignedOut(); needAccount(); }
     else if (ev === "recovery") setTimeout(function () { openAuth("newpw"); }, 300);
     else if (ev === "ready") refreshOnb();
     syncDot();
@@ -824,6 +851,12 @@
   var _setLang = window.setLang;
   window.setLang = function () { var r = _setLang.apply(this, arguments); refreshOnb(); syncDot(); return r; };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onbButtons); else onbButtons();
+  /* no stored session at all: show the start screen right away (no flash of the app) */
+  if (B.configured) {
+    var hasSess = false; try { hasSess = !!localStorage.getItem("zapfzone-auth"); } catch (e) { /* ignore */ }
+    if (!hasSess) needAccount();
+    B.ready.then(function () { needAccount(); });
+  }
   syncDot();
   /* the sign-in sheet can also be opened with #login / #register in the URL */
   if (/^#(login|register)$/.test(location.hash)) B.ready.then(function () { setTimeout(function () { if (!B.signedIn()) openAuth(location.hash.slice(1)); }, 3200); });
