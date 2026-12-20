@@ -258,7 +258,7 @@
   tx("co_done_p", "Demo: Es wurde nichts bezahlt, nichts versendet und nichts an den Kiosk übermittelt.", "Demo: nothing was paid, shipped or sent to the kiosk.", "Демо: нічого не оплачено, не відправлено і не передано в кіоск.", "Демо: ничего не оплачено, не отправлено и не передано в киоск.");
   tx("co_place", "Demo-Bestellung abschicken", "Place demo order", "Надіслати демо-замовлення", "Оформить демо-заказ");
   tx("co_done", "Demo-Bestellung erstellt", "Demo order created", "Демо-замовлення створено", "Демо-заказ создан");
-  tx("sh_sub", "Getränke, Snacks und Eis. Testpreise · Bestellen ist eine Demo.", "Drinks, snacks and ice cream. Test prices · ordering is a demo.", "Напої, снеки та морозиво. Тестові ціни · замовлення — демо.", "Напитки, снеки и мороженое. Тестовые цены · заказ — демо.");
+  tx("sh_sub", "Getränke, Snacks, Eis und mehr aus deinem Kiosk.", "Drinks, snacks, ice cream and more from your kiosk.", "Напої, снеки, морозиво та інше з твого кіоску.", "Напитки, снеки, мороженое и другое из твоего киоска.");
   tx("co_stamp", "Stempel gibt es nur für echte Käufe im Kiosk.", "Stamps are given only for real purchases in the kiosk.", "Штампи даються лише за справжні покупки в кіоску.", "Штампы даются только за настоящие покупки в киоске.");
 
   /* ---------------- kleine Helfer ---------------- */

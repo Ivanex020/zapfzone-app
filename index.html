@@ -16,6 +16,7 @@
 <script src="vendor/qrcode-1.4.4.js"></script>
 <script src="zz-config.js"></script>
 <!-- ZAPFZONE Control Center: shared demo data (same browser only, optional) -->
+<script src="catalog/zz-catalog.js"></script>
 <script src="zz-shared.js"></script>
 <script src="zz-adapter.js"></script>
 <style>
@@ -726,44 +727,19 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.01em}
 <script>
 "use strict";
 /* ================= Daten (Testdaten) ================= */
-const PRODUCTS=[
-{id:"e1",cat:"energy",name:"Energy Original",size:"250 ml",kind:"can",c:"#7c3aed",price:1.99,stock:24,desc:"Frisch, spritzig, mit Koffein. Testprodukt."},
-{id:"e2",cat:"energy",name:"Energy Zero",size:"250 ml",kind:"can",c:"#0891b2",price:1.99,stock:18,desc:"Zuckerfrei und kräftig. Testprodukt."},
-{id:"e3",cat:"energy",name:"Energy Tropical",size:"250 ml",kind:"can",c:"#db2777",price:2.19,stock:9,desc:"Tropische Früchte, leicht süß. Testprodukt."},
-{id:"e4",cat:"energy",name:"Energy Limette",size:"500 ml",kind:"can",c:"#65a30d",price:2.89,stock:0,desc:"Große Dose, Limette und Kräuter. Testprodukt, aktuell ausverkauft."},
-{id:"s1",cat:"soft",name:"Cola Klassik",size:"330 ml",kind:"bottle",c:"#451a03",price:1.69,stock:30,desc:"Der Klassiker, eiskalt. Testprodukt."},
-{id:"s2",cat:"soft",name:"Cola Zero",size:"330 ml",kind:"bottle",c:"#1f2937",price:1.69,stock:22,desc:"Ohne Zucker, voller Geschmack. Testprodukt."},
-{id:"s3",cat:"soft",name:"Limonade Zitrone",size:"330 ml",kind:"bottle",c:"#facc15",price:1.49,stock:15,desc:"Spritzig und erfrischend. Testprodukt."},
-{id:"s4",cat:"soft",name:"Orangenlimo",size:"330 ml",kind:"bottle",c:"#fb923c",price:1.49,stock:12,desc:"Fruchtig mit feiner Säure. Testprodukt."},
-{id:"s5",cat:"soft",name:"Eistee Pfirsich",size:"330 ml",kind:"bottle",c:"#fdba74",price:1.59,stock:8,desc:"Schwarztee mit Pfirsich. Testprodukt."},
-{id:"s6",cat:"soft",name:"Ginger Ale",size:"330 ml",kind:"can",c:"#a3e635",price:1.79,stock:14,desc:"Mit echter Ingwerschärfe. Testprodukt."},
-{id:"w1",cat:"water",name:"Mineralwasser still",size:"0,5 l",kind:"bottle",c:"#0ea5e9",price:0.99,stock:40,desc:"Klar und leicht. Testprodukt."},
-{id:"w2",cat:"water",name:"Mineralwasser classic",size:"0,5 l",kind:"bottle",c:"#38bdf8",price:0.99,stock:40,desc:"Mit feiner Kohlensäure. Testprodukt."},
-{id:"w3",cat:"water",name:"Wasser Gurke-Minze",size:"0,5 l",kind:"bottle",c:"#4ade80",price:1.49,stock:10,desc:"Mit Geschmack, ohne Zucker. Testprodukt."},
-{id:"b1",cat:"beer",name:"Pils aus der Dose",size:"0,5 l",kind:"can",c:"#d97706",price:2.19,stock:50,desc:"Herb und frisch. Nur vor Ort, Altersprüfung nötig."},
-{id:"b2",cat:"beer",name:"Helles Flasche",size:"0,5 l",kind:"bottle",c:"#b45309",price:2.29,stock:30,desc:"Mild und malzig. Nur vor Ort, Altersprüfung nötig."},
-{id:"b3",cat:"beer",name:"Weizen Flasche",size:"0,5 l",kind:"bottle",c:"#f59e0b",price:2.79,stock:20,desc:"Fruchtig und weich. Nur vor Ort, Altersprüfung nötig."},
-{id:"z1",cat:"sweet",name:"Fruchtgummi bunt",size:"200 g",kind:"bag",c:"#f472b6",price:1.79,stock:26,desc:"Fruchtig und bunt. Testprodukt."},
-{id:"z2",cat:"sweet",name:"Lakritz Schnecken",size:"150 g",kind:"bag",c:"#1f2937",price:1.99,stock:11,desc:"Salzig-süß, klassische Form. Testprodukt."},
-{id:"z3",cat:"sweet",name:"Brausepulver Mix",size:"100 g",kind:"bag",c:"#e879f9",price:1.29,stock:17,desc:"Prickelnd im Mund. Testprodukt."},
-{id:"c1",cat:"choco",name:"Milchschokolade",size:"100 g",kind:"bar",c:"#92400e",price:1.89,stock:20,desc:"Zart und cremig. Testprodukt."},
-{id:"c2",cat:"choco",name:"Zartbitter 70 %",size:"100 g",kind:"bar",c:"#3f1d0b",price:2.29,stock:13,desc:"Kräftig und dunkel. Testprodukt."},
-{id:"c3",cat:"choco",name:"Karamell-Riegel",size:"50 g",kind:"bar",c:"#d97706",price:1.29,stock:0,desc:"Karamell mit Schokoladenmantel. Testprodukt, ausverkauft."},
-{id:"n1",cat:"snack",name:"Paprika-Nüsse",size:"200 g",kind:"bag",c:"#fb923c",price:2.29,stock:16,desc:"Geröstet mit Paprika. Testprodukt."},
-{id:"n2",cat:"snack",name:"Salznüsse",size:"200 g",kind:"bag",c:"#fbbf24",price:2.49,stock:19,desc:"Leicht gesalzen. Testprodukt."},
-{id:"n3",cat:"snack",name:"Laugenbrezel",size:"200 g",kind:"bag",c:"#d97706",price:1.99,stock:7,desc:"Knusprig und frisch. Testprodukt."},
-{id:"ch1",cat:"chips",name:"Chips Classic",size:"150 g",kind:"bag",c:"#facc15",price:2.19,stock:23,desc:"Klassisch gesalzen. Testprodukt."},
-{id:"ch2",cat:"chips",name:"Chips Sour Cream",size:"150 g",kind:"bag",c:"#e5e7eb",price:2.19,stock:12,desc:"Cremig-säuerlich. Testprodukt."},
-{id:"ch3",cat:"chips",name:"Tortilla Chili",size:"125 g",kind:"bag",c:"#ef4444",price:2.39,stock:6,desc:"Scharf und würzig. Testprodukt."},
-{id:"x1",cat:"intl",name:"Kirsch-Limo aus Tschechien",size:"330 ml",kind:"bottle",c:"#be123c",price:2.49,stock:5,desc:"Internationale Auswahl. Testprodukt."},
-{id:"x2",cat:"intl",name:"Matcha-Limo aus Japan",size:"330 ml",kind:"bottle",c:"#86efac",price:2.99,stock:4,desc:"Grüner Tee, leicht süß. Testprodukt."},
-{id:"x3",cat:"intl",name:"Ginger Beer aus England",size:"330 ml",kind:"can",c:"#f59e0b",price:2.69,stock:6,desc:"Kräftige Ingwernote. Testprodukt."},
-{id:"i1",cat:"eis",name:"Milch-Eis Vanille",size:"90 ml",kind:"cup",c:"#f0abfc",price:1.89,stock:10,ship:false,desc:"Nur Lieferung und Abholung, kein Versand."},
-{id:"i2",cat:"eis",name:"Eis am Stiel Erdbeere",size:"Stiel",kind:"stick",c:"#fda4af",price:1.59,stock:14,ship:false,desc:"Nur Lieferung und Abholung, kein Versand."},
-{id:"i3",cat:"eis",name:"Eis am Stiel Schoko",size:"Stiel",kind:"stick",c:"#78350f",price:1.59,stock:0,ship:false,desc:"Nur Lieferung und Abholung. Ausverkauft."},
-{id:"o1",cat:"other",name:"Kaugummi Minze",size:"14 Stück",kind:"box",c:"#34d399",price:0.99,stock:33,desc:"Frisch, zuckerfrei. Testprodukt."},
-{id:"o2",cat:"other",name:"Snack-Box klein",size:"Set",kind:"box",c:"#a855f7",price:4.99,stock:8,desc:"Mix aus Snacks und Süßem. Testprodukt."}
-];
+/* Sortiment: catalog/zz-catalog.js (tools/catalog/build_catalog.py). Preise, EAN, Bestand und Pfand bleiben leer, bis echte Daten vorliegen. */
+const PRODUCTS=zzCatalogProducts(window.ZZ_CATALOG);
+function zzCatalogProducts(cat){
+ const list=(cat&&Array.isArray(cat.products)?cat.products:[]).filter(r=>r&&r.is_active!==false&&r.category!=="tabak").map(r=>{
+  const o={id:r.product_id,sku:r.sku,zc:true,cat:r.category,sub:r.subcategory||"",brand:r.brand||"",name:r.name,flavour:r.flavour||"",size:r.volume||r.weight||r.unit_label||"",kind:r.packaging_type||"box",c:"#A855F7",
+   price:r.price==null?null:r.price/100,stock:r.stock==null?999:Math.max(0,r.stock|0),stockKnown:r.stock!=null,img:r.image||null,imgSrc:r.image_source||null,imgLic:r.image_license||null,
+   age:r.age_restriction||0,country:r.country_of_origin||null,deposit:r.deposit==null?null:r.deposit/100,ean:r.ean||null,tier:r.tier||"core",featured:!!r.is_featured,sort:r.sort||0,pop:r.is_featured?10:(r.tier==="core"?6:5),d18:r.description||{}};
+  Object.defineProperty(o,"desc",{enumerable:true,configurable:true,get(){const l=(typeof S!=="undefined"&&S&&S.lang)||"de";return o.d18[l]||o.d18.de||""}});
+  return o});
+ /* Startseite: Beliebt = Favoriten, Neu = empfohlene Ergänzungen */
+ const rank=p=>p.featured?0:(p.tier==="recommended"?1:2);
+ return list.sort((a,b)=>rank(a)-rank(b)||a.sort-b.sort);
+}
 const CATS=[["all","Alle"],["energy","Energy"],["soft","Softdrinks"],["water","Wasser"],["beer","Bier & Biermix"],["sweet","Süßigkeiten"],["choco","Schokolade"],["snack","Snacks"],["chips","Chips"],["intl","International"],["eis","Eis"],["other","Weitere"]];
 /* Z-Club-Stufen V1 (gleiche Schwellen wie public.zclub_level in supabase/) */
 const LEVELS=[{xp:0,name:"BRONZE"},{xp:1500,name:"SILVER"},{xp:3000,name:"GOLD"},{xp:5000,name:"VIP"}];
@@ -777,13 +753,8 @@ const ADMIN_PIN="1234";
 
 /* ================= NEU: Promo, Bundles, Zustand ================= */
 const PROMOS={ZONE10:{pct:10,label:"10 % auf Snacks & Getränke (Demo)"},ZONE5:{pct:5,label:"5 % Willkommensrabatt (Demo)"}};
-const BUNDLES=[
- {id:"movie",t:"Movie Night",d:"Chips, Nüsse und Cola für den Filmabend",items:["ch1","n2","s1"],c:"#7c3aed"},
- {id:"party",t:"Party Pack",d:"Energy, Snacks und Süßes für viele Gäste",items:["e1","n1","z1","s3"],c:"#db2777"},
- {id:"sweet",t:"Sweet Box",d:"Schokolade und Gummi zum Teilen",items:["c1","z1","z3"],c:"#92400e"},
- {id:"energy",t:"Energy Pack",d:"Drei Energy Drinks für den Tag",items:["e1","e2","e3"],c:"#0891b2"},
- {id:"intl",t:"Welt-Box",d:"Internationale Limonaden probieren",items:["x1","x2","x3"],c:"#be123c"}
-];
+/* Sets kommen zurück, sobald echte Preise feststehen (Admin). */
+const BUNDLES=[];
 
 /* ================= KATALOG-SCHEMA ================= */
 /* ================= VISUALS (eigene Zeichnungen, keine Marken) ================= */
@@ -820,6 +791,8 @@ const ICON=(k,size=22,cls='')=>'<svg class="ic '+cls+'" width="'+size+'" height=
 /* Verpackungs-Zeichnungen: nur Formen und Farben, keine Schrift, keine Logos */
 let PKN=0;
 function pack(p){
+ if(p&&p.img)return zzPackImg(p);
+ if(p&&p.zc)return zzPackPh(p);
  const c=p.c, id="g"+p.id+"_"+(PKN++);
  const defs='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".45" stop-color="'+c+'" stop-opacity="1"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>';
  const sh='<ellipse cx="50" cy="113" rx="26" ry="4" fill="#000" opacity=".45"/>';
@@ -836,10 +809,13 @@ function pack(p){
  }
  return '<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+defs+sh+body+'</svg>';
 }
+/* Produktfoto (Open Food Facts, CC BY-SA, auf ZAPFZONE-Hintergrund) bzw. ruhiger Platzhalter */
+function zzPackImg(p){return '<img class="pimg" src="'+esc(p.img)+'" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=zzPackPh(PRODUCTS.find(x=>x.img===this.getAttribute(\'src\'))||{brand:\'\'})">'}
+function zzPackPh(p){return '<span class="pph" role="img" aria-label="'+esc(L("ph_img"))+'"><b>'+esc(String(p.brand||"ZAPFZONE").toUpperCase())+'</b><small>'+esc(L("ph_img"))+'</small></span>'}
 PRODUCTS.forEach(p=>{Object.defineProperty(p,"icon",{get(){return '<span class="pk">'+pack(p)+'</span>'}})});
 
 const FLAGS={};
-PRODUCTS.forEach(p=>Object.assign(p,{alc:p.cat==="beer",ship:p.cat!=="eis"&&p.cat!=="beer"}));
+PRODUCTS.forEach(p=>Object.assign(p,{alc:(p.age||0)>0||p.cat==="beer"||p.cat==="spirits",ship:p.cat!=="eis"&&!((p.age||0)>0)&&p.cat!=="beer"&&p.cat!=="spirits"}));
 /* Schaufenster-Betrieb: Bestellung, Bezahlung und Stempel gibt es nur im Kiosk */
 /* V1: Warenkorb und Checkout als ehrlich gekennzeichnete DEMO; Testpreise sichtbar und markiert, bis echte Preise freigegeben sind */
 const FEATURES={testPrices:true,alcoholSales:false,onlinePayment:false,lucidRegistered:false,onlineOrders:true,showPrices:false,staffArea:false,selfStamps:false,testTools:false,friendSim:false};
@@ -867,7 +843,7 @@ if(!S.taste)S.taste={likes:[]};if(!S.recent)S.recent=[];if(!S.chat)S.chat=[];
 function uid(n=6){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
-const _nf={};const eur=v=>{if(!FEATURES.showPrices&&!FEATURES.testPrices)return L("pr_kiosk");const l=(typeof S!=="undefined"&&S&&S.lang)||"de";try{return (_nf[l]=_nf[l]||new Intl.NumberFormat(locale(),{style:"currency",currency:"EUR"})).format(v)}catch(e){return Number(v).toFixed(2).replace(".",",")+" €"}};
+const _nf={};const eur=v=>{if(v==null||Number.isNaN(v))return L("pr_tbd");if(!FEATURES.showPrices&&!FEATURES.testPrices)return L("pr_kiosk");const l=(typeof S!=="undefined"&&S&&S.lang)||"de";try{return (_nf[l]=_nf[l]||new Intl.NumberFormat(locale(),{style:"currency",currency:"EUR"})).format(v)}catch(e){return Number(v).toFixed(2).replace(".",",")+" €"}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function haptic(ms=12){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 let tt;function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2400)}
@@ -2381,18 +2357,57 @@ sz_pc:["{n} Stück","{n} pieces","{n} шт.","{n} шт.","{n} szt.","{n} adet"],
 sz_stick:["am Stiel","on a stick","на паличці","на палочке","na patyku","çubuklu"],
 sz_set:["Set","Set","Набір","Набор","Zestaw","Set"]
 });
+/* ================= Sortiment: Texte ================= */
+Object.assign(TX,{
+pr_tbd:["Preis noch nicht festgelegt","Price not set yet","Ціну ще не встановлено","Цена ещё не установлена","Cena jeszcze nieustalona","Fiyat henüz belirlenmedi"],
+pr_tbd_t:["Der Preis wird noch festgelegt. Merk dir das Produkt mit ♡.","The price is not set yet. Save the product with ♡.","Ціну ще не встановлено. Збережи товар через ♡.","Цена ещё не установлена. Сохрани товар через ♡.","Cena nie jest jeszcze ustalona. Zapisz produkt ♡.","Fiyat henüz belirlenmedi. Ürünü ♡ ile kaydet."],
+st_unk:["Im Kiosk","In the kiosk","У кіоску","В киоске","W kiosku","Kioskta"],
+ph_img:["Foto folgt","Photo coming soon","Фото незабаром","Фото скоро","Zdjęcie wkrótce","Fotoğraf yakında"],
+sh_sub:["Getränke, Snacks, Eis und mehr aus deinem Kiosk.","Drinks, snacks, ice cream and more from your kiosk.","Напої, снеки, морозиво та інше з твого кіоску.","Напитки, снеки, мороженое и другое из твоего киоска.","Napoje, przekąski, lody i więcej z twojego kiosku.","Kioskundan içecekler, atıştırmalıklar, dondurma ve daha fazlası."],
+sh_ph:["Produkt, Marke oder Geschmack","Product, brand or flavour","Товар, бренд або смак","Товар, бренд или вкус","Produkt, marka lub smak","Ürün, marka veya tat"],
+sh_top:["Beliebt","Popular","Популярне","Популярное","Popularne","Popüler"],
+sh_all_n:["Alle {n} Produkte","All {n} products","Усі {n} товарів","Все {n} товаров","Wszystkie {n} produktów","Tüm {n} ürün"],
+sh_more:["Alle anzeigen","Show all","Показати всі","Показать все","Pokaż wszystkie","Tümünü göster"],
+f_brand:["Marke","Brand","Бренд","Бренд","Marka","Marka"],
+f_size:["Inhalt","Size","Об'єм","Объём","Pojemność","Hacim"],
+f_flavour:["Geschmack","Flavour","Смак","Вкус","Smak","Tat"],
+f_country:["Herkunft","Origin","Походження","Происхождение","Pochodzenie","Menşe"],
+f_any:["Alle","All","Усі","Все","Wszystkie","Tümü"],
+f_noalc:["Ohne Alkohol","Alcohol-free","Без алкоголю","Без алкоголя","Bez alkoholu","Alkolsüz"],
+f_price_later:["Preisfilter, sobald Preise feststehen","Price filter once prices are set","Фільтр за ціною, коли ціни буде встановлено","Фильтр по цене, когда цены будут установлены","Filtr ceny po ustaleniu cen","Fiyatlar belirlenince fiyat filtresi"],
+p_flavour:["Geschmack","Flavour","Смак","Вкус","Smak","Tat"],
+p_pack:["Verpackung","Packaging","Упаковка","Упаковка","Opakowanie","Ambalaj"],
+p_origin:["Herkunft der Marke","Brand origin","Походження бренду","Происхождение бренда","Pochodzenie marki","Marka menşei"],
+p_age:["Altersfreigabe","Age limit","Вікове обмеження","Возрастное ограничение","Ograniczenie wieku","Yaş sınırı"],
+p_age_v:["ab {n} Jahren, nur im Kiosk mit Ausweis","{n}+, in the kiosk only with ID","з {n} років, лише в кіоску з документом","с {n} лет, только в киоске с документом","od {n} lat, tylko w kiosku z dowodem","{n}+, yalnızca kioskta kimlikle"],
+p_deposit:["Pfand","Deposit","Застава (Pfand)","Залог (Pfand)","Kaucja","Depozito"],
+p_ean:["EAN","EAN","EAN","EAN","EAN","EAN"],
+p_tbd:["noch nicht hinterlegt","not entered yet","ще не вказано","ещё не указано","jeszcze nie podano","henüz girilmedi"],
+p_info_pack:["Zutaten, Nährwerte und Allergene stehen auf der Verpackung. Es gilt die Angabe auf dem Produkt.","Ingredients, nutrition facts and allergens are on the packaging. The information on the product applies.","Склад, поживна цінність та алергени вказані на упаковці. Діє інформація на товарі.","Состав, пищевая ценность и аллергены указаны на упаковке. Действует информация на товаре.","Skład, wartości odżywcze i alergeny są na opakowaniu.","İçindekiler, besin değerleri ve alerjenler ambalajda yer alır."],
+p_photo:["Foto: Open Food Facts, CC BY-SA 3.0, Hintergrund bearbeitet","Photo: Open Food Facts, CC BY-SA 3.0, background edited","Фото: Open Food Facts, CC BY-SA 3.0, фон змінено","Фото: Open Food Facts, CC BY-SA 3.0, фон изменён","Zdjęcie: Open Food Facts, CC BY-SA 3.0","Fotoğraf: Open Food Facts, CC BY-SA 3.0"],
+p_more_info:["Mehr Infos","More info","Більше інформації","Подробнее","Więcej informacji","Daha fazla bilgi"],
+p_kiosk_only:["Nur im Kiosk","Kiosk only","Лише в кіоску","Только в киоске","Tylko w kiosku","Sadece kioskta"],
+tb_title:["Tabak & Convenience","Tobacco & convenience","Тютюн і супутні товари","Табак и сопутствующие товары","Tytoń","Tütün"],
+tb_text:["Tabakwaren und Zubehör gibt es nur direkt im Kiosk, ab 18 Jahren mit Ausweis. In der App zeigen wir dafür keine Produkte, Preise oder Werbung.","Tobacco products and accessories are only available directly in the kiosk, 18+ with ID. The app shows no products, prices or advertising for them.","Тютюнові вироби та аксесуари продаються лише в кіоску, з 18 років за документом. У застосунку ми не показуємо для них товарів, цін чи реклами.","Табачные изделия и аксессуары продаются только в киоске, с 18 лет по документу. В приложении мы не показываем для них товары, цены и рекламу.","Wyroby tytoniowe tylko w kiosku, od 18 lat.","Tütün ürünleri yalnızca kioskta, 18+."],
+pk_can:["Dose","Can","Банка","Банка","Puszka","Kutu"],pk_bottle:["Flasche","Bottle","Пляшка","Бутылка","Butelka","Şişe"],pk_carton:["Karton","Carton","Пакет","Пакет","Karton","Karton"],pk_bag:["Beutel","Bag","Пакет","Пакет","Torebka","Paket"],pk_bar:["Riegel","Bar","Батончик","Батончик","Baton","Bar"],pk_tube:["Dose","Tube","Туба","Туба","Tuba","Tüp"],pk_tub:["Becher","Tub","Стаканчик","Стаканчик","Kubek","Kap"],pk_stick:["Stieleis","Ice lolly","Ескімо","Эскимо","Lody na patyku","Çubuk dondurma"],pk_cone:["Hörnchen","Cone","Ріжок","Рожок","Rożek","Külah"],pk_pack:["Packung","Pack","Упаковка","Упаковка","Opakowanie","Paket"],pk_roll:["Rolle","Roll","Ролик","Ролик","Rolka","Rulo"],pk_box:["Box","Box","Коробочка","Коробочка","Pudełko","Kutu"],
+cn_NL:["Niederlande","Netherlands","Нідерланди","Нидерланды","Holandia","Hollanda"],cn_MX:["Mexiko","Mexico","Мексика","Мексика","Meksyk","Meksika"],cn_FR:["Frankreich","France","Франція","Франция","Francja","Fransa"],cn_PL:["Polen","Poland","Польща","Польша","Polska","Polonya"],cn_CZ:["Tschechien","Czechia","Чехія","Чехия","Czechy","Çekya"],cn_DE:["Deutschland","Germany","Німеччина","Германия","Niemcy","Almanya"],cn_UA:["Ukraine","Ukraine","Україна","Украина","Ukraina","Ukrayna"],cn_SE:["Schweden","Sweden","Швеція","Швеция","Szwecja","İsveç"],cn_US:["USA","USA","США","США","USA","ABD"],cn_KR:["Südkorea","South Korea","Південна Корея","Южная Корея","Korea Płd.","Güney Kore"]
+});
+((window.ZZ_CATALOG&&ZZ_CATALOG.categories)||[]).forEach(c=>{const r=o=>["de","en","ua","ru","en","en"].map(l=>(o&&(o[l]||o.de))||"");TX["cat_"+c.key]=r(c.name);TX["cd_"+c.key]=r(c.description)});
+TX.cat_all=TX.cat_all||["Alle","All","Усі","Все","Wszystkie","Tümü"];
+
 
 /* =====================================================================
    SHOP v2 · Katalog-Erweiterung, Karten, Suche, Filter, Vergleich, Details
    ===================================================================== */
 /* Demo-Hausmarken (fiktiv, klar als Demo gekennzeichnet), Beliebtheit 1–10 (Demo), Demo-Aktionen in % */
 const META={e1:["Zone Volt",10,15],e2:["Zone Volt",8],e3:["Zone Volt",6],e4:["Zone Volt",4],s1:["Zone Fizz",9],s2:["Zone Fizz",7,10],s3:["Zone Citrus",5],s4:["Zone Citrus",4],s5:["Zone Tea",6],s6:["Zone Ginger",3],w1:["Zone Aqua",7],w2:["Zone Aqua",8],w3:["Zone Aqua",3],b1:["Zonenbräu",6],b2:["Zonenbräu",5],b3:["Zonenbräu",4],z1:["Zone Sweets",8,20],z2:["Zone Sweets",3],z3:["Zone Sweets",4],c1:["Zone Cacao",7],c2:["Zone Cacao",5],c3:["Zone Cacao",6],n1:["Zone Crunch",6],n2:["Zone Crunch",7],n3:["Zone Crunch",5],ch1:["Zone Crunch",9,10],ch2:["Zone Crunch",6],ch3:["Zone Crunch",5],x1:["Zone World",4],x2:["Zone World",3],x3:["Zone World",5],i1:["Zone Frost",5],i2:["Zone Frost",6],i3:["Zone Frost",4],o1:["Zone Basics",4],o2:["Zone Basics",5]};
-PRODUCTS.forEach(p=>{const m=META[p.id]||["Zone Basics",1];p.brand=m[0];p.pop=m[1];p.off=m[2]||0});
+PRODUCTS.forEach(p=>{if(p.zc){p.off=p.off||0;return}const m=META[p.id]||["Zone Basics",1];p.brand=m[0];p.pop=m[1];p.off=m[2]||0});
 const r2=v=>Math.round(v*100)/100;
-function price(p){return p.off?r2(p.price*(100-p.off)/100):p.price}
+function price(p){if(p.price==null)return null;return p.off?r2(p.price*(100-p.off)/100):p.price}
 function catName(k){return L("cat_"+k)}
 function sizeT(p){const s=String(p.size);let m;if((m=s.match(/^(\d+)\s*Stück$/)))return L("sz_pc",{n:m[1]});if(s==="Stiel")return L("sz_stick");if(s==="Set")return L("sz_set");if(S.lang==="en")return s.replace(/(\d),(\d)/,"$1.$2");return s}
 function unitInfo(p){
+ if(p.price==null)return null;
  if(!FEATURES.showPrices&&!FEATURES.testPrices)return null;
  const m=String(p.size).replace(",",".").match(/^([\d.]+)\s*(ml|l|g|kg|Stück)$/i);if(!m)return null;
  const v=+m[1],u=m[2].toLowerCase(),pr=price(p);let per,k;
@@ -2400,10 +2415,10 @@ function unitInfo(p){
  return {per,k,txt:(FEATURES.showPrices||FEATURES.testPrices)?L(k,{v:eur(per)}):"–"};
 }
 function ful(p){return {pickup:true,delivery:!p.alc,ship:!p.alc&&p.ship!==false}}
-function stockT(p){if(p.stock<=0)return{cls:"out",txt:L("st_out")};if(p.stock<=5)return{cls:"low",txt:L("st_low",{n:p.stock})};return{cls:"ok",txt:L("st_ok")}}
+function stockT(p){if(p.stockKnown===false)return{cls:"ok",txt:L("st_unk")};if(p.stock<=0)return{cls:"out",txt:L("st_out")};if(p.stock<=5)return{cls:"low",txt:L("st_low",{n:p.stock})};return{cls:"ok",txt:L("st_ok")}}
 const FUL_IC={pickup:'<path d="M4 10h16l-1-5H5z"/><path d="M5 10v9h14v-9M9 19v-5h6v5"/>',delivery:'<circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/><path d="M9 17h6l2-6h-4l-2-3H8M17 11l2-4h2"/>',ship:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>'};
 function fulIcons(p,big){const f=ful(p);return ["pickup","delivery","ship"].map(k=>'<span class="fi'+(f[k]?" on":"")+'" title="'+esc(L("ful_"+k)+": "+L(f[k]?"ful_yes":"ful_no"))+'" aria-label="'+esc(L("ful_"+k)+": "+L(f[k]?"ful_yes":"ful_no"))+'"><svg width="'+(big?18:14)+'" height="'+(big?18:14)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FUL_IC[k]+'</svg>'+(big?'<span>'+esc(L("ful_"+k))+'</span>':'')+'</span>').join("")}
-function priceHTML(p){if(!FEATURES.showPrices&&!FEATURES.testPrices)return '<span class="pr-now pr-kiosk" style="font-size:12px;font-weight:600">'+esc(L("pr_kiosk"))+'</span>';return (FEATURES.showPrices?'':'<span class="pr-test">'+esc(L("pr_test"))+'</span>')+(p.off?'<span class="pr-now">'+eur(price(p))+'</span><s class="pr-was">'+eur(p.price)+'</s>':'<span class="pr-now">'+eur(p.price)+'</span>')}
+function priceHTML(p){if(p.price==null)return '<span class="pr-tbd">'+esc(L("pr_tbd"))+'</span>';if(!FEATURES.showPrices&&!FEATURES.testPrices)return '<span class="pr-now pr-kiosk" style="font-size:12px;font-weight:600">'+esc(L("pr_kiosk"))+'</span>';return (FEATURES.showPrices?'':'<span class="pr-test">'+esc(L("pr_test"))+'</span>')+(p.off?'<span class="pr-now">'+eur(price(p))+'</span><s class="pr-was">'+eur(p.price)+'</s>':'<span class="pr-now">'+eur(p.price)+'</span>')}
 /* ---------- Warenkorb-Modell (Produkte + Sets "b:<id>") ---------- */
 function bundleOf(k){return BUNDLES.find(b=>"b:"+b.id===k)}
 function bundleItems(b){return b.items.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean)}
@@ -2419,7 +2434,7 @@ function cartLines(){
 function cartSum(){return r2(cartLines().reduce((a,l)=>a+l.sum,0))}
 function cartCount(){return cartLines().reduce((a,l)=>a+l.q,0)}
 function updateBadge(){const n=cartCount(),b=$("#cartBadge");if(b){b.textContent=n>99?"99+":String(n);b.hidden=!n}const c=$("#cartBtn");if(c)c.setAttribute("aria-label",L("h_cart")+(n?" · "+n:""))}
-function canAdd(p,n=1){if(!p)return false;if(!canSellOnline(p)){toast(L(FEATURES.onlineOrders?"p_onsite_t":"p_kiosk_t"));return false}if(usage(p.id)+n>p.stock){toast(L("p_max"));return false}return true}
+function canAdd(p,n=1){if(!p)return false;if(p.price==null){toast(L("pr_tbd_t"));return false}if(!canSellOnline(p)){toast(L(FEATURES.onlineOrders?"p_onsite_t":"p_kiosk_t"));return false}if(usage(p.id)+n>p.stock){toast(L("p_max"));return false}return true}
 function addToCart(id,n=1,silent){
  const p=PRODUCTS.find(x=>x.id===id);if(!canAdd(p,n))return false;
  S.cart[id]=(S.cart[id]||0)+n;save();track("cart",n);updateBadge();haptic(10);if(!silent)toast("✓ "+L("p_added",{name:p.name}));refreshCards(id);return true;
@@ -2520,14 +2535,14 @@ function showProduct(id){
 }
 /* ---------- Shop-Ansicht ---------- */
 const SH={q:"",cat:"all",price:0,stock:false,offer:false,ship:false,sort:"pop"};
-const SH_CATS=["all","energy","soft","water","beer","sweet","choco","snack","chips","intl","eis","other"];
+const SH_CATS=["all"].concat(((window.ZZ_CATALOG&&ZZ_CATALOG.categories)||[]).slice().sort((a,b)=>a.sort-b.sort).map(c=>c.key));
 /* Name/Marke: Teilstring. Kategorie: nur Wortanfang (sonst findet „cola“ die „chocolate“) */
 function catWords(k){return (TX["cat_"+k]||[]).join(" ").toLowerCase().split(/[^\p{L}\d]+/u).filter(Boolean)}
 function matchP(p,q){return (p.name+" "+p.brand).toLowerCase().includes(q)||catWords(p.cat).some(w=>w.startsWith(q))}
 function shopList(){
  const q=SH.q.trim().toLowerCase();
  let list=PRODUCTS.filter(p=>(SH.cat==="all"||p.cat===SH.cat)&&(!q||matchP(p,q))&&(!SH.price||price(p)<=SH.price)&&(!SH.stock||p.stock>0)&&(!SH.offer||p.off)&&(!SH.ship||ful(p).ship));
- const by={pop:(a,b)=>b.pop-a.pop||a.name.localeCompare(b.name),name:(a,b)=>a.name.localeCompare(b.name,locale()),asc:(a,b)=>price(a)-price(b),desc:(a,b)=>price(b)-price(a)}[SH.sort];
+ const by={pop:(a,b)=>b.pop-a.pop||a.name.localeCompare(b.name),name:(a,b)=>a.name.localeCompare(b.name,locale()),asc:(a,b)=>(price(a)??1e9)-(price(b)??1e9),desc:(a,b)=>(price(b)??-1)-(price(a)??-1)}[SH.sort];
  return list.sort(by);
 }
 function shopFiltered(){return SH.q||SH.cat!=="all"||SH.price||SH.stock||SH.offer||SH.ship}
@@ -2834,7 +2849,7 @@ function renderLoc(){
 function renderDiscover(){
  const v=$("#v-discover"),offers=PRODUCTS.filter(p=>p.off),neu=PRODUCTS.slice(-6).reverse(),best=PRODUCTS.filter(p=>!p.alc&&p.stock>0).sort((a,b)=>b.pop-a.pop).slice(0,6),intl=PRODUCTS.filter(p=>p.cat==="intl");
  v.innerHTML=backBtn()+'<div class="eyebrow">Discover</div><h1 class="t-h1">'+esc(L("ds_title"))+'</h1>'+
- '<div class="sec"><h2>'+esc(L("ds_sets"))+'</h2><span>'+esc(L("bd_sub"))+'</span></div><div class="hscroll">'+BUNDLES.map(bundleCard).join("")+'</div>'+
+ (BUNDLES.length?'<div class="sec"><h2>'+esc(L("ds_sets"))+'</h2><span>'+esc(L("bd_sub"))+'</span></div><div class="hscroll">'+BUNDLES.map(bundleCard).join("")+'</div>':'')+
  '<div class="sec"><h2>'+esc(L("ds_offers"))+'</h2></div><div class="hscroll">'+offers.map((p,i)=>pcard(p,i)).join("")+'</div>'+
  '<div class="sec"><h2>'+esc(L("ds_new"))+'</h2></div><div class="hscroll">'+neu.map((p,i)=>pcard(p,i)).join("")+'</div>'+
  '<div class="sec"><h2>'+esc(L("ds_best"))+'</h2></div><div class="hscroll">'+best.map((p,i)=>pcard(p,i)).join("")+'</div>'+
@@ -2873,7 +2888,7 @@ const ZF_KW={
  hi:["hallo","hi ","hey","moin","servus","hello","привіт","привет","cześć","czesc","merhaba","selam"],
  help:["hilfe","was kannst","help","what can you","допомож","що вмієш","помощ","помоги","что умеешь","pomoc","co umiesz","yardım","neler yapabilirsin"]
 };
-const ZF_CATS={sweet:["sweet","choco"],energy:["energy"],snack:["snack","chips"],fresh:["water","soft"],movie:["chips","snack","soft"],party:["snack","chips","sweet","energy","soft"],gaming:["energy","chips"]};
+const ZF_CATS={sweet:["sweet","eis"],energy:["energy"],snack:["snack"],fresh:["water","soft","icetea","durst","intl"],movie:["snack","soft","sweet"],party:["snack","sweet","energy","soft"],gaming:["energy","snack"]};
 function zfHas(t,k){return ZF_KW[k].some(w=>t.includes(w))}
 function zfBudget(t){const m=t.match(/(\d+(?:[.,]\d+)?)\s*(€|eur|euro|євро|евро|evro)/)||t.match(/(?:bis|unter|under|up to|до|do|max\.?|maks\.?)\s*(\d+(?:[.,]\d+)?)/)||t.match(/(\d+(?:[.,]\d+)?)\s*(?:€|eur)?\s*(?:altı|altında)/);return m?+String(m[1]).replace(",","."):0}
 /* Z-FINDER empfiehlt im Kiosk-Betrieb alles, was vorrätig ist (Bier nur über die eigene Bier-Antwort) */
@@ -2929,7 +2944,7 @@ function zfExtras(m){
 function zfMsgHTML(m){return '<div class="bub '+m.r+'"><div class="txt">'+esc(zfText(m))+'</div>'+(m.r==="b"?zfExtras(m):"")+'</div>'}
 function zfDraw(){
  const box=$("#zfChat"),list=S.chat.length?S.chat:[ZF_HELLO],likes=S.taste.likes||[];
- box.innerHTML='<details class="taste"><summary>'+esc(L("zf_taste"))+' '+esc(likes.length?L("zf_taste_n",{n:likes.length}):L("zf_taste_o"))+'</summary><div class="chips" style="padding:8px 0 0;flex-wrap:wrap;overflow:visible">'+SH_CATS.filter(k=>k!=="all"&&k!=="beer").map(k=>'<button class="chip '+(likes.includes(k)?"on":"")+'" data-like="'+k+'" aria-pressed="'+likes.includes(k)+'">'+esc(catName(k))+'</button>').join("")+'</div></details>'+list.map(zfMsgHTML).join("");
+ box.innerHTML='<details class="taste"><summary>'+esc(L("zf_taste"))+' '+esc(likes.length?L("zf_taste_n",{n:likes.length}):L("zf_taste_o"))+'</summary><div class="chips" style="padding:8px 0 0;flex-wrap:wrap;overflow:visible">'+SH_CATS.filter(k=>k!=="all"&&k!=="beer"&&k!=="spirits"&&k!=="tabak").map(k=>'<button class="chip '+(likes.includes(k)?"on":"")+'" data-like="'+k+'" aria-pressed="'+likes.includes(k)+'">'+esc(catName(k))+'</button>').join("")+'</div></details>'+list.map(zfMsgHTML).join("");
  $("#zfBody").scrollTop=1e6;
 }
 function zfStatic(){
@@ -3043,7 +3058,6 @@ window.addEventListener("error",()=>{});
    Aktionen, Events, Spiele und Z-Club. */
 Object.assign(TX,{
 demo:["","","","","",""],
-sh_sub:["Getränke, Snacks und Eis. Kaufen im Kiosk.","Drinks, snacks and ice cream. Buy them in the kiosk.","Напої, снеки й морозиво. Купуй у кіоску.","Напитки, снеки и мороженое. Покупай в киоске.","Napoje, przekąski i lody. Kupisz w kiosku.","İçecekler, atıştırmalıklar ve dondurma. Kioskta satın al."],
 pr_kiosk:["Preis im Kiosk","Price in the kiosk","Ціна в кіоску","Цена в киоске","Cena w kiosku","Fiyat kioskta"],
 ful_kiosk:["Im Kiosk erhältlich","Available in the kiosk","Є в кіоску","Есть в киоске","Dostępne w kiosku","Kioskta mevcut"],
 p_kiosk_t:["Bestellen und bezahlen kannst du direkt im Kiosk.","You can order and pay directly in the kiosk.","Замовити й оплатити можна прямо в кіоску.","Заказать и оплатить можно прямо в киоске.","Zamówić i zapłacić możesz bezpośrednio w kiosku.","Sipariş ve ödeme doğrudan kioskta."],
@@ -3163,9 +3177,11 @@ for(let i=ACHS.length-1;i>=0;i--){const id=ACHS[i].id;if((id==="order"&&!FEATURE
 
 if(window.ZZApp)ZZApp.applyRest();
 </script>
+<script src="zz-catalog-ui.js"></script>
 <script src="zz-backend.js"></script>
 <script src="zz-v1.js"></script>
 <script src="zz-motion.js"></script>
 <link rel="stylesheet" href="zz-v1.css">
+<link rel="stylesheet" href="zz-catalog.css">
 </body>
 </html>

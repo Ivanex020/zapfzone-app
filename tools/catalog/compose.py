@@ -66,3 +66,70 @@ if __name__ == "__main__":
     cut = cutout(img)
     cut.save(out + ".cut.png")
     compose(cut).save(out + ".webp", quality=86, method=4)
+
+# ---- hybrid cutout: flood-fill for clean white packshots, model for photos ----
+def is_white_bg(img):
+    a = np.asarray(img.convert("RGB")).astype(np.int16)
+    b = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
+    return (b.min(axis=1) > 228).mean() > 0.9
+def cutout_white(img, thr=236):
+    from scipy import ndimage
+    im = img.copy(); im.thumbnail((1400, 1400))
+    a = np.asarray(im.convert("RGB")).astype(np.int16)
+    white = (a.min(axis=2) > thr) & ((a.max(axis=2) - a.min(axis=2)) < 18)
+    lab, n = ndimage.label(white)
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    bg = np.isin(lab, list(edge))
+    fg = ~bg
+    fg = ndimage.binary_fill_holes(ndimage.binary_opening(fg, iterations=1))
+    # keep largest component
+    lab2, n2 = ndimage.label(fg)
+    if n2 > 1:
+        sizes = ndimage.sum(fg, lab2, range(1, n2 + 1)); fg = lab2 == (1 + int(np.argmax(sizes)))
+    alpha = Image.fromarray((fg * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))
+    rgba = im.convert("RGBA"); rgba.putalpha(alpha)
+    bb = rgba.getbbox(); return rgba.crop(bb) if bb else rgba
+_sess2 = None
+def cutout_model(img, model="birefnet-general-lite"):
+    global _sess2
+    if _sess2 is None:
+        try: _sess2 = new_session(model)
+        except Exception: _sess2 = new_session("isnet-general-use")
+    im = img.copy(); im.thumbnail((1400, 1400))
+    rgba = remove(im, session=_sess2)
+    a = np.array(rgba.split()[-1]); a[a < 16] = 0; rgba.putalpha(Image.fromarray(a))
+    bb = rgba.getbbox(); return rgba.crop(bb) if bb else rgba
+def smart_cutout(img):
+    return cutout_white(img) if is_white_bg(img) else cutout_model(img)
+def cutout_white_union(img):
+    w = cutout_white_raw(img)
+    return w
+def smart_cutout(img):
+    if not is_white_bg(img): return cutout_model(img)
+    from scipy import ndimage
+    im = img.copy(); im.thumbnail((1400, 1400))
+    a = np.asarray(im.convert("RGB")).astype(np.int16)
+    white = (a.min(axis=2) > 236) & ((a.max(axis=2) - a.min(axis=2)) < 18)
+    lab, n = ndimage.label(white)
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    fg = ~np.isin(lab, list(edge))
+    m = np.array(remove(im, session=(_sess or new_session("isnet-general-use")), only_mask=True)) > 100
+    fg = ndimage.binary_fill_holes(fg | (m & ndimage.binary_dilation(fg, iterations=25)))
+    fg = ndimage.binary_opening(fg, iterations=1)
+    lab2, n2 = ndimage.label(fg)
+    if n2 > 1:
+        sizes = ndimage.sum(fg, lab2, range(1, n2 + 1)); fg = lab2 == (1 + int(np.argmax(sizes)))
+    alpha = Image.fromarray((fg * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))
+    rgba = im.convert("RGBA"); rgba.putalpha(alpha)
+    bb = rgba.getbbox(); return rgba.crop(bb) if bb else rgba
+def hull_fill(rgba_src, cut):
+    # cut: RGBA crop with alpha; fill alpha with its convex hull (for cans/tubes/boxes)
+    from scipy.spatial import ConvexHull
+    a = np.array(cut.split()[-1]) > 128
+    ys, xs = np.nonzero(a)
+    pts = np.stack([xs, ys], 1)
+    h = ConvexHull(pts)
+    poly = [tuple(pts[i]) for i in h.vertices]
+    m = Image.new("L", cut.size, 0); ImageDraw.Draw(m).polygon(poly, fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(0.8))
+    out = cut.copy(); out.putalpha(m); return out

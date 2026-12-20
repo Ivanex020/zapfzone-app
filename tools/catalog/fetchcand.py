@@ -12,7 +12,6 @@ def get(url, js=True):
             print("  err", url[-60:], e, file=sys.stderr); time.sleep(5 + a * 5)
     return None
 def split(code):
-    if len(code) <= 8: return code
     c = code.zfill(13) if len(code) < 13 else code
     return "%s/%s/%s/%s" % (c[0:3], c[3:6], c[6:9], c[9:])
 def fetch(spec, code, meta):

@@ -16,8 +16,6 @@ def get(url):
             print("err", e, file=sys.stderr); time.sleep(15)
     return None
 jobs = [(s[0], {"search_terms": s[9]}) for s in S]
-for b in ["jagermeister","lipton","durstloscher","orbit","airwaves","extra","mentos","tic-tac","5-gum","bounty","m-m-s","skittles","snickers","ben-jerry-s","magnum","cornetto","nogger","milchbuben","langnese","twix","mars"]:
-    jobs.append(("brand:"+b, {"tagtype_0":"brands","tag_contains_0":"contains","tag_0":b}))
 for key, q in jobs:
     if key in out: continue
     params = dict(q, action="process", json="1", page_size="60", sort_by="unique_scans_n", fields=F)
@@ -25,5 +23,5 @@ for key, q in jobs:
     out[key] = (d or {}).get("products", [])
     json.dump(out, open(path, "w"))
     print(key, len(out[key]), flush=True)
-    time.sleep(6.5)
+    time.sleep(4)
 print("DONE")
