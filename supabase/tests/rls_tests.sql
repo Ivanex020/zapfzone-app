@@ -38,6 +38,10 @@ begin
 end $$;
 set client_min_messages = notice;
 
+-- test coupons (the seed has none; Ivan creates his own in the Control Center)
+insert into public.coupons (code, percent_off, description, is_test) values
+  ('ZONE10', 10, '{"de":"Test"}', true), ('ZONE5', 5, '{"de":"Test"}', true) on conflict (code) do nothing;
+
 -- 1. sign-up trigger
 select pg_temp.ok((select count(*) from public.profiles) = 3, 'trigger created 3 profiles');
 select pg_temp.ok((select first_name from public.profiles where id='00000000-0000-0000-0000-0000000000a1') = 'Anna', 'first name from sign-up');
