@@ -88,6 +88,9 @@ for i, s in enumerate(S + A):
         src = {"provider": "Open Food Facts", "barcode": code, "image_id": str(imgid) if imgid else None, "url": "https://world.openfoodfacts.org/product/%s" % code}
         lic = "CC BY-SA 3.0 (Open Food Facts contributors). Hintergrund entfernt, auf ZAPFZONE-Hintergrund gesetzt. Verpackungsdesign und Marken: jeweiliger Markeninhaber."
         credits.append("| %s | %s | [%s](%s) | %s |" % (name, size, code, src["url"], imgid or ""))
+    for o in (ch or [])[2:]:
+        if o.startswith("pack="): pack = o[5:]
+    s = s[:7] + (pack,) + s[8:]
     isVol = bool(re.search(r"\b(ml|l)\b", size)); isW = bool(re.search(r"\bg\b", size))
     prods.append({
         "product_id": sid, "sku": "ZZ-" + sid.upper(), "ean": None, "brand": brand, "name": name,
