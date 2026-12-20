@@ -127,10 +127,10 @@ async function ctx(browser, key, errs, name) {
   const adm = (await db.query("insert into auth.users(email) values ('admin@example.test') returning id")).rows[0].id;
   await db.query("insert into admin_users values ($1,'admin')", [adm]);
   await db.query('begin'); await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: adm })]);
-  await db.query("select admin_adjust_points($1, 300, 'Kauf im Kiosk', 'purchase', 'BON-1')", [u.member_no]); await db.query('commit');
+  await db.query("select admin_adjust_points($1, 1500, 'Kauf im Kiosk', 'purchase', 'BON-1')", [u.member_no]); await db.query('commit');
   await p.evaluate(() => ZZB.pull()); await p.evaluate(() => go('club')); await p.waitForTimeout(600);
   const club = await p.textContent('.v1-zreal');
-  ok(/300/.test(club) && /SILVER/.test(club), 'Z-Club shows real server points and level SILVER');
+  ok(/1500|1\.500/.test(club) && /SILVER/.test(club), 'Z-Club shows real server points and level SILVER');
   // profile edit
   await p.evaluate(() => go('profile')); await p.waitForTimeout(500);
   await p.fill('#pLast', 'Matusevych'); await p.click('#pSave'); await p.waitForTimeout(1500);

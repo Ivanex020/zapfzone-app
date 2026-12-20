@@ -147,9 +147,9 @@ select pg_temp.ok((select count(*) from public.favorites where user_id='00000000
 select member_no as anna_no from public.zclub_accounts where user_id='00000000-0000-0000-0000-0000000000a1' \gset
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000ad');
 select pg_temp.ok(public.is_admin(), 'admin recognised');
-select public.admin_adjust_points(:'anna_no', 300, 'Kauf im Kiosk', 'purchase', 'BON-1') as adj \gset
-select pg_temp.ok((:'adj'::jsonb->>'level') = 'SILVER', 'admin books points, level SILVER at 300');
-select pg_temp.denied(format($$select public.admin_adjust_points(%L, -1000, 'x', 'correction')$$, :'anna_no'), 'balance cannot go negative');
+select public.admin_adjust_points(:'anna_no', 1500, 'Kauf im Kiosk', 'purchase', 'BON-1') as adj \gset
+select pg_temp.ok((:'adj'::jsonb->>'level') = 'SILVER', 'admin books points, level SILVER at 1500');
+select pg_temp.denied(format($$select public.admin_adjust_points(%L, -10000, 'x', 'correction')$$, :'anna_no'), 'balance cannot go negative');
 update public.products set price_cents = 179 where id = 'e1';
 select pg_temp.ok((select price_cents from public.products where id='e1') = 179, 'admin changes a price');
 update public.orders set status = 'demo_ready';
@@ -159,7 +159,7 @@ insert into public.user_coupons (user_id, code) values ('00000000-0000-0000-0000
 reset role;
 
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000a1');
-select pg_temp.ok((select points from public.zclub_accounts) = 300, 'Anna sees 300 real points');
+select pg_temp.ok((select points from public.zclub_accounts) = 1500, 'Anna sees 1500 real points');
 select pg_temp.ok((select count(*) from public.zclub_transactions) = 1, 'Anna sees her transaction');
 select pg_temp.ok((select count(*) from public.notifications) = 2, 'Anna sees broadcast + own notification');
 select pg_temp.ok((select count(*) from public.coupons) = 1, 'Anna sees only the coupon granted to her');
