@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
-<title>ZAPFZONE App · Demo</title>
-<meta name="description" content="ZAPFZONE – interaktive Demo der App: Shop, Z-Club, Aktivitäten mit Glücksrad, Quiz und Z-FINDER.">
+<title>ZAPFZONE App</title>
+<meta name="description" content="ZAPFZONE App: Sortiment, Aktionen, Z-Club, Glücksrad, Quiz und Z-FINDER.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -658,13 +658,13 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.01em}
   <img alt="ZAPFZONE" data-logo src="" style="width:min(78vw,340px);margin:0 auto 12px">
   <div class="eyebrow" style="text-align:center" data-t="onb_sub">Dein Name für die Zone</div>
   <h2 style="text-align:center;font-size:26px" data-t="onb_title">Willkommen bei ZAPFZONE</h2>
-  <div class="chips" style="justify-content:center;flex-wrap:wrap;overflow:visible"><button class="chip" data-lang-btn="de" onclick="setLang('de')">Deutsch</button><button class="chip" data-lang-btn="en" onclick="setLang('en')">English</button><button class="chip" data-lang-btn="ua" onclick="setLang('ua')">Українська</button><button class="chip" data-lang-btn="ru" onclick="setLang('ru')">Русский</button><button class="chip" data-lang-btn="pl" onclick="setLang('pl')">Polski</button><button class="chip" data-lang-btn="tr" onclick="setLang('tr')">Türkçe</button></div>
+  <div class="chips" style="justify-content:center;flex-wrap:wrap;overflow:visible"><button class="chip" data-lang-btn="de" onclick="setLang('de')">Deutsch</button><button class="chip" data-lang-btn="en" onclick="setLang('en')">English</button><button class="chip" data-lang-btn="ua" onclick="setLang('ua')">Українська</button><button class="chip" data-lang-btn="ru" onclick="setLang('ru')">Русский</button></div>
   <input class="field" id="obName" maxlength="30" data-tp="onb_name" placeholder="Vorname" autocomplete="given-name">
   <input class="field" id="obRef" maxlength="9" data-tp="onb_ref" placeholder="Einladungscode (optional)" autocapitalize="characters">
   <label class="check"><input type="checkbox" id="obAge"><span data-t="onb_age">Ich bin mindestens 18 Jahre alt.</span></label>
-  <label class="check"><input type="checkbox" id="obTerms"><span data-t="onb_terms">Ich habe die Datenschutzerklärung gelesen. Die Daten bleiben auf diesem Gerät (Demo).</span></label>
+  <label class="check"><input type="checkbox" id="obTerms"><span data-t="onb_terms">Ich habe die Datenschutzerklärung gelesen. Die Daten bleiben auf diesem Gerät.</span></label>
   <button class="btn primary" id="obGo" data-t="onb_go" disabled>Los geht's</button>
-  <p class="muted" style="font-size:12px;text-align:center" data-t="onb_foot">Demo-Version · Alkohol nur für Erwachsene · Daten bleiben auf diesem Gerät</p>
+  <p class="muted" style="font-size:12px;text-align:center" data-t="onb_foot">Alkohol nur für Erwachsene · Daten bleiben auf diesem Gerät</p>
 </section>
 
 <div id="app" hidden>
@@ -701,7 +701,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.01em}
     <button class="tab" data-go="activities"><i>◎</i><span data-t="tab_act">Aktivitäten</span></button>
     <button class="tab" data-go="profile"><i>◉</i><span data-t="tab_profile">Profil</span></button>
   </nav>
-  <button class="zfab" id="zfab" aria-label="Z-FINDER öffnen – Demo-Assistent"><span class="spk" aria-hidden="true">✨</span><span class="lbl">Z-FINDER</span></button>
+  <button class="zfab" id="zfab" aria-label="Z-FINDER öffnen – Assistent"><span class="spk" aria-hidden="true">✨</span><span class="lbl">Z-FINDER</span></button>
 </div>
 <div class="zf" id="zf" hidden role="dialog" aria-modal="true" aria-label="Z-FINDER">
   <div class="zf-panel">
@@ -833,7 +833,8 @@ PRODUCTS.forEach(p=>{Object.defineProperty(p,"icon",{get(){return '<span class="
 
 const FLAGS={};
 PRODUCTS.forEach(p=>Object.assign(p,{alc:p.cat==="beer",ship:p.cat!=="eis"&&p.cat!=="beer"}));
-const FEATURES={alcoholSales:false,onlinePayment:false,lucidRegistered:false};
+/* Schaufenster-Betrieb: Bestellung, Bezahlung und Stempel gibt es nur im Kiosk */
+const FEATURES={alcoholSales:false,onlinePayment:false,lucidRegistered:false,onlineOrders:false,showPrices:false,staffArea:false,selfStamps:false,testTools:false,friendSim:false};
 /* Zahlungsanbieter: bewusst nicht verbunden. Keine Scheinzahlung. */
 const PAYMENT={provider:null};
 const SHIP={fee:4.9,freeFrom:40,days:"2–4 Werktage (Schätzung)"};
@@ -844,7 +845,8 @@ const api={
  setStep(id,step){const o=(S.orders||[]).find(x=>x.id===id);if(o){o.step=step;save()}},
  products(){return PRODUCTS}
 };
-function canSellOnline(p){ return !p.alc || FEATURES.alcoholSales }
+function canSellOnline(p){ return FEATURES.onlineOrders && (!p.alc || FEATURES.alcoholSales) }
+function kioskLbl(p){ return p&&p.alc?L("ful_onsite"):L("ful_kiosk") }
 
 
 /* ================= Zustand (nur lokal, Demo) ================= */
@@ -857,7 +859,7 @@ if(!S.taste)S.taste={likes:[]};if(!S.recent)S.recent=[];if(!S.chat)S.chat=[];
 function uid(n=6){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
-const _nf={};const eur=v=>{const l=(typeof S!=="undefined"&&S&&S.lang)||"de";try{return (_nf[l]=_nf[l]||new Intl.NumberFormat(locale(),{style:"currency",currency:"EUR"})).format(v)}catch(e){return Number(v).toFixed(2).replace(".",",")+" €"}};
+const _nf={};const eur=v=>{if(!FEATURES.showPrices)return L("pr_kiosk");const l=(typeof S!=="undefined"&&S&&S.lang)||"de";try{return (_nf[l]=_nf[l]||new Intl.NumberFormat(locale(),{style:"currency",currency:"EUR"})).format(v)}catch(e){return Number(v).toFixed(2).replace(".",",")+" €"}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function haptic(ms=12){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 let tt;function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2400)}
@@ -923,6 +925,7 @@ function closeSheet(){$("#sheet").hidden=true;document.body.style.overflow=""}
 $("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet"||e.target.closest("[data-close]"))closeSheet()});
 
 $("#cartBtn").addEventListener("click",()=>{haptic(8);go("cart")});
+if(!FEATURES.onlineOrders){const cb=$("#cartBtn");if(cb)cb.hidden=true}
 $("#bellBtn").addEventListener("click",()=>openNotes());
 
 /* ================= ERWEITERUNGEN ================= */
@@ -995,7 +998,7 @@ function skBlockHTML(){
  return '<div class="skwrap">'+skCardHTML(c)+
   '<p class="muted" style="font-size:12px;margin:10px 2px 0">'+esc(c.stamps.length?skt("progress",{n:c.stamps.length})+" · "+skt("rewardNote"):skt("empty"))+'</p>'+
   (full?'<button class="btn primary" data-sk-new style="margin-top:12px">'+esc(skt("newCard"))+'</button><button class="btn sm" data-sk-show style="margin-top:8px;width:100%">'+esc(skt("showDone"))+'</button>'
-       :'<button class="skdemo" data-sk-demo><span class="skdemo-tag">'+esc(skt("demo"))+'</span>'+esc(skt("demoBtn"))+'</button><p class="skdemo-note">'+esc(skt("demoNote"))+'</p>')+
+       :(FEATURES.selfStamps?'<button class="skdemo" data-sk-demo><span class="skdemo-tag">'+esc(skt("demo"))+'</span>'+esc(skt("demoBtn"))+'</button><p class="skdemo-note">'+esc(skt("demoNote"))+'</p>':'<div class="note" style="margin-top:12px">'+esc(L("sk_kiosk"))+'</div>'))+
  '</div>';
 }
 function skBind(root){
@@ -1077,10 +1080,10 @@ function renderStamps(){
    '<div class="row" style="border:0;padding:12px 0 4px"><span>'+esc(skt("doneOn",{d:skDate(d.completed)}))+'</span></div>'+
    '<div class="row" style="border:0;padding:0 0 4px"><span class="muted">'+esc(skt("reward"))+'</span><b>'+esc(d.reward)+'</b></div>'+
    '<div class="row" style="border:0;padding:0"><span class="muted">'+esc(skt("status"))+'</span><span class="'+(d.status==="marked"?"pos":"")+'" style="font-size:13px">'+esc(d.status==="marked"?skt("rsMarked"):skt("rsShown"))+'</span></div>'+
-   (d.status==="marked"?'':'<button class="skdemo sm" data-sk-mark="'+d.no+'" style="margin-top:10px"><span class="skdemo-tag">'+esc(skt("demo"))+'</span>'+esc(skt("mark"))+'</button>')+
+   (d.status==="marked"||!FEATURES.selfStamps?'':'<button class="skdemo sm" data-sk-mark="'+d.no+'" style="margin-top:10px"><span class="skdemo-tag">'+esc(skt("demo"))+'</span>'+esc(skt("mark"))+'</button>')+
    '</div>').join(""):'<div class="card"><p class="muted" style="margin:0">'+esc(skt("noneDone"))+'</p></div>')+
  '<div class="card" style="margin-top:14px"><b>'+esc(skt("how"))+'</b><p class="muted" style="font-size:13px;margin:6px 0 0">'+esc(skt("howTxt"))+'</p></div>'+
- '<div class="note" style="margin-top:12px">'+esc(skt("demoNote"))+' '+esc(skt("doneNote"))+'</div>';
+ (FEATURES.selfStamps?'<div class="note" style="margin-top:12px">'+esc(skt("demoNote"))+' '+esc(skt("doneNote"))+'</div>':'');
  bindGo($("#v-stamps"));skBind($("#v-stamps"));
  $$("#v-stamps [data-sk-mark]").forEach(b=>b.onclick=()=>{const d=skS().done.find(x=>x.no===+b.dataset.skMark);if(d){d.status="marked";save();toast(skt("rsMarked"));renderStamps()}});
 }
@@ -1475,7 +1478,8 @@ function migrateState(st){
  if(!I18N_LANGS_OK(st.lang))delete st.lang;
  return st;
 }
-function I18N_LANGS_OK(l){return ["de","en","ua","ru","pl","tr"].includes(l)}
+/* Sprachen der App: DE, EN, UA, RU (PL und TR abgeschaltet, Texte bleiben im Code) */
+function I18N_LANGS_OK(l){return ["de","en","ua","ru"].includes(l)}
 var _saveWarn=false,_achT=null;
 function save(){
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!_saveWarn){_saveWarn=true;console.warn("ZAPFZONE: Speichern nicht möglich (Speicher voll oder gesperrt).")}}
@@ -2342,16 +2346,17 @@ function price(p){return p.off?r2(p.price*(100-p.off)/100):p.price}
 function catName(k){return L("cat_"+k)}
 function sizeT(p){const s=String(p.size);let m;if((m=s.match(/^(\d+)\s*Stück$/)))return L("sz_pc",{n:m[1]});if(s==="Stiel")return L("sz_stick");if(s==="Set")return L("sz_set");if(S.lang==="en")return s.replace(/(\d),(\d)/,"$1.$2");return s}
 function unitInfo(p){
+ if(!FEATURES.showPrices)return null;
  const m=String(p.size).replace(",",".").match(/^([\d.]+)\s*(ml|l|g|kg|Stück)$/i);if(!m)return null;
  const v=+m[1],u=m[2].toLowerCase(),pr=price(p);let per,k;
  if(u==="ml"){per=pr/(v/1000);k="p_unit_l"}else if(u==="l"){per=pr/v;k="p_unit_l"}else if(u==="g"){per=pr/(v/1000);k="p_unit_kg"}else if(u==="kg"){per=pr/v;k="p_unit_kg"}else{per=pr/v;k="p_unit_pc"}
- return {per,k,txt:L(k,{v:eur(per)})};
+ return {per,k,txt:FEATURES.showPrices?L(k,{v:eur(per)}):"–"};
 }
 function ful(p){return {pickup:true,delivery:!p.alc,ship:!p.alc&&p.ship!==false}}
 function stockT(p){if(p.stock<=0)return{cls:"out",txt:L("st_out")};if(p.stock<=5)return{cls:"low",txt:L("st_low",{n:p.stock})};return{cls:"ok",txt:L("st_ok")}}
 const FUL_IC={pickup:'<path d="M4 10h16l-1-5H5z"/><path d="M5 10v9h14v-9M9 19v-5h6v5"/>',delivery:'<circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/><path d="M9 17h6l2-6h-4l-2-3H8M17 11l2-4h2"/>',ship:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>'};
 function fulIcons(p,big){const f=ful(p);return ["pickup","delivery","ship"].map(k=>'<span class="fi'+(f[k]?" on":"")+'" title="'+esc(L("ful_"+k)+": "+L(f[k]?"ful_yes":"ful_no"))+'" aria-label="'+esc(L("ful_"+k)+": "+L(f[k]?"ful_yes":"ful_no"))+'"><svg width="'+(big?18:14)+'" height="'+(big?18:14)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FUL_IC[k]+'</svg>'+(big?'<span>'+esc(L("ful_"+k))+'</span>':'')+'</span>').join("")}
-function priceHTML(p){return p.off?'<span class="pr-now">'+eur(price(p))+'</span><s class="pr-was">'+eur(p.price)+'</s>':'<span class="pr-now">'+eur(p.price)+'</span>'}
+function priceHTML(p){if(!FEATURES.showPrices)return '<span class="pr-now pr-kiosk" style="font-size:12px;font-weight:600">'+esc(L("pr_kiosk"))+'</span>';return p.off?'<span class="pr-now">'+eur(price(p))+'</span><s class="pr-was">'+eur(p.price)+'</s>':'<span class="pr-now">'+eur(p.price)+'</span>'}
 /* ---------- Warenkorb-Modell (Produkte + Sets "b:<id>") ---------- */
 function bundleOf(k){return BUNDLES.find(b=>"b:"+b.id===k)}
 function bundleItems(b){return b.items.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean)}
@@ -2367,7 +2372,7 @@ function cartLines(){
 function cartSum(){return r2(cartLines().reduce((a,l)=>a+l.sum,0))}
 function cartCount(){return cartLines().reduce((a,l)=>a+l.q,0)}
 function updateBadge(){const n=cartCount(),b=$("#cartBadge");if(b){b.textContent=n>99?"99+":String(n);b.hidden=!n}const c=$("#cartBtn");if(c)c.setAttribute("aria-label",L("h_cart")+(n?" · "+n:""))}
-function canAdd(p,n=1){if(!p)return false;if(!canSellOnline(p)){toast(L("p_onsite_t"));return false}if(usage(p.id)+n>p.stock){toast(L("p_max"));return false}return true}
+function canAdd(p,n=1){if(!p)return false;if(!canSellOnline(p)){toast(L(FEATURES.onlineOrders?"p_onsite_t":"p_kiosk_t"));return false}if(usage(p.id)+n>p.stock){toast(L("p_max"));return false}return true}
 function addToCart(id,n=1,silent){
  const p=PRODUCTS.find(x=>x.id===id);if(!canAdd(p,n))return false;
  S.cart[id]=(S.cart[id]||0)+n;save();track("cart",n);updateBadge();haptic(10);if(!silent)toast("✓ "+L("p_added",{name:p.name}));refreshCards(id);return true;
@@ -2379,12 +2384,13 @@ function setQty(k,q){
 }
 function addBundle(b){
  if(!b)return false;const it=bundleItems(b);
+ if(!FEATURES.onlineOrders){toast(L("p_kiosk_t"));return false}
  if(!it.length||!it.every(p=>canSellOnline(p)&&usage(p.id)+1<=p.stock)){toast(L("bd_na"));return false}
  S.cart["b:"+b.id]=(S.cart["b:"+b.id]||0)+1;save();track("cart",1);updateBadge();haptic(20);toast("✓ "+L("p_added",{name:L("bdn_"+b.id)}));return true;
 }
 /* ---------- Produktkarte ---------- */
 function pcAct(p){
- if(!canSellOnline(p))return '<span class="pc-onsite">'+esc(L("ful_onsite"))+'</span>';
+ if(!canSellOnline(p))return FEATURES.showPrices||p.alc?'<span class="pc-onsite">'+esc(kioskLbl(p))+'</span>':'';
  const q=S.cart[p.id]||0;
  if(p.stock<=0)return '<button class="pc-add" disabled aria-label="'+esc(L("st_out"))+'">+</button>';
  if(q)return '<div class="step" role="group" aria-label="'+esc(L("p_qty"))+'"><button data-dec="'+p.id+'" aria-label="'+esc(L("p_less"))+'">−</button><span aria-live="polite">'+q+'</span><button data-inc="'+p.id+'" aria-label="'+esc(L("p_more"))+'">+</button></div>';
@@ -2438,7 +2444,7 @@ function openCompare(){
   row(L("p_unit"),(p,i)=>us[i]?(esc(us[i].txt)+(best!=null&&Math.abs(us[i].per-best)<.001?'<div class="pos" style="font-size:11px">★ '+esc(L("cmp_best"))+'</div>':'')):'–')+
   row(L("p_size"),p=>esc(sizeT(p)))+row(L("p_cat"),p=>esc(catName(p.cat)))+row(L("p_avail"),p=>{const s=stockT(p);return '<span class="stock '+s.cls+'">'+esc(s.txt)+'</span>'})+
   row(L("ful_pickup"),p=>yn(ful(p).pickup))+row(L("ful_delivery"),p=>yn(ful(p).delivery))+row(L("ful_ship"),p=>yn(ful(p).ship))+
-  row("",p=>canSellOnline(p)&&p.stock>0?'<button class="btn primary sm" data-add="'+p.id+'" style="width:100%">'+esc(L("p_add"))+'</button>':'<span class="muted" style="font-size:12px">'+esc(canSellOnline(p)?L("st_out"):L("ful_onsite"))+'</span>')+
+  row("",p=>canSellOnline(p)&&p.stock>0?'<button class="btn primary sm" data-add="'+p.id+'" style="width:100%">'+esc(L("p_add"))+'</button>':'<span class="muted" style="font-size:12px">'+esc(canSellOnline(p)?L("st_out"):kioskLbl(p))+'</span>')+
  '</tbody></table></div><p class="muted" style="font-size:12px;margin:12px 0 0">'+esc(L("p_note"))+'</p><button class="btn sm" data-close style="margin-top:12px;width:100%">'+esc(L("close"))+'</button>');
  const sb=$("#sheetBody");bindCards(sb);
  sb.querySelectorAll("[data-cmprm2]").forEach(b=>b.onclick=()=>{toggleCmp(b.dataset.cmprm2);if((S.cmp||[]).length>=2)openCompare();else closeSheet()});
@@ -2557,7 +2563,12 @@ function lineHTML(l,edit){
  (edit?'<div class="ln-r"><div class="step" role="group" aria-label="'+esc(L("p_qty")+": "+l.name)+'"><button data-q="'+l.k+'" data-d="-1" aria-label="'+esc(L("p_less"))+'">−</button><span>'+l.q+'</span><button data-q="'+l.k+'" data-d="1" aria-label="'+esc(L("p_more"))+'">+</button></div><b>'+eur(l.sum)+'</b><button class="ln-rm" data-rm="'+l.k+'" aria-label="'+esc(L("co_remove")+": "+l.name)+'">'+esc(L("co_remove"))+'</button></div>':'<div class="ln-r"><span class="muted">'+l.q+'×</span><b>'+eur(l.sum)+'</b></div>')+'</div>';
 }
 function coHead(sub){return '<button class="btn sm back" data-go="shop">← '+esc(L("sh_title"))+'</button><div class="eyebrow">'+esc(L("h_cart"))+' · '+esc(L("demo"))+'</div><h1 class="t-h1">'+esc(sub)+'</h1>'}
+function kioskInfoHTML(){
+ return backBtn()+'<div class="eyebrow">ZAPFZONE</div><h1 class="t-h1">'+esc(L("ko_title"))+'</h1><div class="card" style="margin-top:14px"><p style="margin:0">'+esc(L("ko_p"))+'</p></div>'+
+  '<button class="btn primary" data-go="loc" style="margin-top:14px">'+esc(L("ko_loc"))+'</button><button class="btn" data-go="shop" style="margin-top:10px">'+esc(L("ko_shop"))+'</button>';
+}
 function renderCart(){
+ if(!FEATURES.onlineOrders){const v=$("#v-cart");v.innerHTML=kioskInfoHTML();bindGo(v);return}
  const co=coS(),v=$("#v-cart");if(co.step===5&&co.last){renderDone(co.last);return}
  const lines=cartLines();
  if(!lines.length){co.step=1;v.innerHTML=coHead(L("co_title"))+'<div class="empty card" style="margin-top:14px"><div class="empty-ic">'+ICON("cart",28)+'</div><p style="color:#fff;margin:0 0 4px">'+esc(L("co_empty"))+'</p><p style="margin:0 0 14px">'+esc(L("co_empty_p"))+'</p><button class="btn primary sm" data-go="shop">'+esc(L("co_toshop"))+'</button></div>'+(S.orders.length?'<button class="btn" data-go="orders" style="margin-top:12px">'+esc(L("or_title"))+'</button>':'');bindGo(v);return}
@@ -2659,6 +2670,7 @@ function orderSummary(o){
  '<div class="row"><b>'+esc(L("co_total"))+'</b><b class="price">'+eur(tot||0)+'</b></div><div class="row" style="border:0"><span class="muted">'+esc(L("co_method"))+'</span><span>'+esc(L({pickup:"m_pickup",delivery:"m_delivery",ship:"m_ship"}[mode]||"m_pickup"))+(o.slot?' · '+esc(slotT(o.slot)):'')+'</span></div><p class="muted" style="font-size:12px;margin:0 0 10px">'+esc(L("or_pay"))+'</p></div>';
 }
 function renderOrders(){
+ if(!FEATURES.onlineOrders){const v=$("#v-orders");v.innerHTML=kioskInfoHTML();bindGo(v);return}
  const v=$("#v-orders");
  v.innerHTML=backBtn()+'<div class="eyebrow">'+esc(L("demo"))+'</div><h1 class="t-h1">'+esc(L("or_title"))+'</h1>'+
  (S.orders.length?'<div class="card" style="margin-top:14px;padding:4px 14px">'+S.orders.map(o=>{const ls=orderLines(o),n=ls.reduce((a,l)=>a+l.q,0),st=Math.min(o.step||0,3);return '<button class="orow" data-oid="'+esc(o.id)+'"><div><b>'+esc(o.id)+'</b><span>'+esc(fmtDT(o.t))+' · '+esc(L("bd_items",{n}))+'</span></div><div style="text-align:right"><b class="price">'+eur(o.total!=null?o.total:(o.sum||0))+'</b><span>'+esc(L("st_"+st))+'</span></div></button>'}).join("")+'</div>':'<div class="empty card" style="margin-top:14px"><div class="empty-ic">'+ICON("cart",26)+'</div><p>'+esc(L("or_empty"))+'</p><button class="btn sm primary" data-go="shop">'+esc(L("co_toshop"))+'</button></div>')+
@@ -2696,14 +2708,14 @@ function renderProfile(){
  '<div class="sec"><h2>'+esc(L("pr_club"))+'</h2><button class="mbtn" data-go="club">'+esc(L("home_club_open"))+'</button></div>'+
  '<div class="cstats"><div class="cstat"><span class="s">Z-Points</span><span class="k">'+S.xp+'</span></div><div class="cstat"><span class="s">'+esc(L("cl_level",{n:l+1}))+'</span><span class="k">'+LEVELS[l].name+'</span></div><button class="cstat" data-go="stamps"><span class="s">'+esc(skt("title").charAt(0)+skt("title").slice(1).toLowerCase())+'</span><span class="k">'+sk.cur.stamps.length+'/10</span></button></div>'+
  '<div class="card" style="margin-top:6px"><div class="eyebrow" style="margin-bottom:8px">'+esc(L("pr_personal"))+'</div><label class="flbl" for="pName">'+esc(L("pr_name"))+'</label><input class="field" id="pName" value="'+esc(S.name)+'" maxlength="24" autocomplete="given-name"><div class="ferr" id="pNameErr"></div><label class="flbl" for="pBday" style="margin-top:10px">'+esc(L("pr_bday"))+'</label><input class="field" type="date" id="pBday" value="'+esc(S.bday||"")+'"><p class="muted" style="font-size:12px;margin:6px 0 10px">'+esc(L("pr_bday_p"))+'</p><button class="btn sm primary" id="pSave">'+esc(L("pr_save"))+'</button></div>'+
- '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:8px">'+esc(t("profile_lang"))+'</div><div class="chips" style="padding:0;flex-wrap:wrap;overflow:visible">'+[["de","Deutsch"],["en","English"],["ua","Українська"],["ru","Русский"],["pl","Polski"],["tr","Türkçe"]].map(([c,nm])=>'<button class="chip '+(S.lang===c?"on":"")+'" data-lang-btn="'+c+'" lang="'+(c==="ua"?"uk":c)+'" aria-pressed="'+(S.lang===c)+'">'+nm+'</button>').join("")+'</div></div>'+
+ '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:8px">'+esc(t("profile_lang"))+'</div><div class="chips" style="padding:0;flex-wrap:wrap;overflow:visible">'+[["de","Deutsch"],["en","English"],["ua","Українська"],["ru","Русский"]].map(([c,nm])=>'<button class="chip '+(S.lang===c?"on":"")+'" data-lang-btn="'+c+'" lang="'+(c==="ua"?"uk":c)+'" aria-pressed="'+(S.lang===c)+'">'+nm+'</button>').join("")+'</div></div>'+
  '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:4px">'+esc(L("pr_notif"))+'</div>'+[["promo","nf_promo"],["newp","nf_newp"],["xp","nf_xp"],["lvl","nf_lvl"]].map(([k,key])=>'<div class="row"><span id="nf_'+k+'">'+esc(L(key))+'</span><button class="toggle '+(n[k]?"on":"")+'" data-n="'+k+'" role="switch" aria-checked="'+!!n[k]+'" aria-labelledby="nf_'+k+'"></button></div>').join("")+'</div>'+
  '<div class="sec"><h2>'+esc(L("pr_favs"))+'</h2><span>'+favs.length+'</span></div>'+(favs.length?'<div class="hscroll">'+favs.map((p,i)=>pcard(p,i)).join("")+'</div>':'<div class="card"><p class="muted" style="margin:0">'+esc(L("pr_favs_empty"))+'</p></div>')+
- '<div class="sec"><h2>'+esc(L("pr_orders"))+'</h2><button class="mbtn" data-go="orders">'+esc(L("pr_orders_all"))+'</button></div><div class="card" style="padding:4px 14px">'+(S.orders.length?S.orders.slice(0,3).map(o=>'<button class="orow" data-oid="'+esc(o.id)+'"><div><b>'+esc(o.id)+'</b><span>'+esc(fmtDT(o.t))+'</span></div><div style="text-align:right"><b class="price">'+eur(o.total!=null?o.total:(o.sum||0))+'</b><span>'+esc(L("st_"+Math.min(o.step||0,3)))+'</span></div></button>').join(""):'<p class="muted" style="margin:10px 0">'+esc(L("or_empty"))+'</p>')+'</div>'+
+ (FEATURES.onlineOrders?'<div class="sec"><h2>'+esc(L("pr_orders"))+'</h2><button class="mbtn" data-go="orders">'+esc(L("pr_orders_all"))+'</button></div><div class="card" style="padding:4px 14px">'+(S.orders.length?S.orders.slice(0,3).map(o=>'<button class="orow" data-oid="'+esc(o.id)+'"><div><b>'+esc(o.id)+'</b><span>'+esc(fmtDT(o.t))+'</span></div><div style="text-align:right"><b class="price">'+eur(o.total!=null?o.total:(o.sum||0))+'</b><span>'+esc(L("st_"+Math.min(o.step||0,3)))+'</span></div></button>').join(""):'<p class="muted" style="margin:10px 0">'+esc(L("or_empty"))+'</p>')+'</div>':'')+
  '<div class="sec"><h2>'+esc(L("pr_act"))+'</h2></div><div class="card" style="padding:4px 14px">'+(feed.length?feed.map(x=>'<div class="arow"><span class="ai">'+(x.logo?'<img alt="" src="'+DROP_IMG+'">':ICON(x.ic,18))+'</span><span style="flex:1">'+esc(x.tx)+'</span><span class="muted" style="font-size:11px;white-space:nowrap">'+esc(ago(x.t))+'</span></div>').join(""):'<p class="muted" style="margin:10px 0">'+esc(L("pr_act_empty"))+'</p>')+'</div>'+
  '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">'+esc(L("pr_privacy"))+'</div><p class="muted" style="font-size:13px;margin:0">'+esc(L("pr_privacy_p"))+'</p></div>'+
- '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">'+esc(L("pt_title"))+'</div><p class="muted" style="font-size:13px;margin:0 0 10px">'+esc(L("pt_p"))+'</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn sm" data-reset="wheel">'+esc(L("pt_wheel"))+'</button><button class="btn sm" data-reset="rx">'+esc(L("pt_rx"))+'</button><button class="btn sm" data-reset="quiz">'+esc(L("pt_quiz"))+'</button><button class="btn sm" data-reset="dc">'+esc(L("pt_dc"))+'</button><button class="btn sm" data-reset="ms">'+esc(L("pt_ms"))+'</button><button class="btn sm" data-reset="sk">'+esc(skt("reset"))+'</button></div><button class="btn sm" id="delAcc" style="color:#fca5a5;margin-top:12px;width:100%">'+esc(L("pt_all"))+'</button></div>'+
- '<button class="btn" id="logout" style="margin-top:14px">'+esc(L("pr_logout"))+'</button><button class="btn" id="adminOpen" style="margin-top:10px;opacity:.75">'+esc(L("pr_admin"))+'</button>';
+ (FEATURES.testTools?'<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">'+esc(L("pt_title"))+'</div><p class="muted" style="font-size:13px;margin:0 0 10px">'+esc(L("pt_p"))+'</p><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn sm" data-reset="wheel">'+esc(L("pt_wheel"))+'</button><button class="btn sm" data-reset="rx">'+esc(L("pt_rx"))+'</button><button class="btn sm" data-reset="quiz">'+esc(L("pt_quiz"))+'</button><button class="btn sm" data-reset="dc">'+esc(L("pt_dc"))+'</button><button class="btn sm" data-reset="ms">'+esc(L("pt_ms"))+'</button><button class="btn sm" data-reset="sk">'+esc(skt("reset"))+'</button></div><button class="btn sm" id="delAcc" style="color:#fca5a5;margin-top:12px;width:100%">'+esc(L("pt_all"))+'</button></div>':'<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">'+esc(L("pr_data"))+'</div><p class="muted" style="font-size:13px;margin:0 0 10px">'+esc(L("pr_data_p"))+'</p><button class="btn sm" id="delAcc" style="color:#fca5a5;width:100%">'+esc(L("pr_data_del"))+'</button></div>')+
+ '<button class="btn" id="logout" style="margin-top:14px">'+esc(L("pr_logout"))+'</button>'+(FEATURES.staffArea?'<button class="btn" id="adminOpen" style="margin-top:10px;opacity:.75">'+esc(L("pr_admin"))+'</button>':'');
  bindGo(v);bindCards(v);
  v.querySelectorAll("[data-oid]").forEach(b=>b.onclick=()=>orderSheet(b.dataset.oid));
  $("#pSave").onclick=()=>{const nm=$("#pName").value.trim();if(nm.length<2){$("#pNameErr").textContent=L("pr_short");$("#pName").setAttribute("aria-invalid","true");return}S.name=nm;S.bday=$("#pBday").value||null;save();toast("✓ "+L("pr_saved"));renderProfile()};
@@ -2714,7 +2726,7 @@ function renderProfile(){
   ({wheel:()=>{delete S.wh},rx:()=>{delete S.rx},quiz:()=>{delete S.qz},dc:()=>{delete S.dc},ms:()=>{delete S.ms}})[k]();save();toast(L("pt_done"))});
  $("#delAcc").onclick=()=>{if(confirm(L("pt_all_q"))){try{localStorage.removeItem(KEY);localStorage.removeItem("zz-best")}catch(e){}location.reload()}};
  $("#logout").onclick=()=>{S.onboarded=false;save();location.reload()};
- $("#adminOpen").onclick=()=>{const p=prompt(L("pr_pin"));if(p===ADMIN_PIN)go("admin");else if(p!==null)toast(L("pr_pin_bad"))};
+ if($("#adminOpen"))$("#adminOpen").onclick=()=>{const p=prompt(L("pr_pin"));if(p===ADMIN_PIN)go("admin");else if(p!==null)toast(L("pr_pin_bad"))};
 }
 function renderAdmin(){
  const v=$("#v-admin");
@@ -2748,19 +2760,19 @@ function renderFriends(){
  '<div class="card" style="margin-top:14px"><div class="row" style="border:0;padding:0"><div><div class="eyebrow">'+esc(L("fr_count"))+'</div><div class="lvl">'+n+'</div></div><div class="muted" style="text-align:right;font-size:12px">'+esc(nextT?L("fr_next",{n:nextT.n-n,r:tierT(nextT)}):L("fr_all"))+'</div></div><div class="xpbar" style="margin-top:12px"><div class="xpfill" id="refBar" style="width:0"></div></div><div class="rewards" style="margin-top:14px">'+TIERS.map(t=>'<div class="rew '+(n>=t.n?"on":"")+'">'+(n>=t.n?"✓ ":"🔒 ")+esc(L("fr_tier",{n:t.n}))+'<br><span style="font-size:11px">'+esc(tierT(t))+'</span></div>').join("")+'</div></div>'+
  '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">'+esc(L("fr_list"))+'</div>'+(list.length?list.map((f,i)=>'<div class="row"><span>'+esc(L("fr_friend",{n:i+1}))+'</span><span class="muted" style="font-size:12px">'+esc(fmtD(f.t))+'</span></div>').join(""):'<p class="muted" style="margin:0">'+esc(L("fr_list_empty"))+'</p>')+'</div>'+
  (S.referredBy?'<div class="note" style="margin-top:12px">'+esc(L("fr_by",{c:S.referredBy}))+'</div>':'')+
- '<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">'+esc(L("fr_sim"))+'</div><p class="muted" style="font-size:12px;margin:0 0 10px">'+esc(L("fr_sim_p"))+'</p><button class="btn sm" id="fAdd">'+esc(L("fr_sim_btn"))+'</button></div><div class="note" style="margin-top:12px">'+esc(L("fr_rules"))+'</div>';
+ (FEATURES.friendSim?'<div class="card" style="margin-top:14px"><div class="eyebrow" style="margin-bottom:6px">'+esc(L("fr_sim"))+'</div><p class="muted" style="font-size:12px;margin:0 0 10px">'+esc(L("fr_sim_p"))+'</p><button class="btn sm" id="fAdd">'+esc(L("fr_sim_btn"))+'</button></div>':'')+'<div class="note" style="margin-top:12px">'+esc(L("fr_rules"))+'</div>';
  requestAnimationFrame(()=>{const f=$("#refBar");if(f)f.style.width=pct+"%"});bindGo(v);
  const txt=L("fr_share_txt",{c:code});
  $("#fCopy").onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(code)}catch(e){}toast(L("fr_copied"))};
  $("#fShare").onclick=()=>{if(navigator.share)navigator.share({title:"ZAPFZONE",text:txt,url:link}).catch(()=>{});else{try{navigator.clipboard&&navigator.clipboard.writeText(txt+" "+link)}catch(e){}toast(L("fr_lcopied"))}};
- $("#fAdd").onclick=()=>{S.friends=n+1;S.friendList=[...list,{t:Date.now()}];addXP(10,"hr_friend");save();claimTiers();renderFriends()};
+ if($("#fAdd"))$("#fAdd").onclick=()=>{S.friends=n+1;S.friendList=[...list,{t:Date.now()}];addXP(10,"hr_friend");save();claimTiers();renderFriends()};
 }
 function renderFeedback(){
  let rate=0;const v=$("#v-feedback");
  v.innerHTML=backBtn()+'<div class="eyebrow">'+esc(L("fb_eyebrow"))+'</div><h1 class="t-h1">'+esc(L("fb_title"))+'</h1><div class="card" style="margin-top:14px"><div class="stars" id="stars" role="radiogroup">'+[1,2,3,4,5].map(i=>'<button data-r="'+i+'" role="radio" aria-checked="false" aria-label="'+esc(L("fb_stars",{n:i}))+'">★</button>').join("")+'</div><textarea class="field" id="fbText" rows="4" maxlength="400" placeholder="'+esc(L("fb_ph"))+'" aria-label="'+esc(L("fb_ph"))+'" style="margin-top:12px;resize:none"></textarea><button class="btn primary" id="fbSend" style="margin-top:12px">'+esc(L("fb_send"))+'</button></div><div class="note" style="margin-top:12px">'+esc(L("fb_note"))+'</div>';
  bindGo(v);
  const st=$$("#stars button");st.forEach(s=>s.onclick=()=>{rate=+s.dataset.r;st.forEach(x=>{const on=+x.dataset.r<=rate;x.classList.toggle("on",on);x.setAttribute("aria-checked",+x.dataset.r===rate)});haptic(8)});
- $("#fbSend").onclick=()=>{if(!rate){toast(L("fb_need"));return}toast(L("fb_thanks"));confetti(20);$("#fbText").value="";rate=0;st.forEach(x=>{x.classList.remove("on");x.setAttribute("aria-checked","false")})};
+ $("#fbSend").onclick=()=>{if(!rate){toast(L("fb_need"));return}try{location.href="mailto:info@zapfzone.de?subject="+encodeURIComponent("ZAPFZONE App Feedback "+"★".repeat(rate))+"&body="+encodeURIComponent($("#fbText").value||"")}catch(e){}toast(L("fb_thanks"));confetti(20);$("#fbText").value="";rate=0;st.forEach(x=>{x.classList.remove("on");x.setAttribute("aria-checked","false")})};
 }
 function renderLoc(){
  const v=$("#v-loc");
@@ -2921,32 +2933,32 @@ $("#zfChat").addEventListener("click",e=>{
 
 /* ================= i18n (DE, EN, UA, RU, PL, TR) ================= */
 const I18N={
-de:{tab_home:"Home",tab_shop:"Shop",tab_club:"Z-Club",tab_act:"Aktivitäten",tab_profile:"Profil",onb_title:"Willkommen bei ZAPFZONE",onb_sub:"Dein Name für die Zone",onb_name:"Vorname",onb_ref:"Einladungscode (optional)",onb_age:"Ich bin mindestens 18 Jahre alt.",onb_terms:"Ich habe die Datenschutzerklärung gelesen. Die Daten bleiben auf diesem Gerät (Demo).",onb_go:"Los geht's",onb_foot:"Demo-Version · Alkohol nur für Erwachsene · Daten bleiben auf diesem Gerät",
+de:{tab_home:"Home",tab_shop:"Shop",tab_club:"Z-Club",tab_act:"Aktivitäten",tab_profile:"Profil",onb_title:"Willkommen bei ZAPFZONE",onb_sub:"Dein Name für die Zone",onb_name:"Vorname",onb_ref:"Einladungscode (optional)",onb_age:"Ich bin mindestens 18 Jahre alt.",onb_terms:"Ich habe die Datenschutzerklärung gelesen. Die Daten bleiben auf diesem Gerät.",onb_go:"Los geht's",onb_foot:"Alkohol nur für Erwachsene · Daten bleiben auf diesem Gerät",
  hi:"Hallo",home_q:"Was darf es heute sein?",home_quick:"Schnell auswählen",home_pop:"Beliebt",home_new:"Neu",home_all:"Alle",home_loc:"Standort & Öffnungszeiten",home_rand:"🎲 Zufallsdrink",
  shop_title:"Shop",shop_search:"Produkt suchen …",cart_title:"Deine Auswahl",cart_empty:"Dein Warenkorb ist leer.",cart_total:"Gesamt",cart_goods:"Waren",cart_order:"Bestellung anlegen",cart_items_one:"{c} Artikel",cart_items_other:"{c} Artikel",
  offers:"Angebote",profile_lang:"Sprache",toast_lang:"Sprache gespeichert"},
-en:{tab_home:"Home",tab_shop:"Shop",tab_club:"Z-Club",tab_act:"Activities",tab_profile:"Profile",onb_title:"Welcome to ZAPFZONE",onb_sub:"Your name for the Zone",onb_name:"First name",onb_ref:"Invite code (optional)",onb_age:"I am at least 18 years old.",onb_terms:"I have read the privacy policy. Data stays on this device (demo).",onb_go:"Let's go",onb_foot:"Demo version · Alcohol for adults only · Data stays on this device",
+en:{tab_home:"Home",tab_shop:"Shop",tab_club:"Z-Club",tab_act:"Activities",tab_profile:"Profile",onb_title:"Welcome to ZAPFZONE",onb_sub:"Your name for the Zone",onb_name:"First name",onb_ref:"Invite code (optional)",onb_age:"I am at least 18 years old.",onb_terms:"I have read the privacy policy. Data stays on this device.",onb_go:"Let's go",onb_foot:"Alcohol for adults only · Data stays on this device",
  hi:"Hi",home_q:"What can we get you today?",home_quick:"Quick pick",home_pop:"Popular",home_new:"New",home_all:"All",home_loc:"Location & opening hours",home_rand:"🎲 Random drink",
  shop_title:"Shop",shop_search:"Search products …",cart_title:"Your selection",cart_empty:"Your cart is empty.",cart_total:"Total",cart_goods:"Items",cart_order:"Place order",cart_items_one:"{c} item",cart_items_other:"{c} items",
  offers:"Offers",profile_lang:"Language",toast_lang:"Language saved"},
-ua:{tab_home:"Головна",tab_shop:"Магазин",tab_club:"Z-Club",tab_act:"Активності",tab_profile:"Профіль",onb_title:"Ласкаво просимо до ZAPFZONE",onb_sub:"Твоє ім’я для Zone",onb_name:"Ім’я",onb_ref:"Код запрошення (необов’язково)",onb_age:"Мені є 18 років.",onb_terms:"Я прочитав(ла) політику конфіденційності. Дані лишаються на цьому пристрої (демо).",onb_go:"Поїхали",onb_foot:"Демо-версія · Алкоголь лише для дорослих · Дані лишаються на пристрої",
+ua:{tab_home:"Головна",tab_shop:"Магазин",tab_club:"Z-Club",tab_act:"Активності",tab_profile:"Профіль",onb_title:"Ласкаво просимо до ZAPFZONE",onb_sub:"Твоє ім’я для Zone",onb_name:"Ім’я",onb_ref:"Код запрошення (необов’язково)",onb_age:"Мені є 18 років.",onb_terms:"Я прочитав(ла) політику конфіденційності. Дані лишаються на цьому пристрої.",onb_go:"Поїхали",onb_foot:"Алкоголь лише для дорослих · Дані лишаються на пристрої",
  hi:"Привіт",home_q:"Що бажаєш сьогодні?",home_quick:"Швидкий вибір",home_pop:"Популярне",home_new:"Новинки",home_all:"Усі",home_loc:"Локація та години роботи",home_rand:"🎲 Випадковий напій",
  shop_title:"Магазин",shop_search:"Пошук товару …",cart_title:"Твій вибір",cart_empty:"Кошик порожній.",cart_total:"Разом",cart_goods:"Товари",cart_order:"Оформити замовлення",cart_items_one:"{c} товар",cart_items_few:"{c} товари",cart_items_many:"{c} товарів",cart_items_other:"{c} товарів",
  offers:"Акції",profile_lang:"Мова",toast_lang:"Мову збережено"},
-ru:{tab_home:"Главная",tab_shop:"Магазин",tab_club:"Z-Club",tab_act:"Активности",tab_profile:"Профиль",onb_title:"Добро пожаловать в ZAPFZONE",onb_sub:"Твоё имя для Zone",onb_name:"Имя",onb_ref:"Код приглашения (необязательно)",onb_age:"Мне есть 18 лет.",onb_terms:"Я прочитал(а) политику конфиденциальности. Данные остаются на этом устройстве (демо).",onb_go:"Поехали",onb_foot:"Демо-версия · Алкоголь только для взрослых · Данные остаются на устройстве",
+ru:{tab_home:"Главная",tab_shop:"Магазин",tab_club:"Z-Club",tab_act:"Активности",tab_profile:"Профиль",onb_title:"Добро пожаловать в ZAPFZONE",onb_sub:"Твоё имя для Zone",onb_name:"Имя",onb_ref:"Код приглашения (необязательно)",onb_age:"Мне есть 18 лет.",onb_terms:"Я прочитал(а) политику конфиденциальности. Данные остаются на этом устройстве.",onb_go:"Поехали",onb_foot:"Алкоголь только для взрослых · Данные остаются на устройстве",
  hi:"Привет",home_q:"Что сегодня выбрать?",home_quick:"Быстрый выбор",home_pop:"Популярное",home_new:"Новинки",home_all:"Все",home_loc:"Адрес и часы работы",home_rand:"🎲 Случайный напиток",
  shop_title:"Магазин",shop_search:"Поиск товара …",cart_title:"Твой выбор",cart_empty:"Корзина пуста.",cart_total:"Итого",cart_goods:"Товары",cart_order:"Оформить заказ",cart_items_one:"{c} товар",cart_items_few:"{c} товара",cart_items_many:"{c} товаров",cart_items_other:"{c} товаров",
  offers:"Акции",profile_lang:"Язык",toast_lang:"Язык сохранён"},
-pl:{tab_home:"Start",tab_shop:"Sklep",tab_club:"Z-Club",tab_act:"Aktywności",tab_profile:"Profil",onb_title:"Witamy w ZAPFZONE",onb_sub:"Twoje imię dla Zone",onb_name:"Imię",onb_ref:"Kod zaproszenia (opcjonalnie)",onb_age:"Mam co najmniej 18 lat.",onb_terms:"Przeczytałem(am) politykę prywatności. Dane zostają na tym urządzeniu (demo).",onb_go:"Zaczynamy",onb_foot:"Wersja demo · Alkohol tylko dla dorosłych · Dane zostają na urządzeniu",
+pl:{tab_home:"Start",tab_shop:"Sklep",tab_club:"Z-Club",tab_act:"Aktywności",tab_profile:"Profil",onb_title:"Witamy w ZAPFZONE",onb_sub:"Twoje imię dla Zone",onb_name:"Imię",onb_ref:"Kod zaproszenia (opcjonalnie)",onb_age:"Mam co najmniej 18 lat.",onb_terms:"Przeczytałem(am) politykę prywatności. Dane zostają na tym urządzeniu.",onb_go:"Zaczynamy",onb_foot:"Alkohol tylko dla dorosłych · Dane zostają na urządzeniu",
  hi:"Cześć",home_q:"Na co masz dziś ochotę?",home_quick:"Szybki wybór",home_pop:"Popularne",home_new:"Nowości",home_all:"Wszystko",home_loc:"Lokalizacja i godziny",home_rand:"🎲 Losowy napój",
  shop_title:"Sklep",shop_search:"Szukaj produktu …",cart_title:"Twój wybór",cart_empty:"Twój koszyk jest pusty.",cart_total:"Razem",cart_goods:"Produkty",cart_order:"Złóż zamówienie",cart_items_one:"{c} produkt",cart_items_few:"{c} produkty",cart_items_many:"{c} produktów",cart_items_other:"{c} produktów",
  offers:"Oferty",profile_lang:"Język",toast_lang:"Język zapisany"},
-tr:{tab_home:"Ana sayfa",tab_shop:"Mağaza",tab_club:"Z-Club",tab_act:"Etkinlikler",tab_profile:"Profil",onb_title:"ZAPFZONE'a hoş geldin",onb_sub:"Zone için adın",onb_name:"Ad",onb_ref:"Davet kodu (isteğe bağlı)",onb_age:"En az 18 yaşındayım.",onb_terms:"Gizlilik politikasını okudum. Veriler bu cihazda kalır (demo).",onb_go:"Hadi başlayalım",onb_foot:"Demo sürüm · Alkol yalnızca yetişkinler için · Veriler cihazda kalır",
+tr:{tab_home:"Ana sayfa",tab_shop:"Mağaza",tab_club:"Z-Club",tab_act:"Etkinlikler",tab_profile:"Profil",onb_title:"ZAPFZONE'a hoş geldin",onb_sub:"Zone için adın",onb_name:"Ad",onb_ref:"Davet kodu (isteğe bağlı)",onb_age:"En az 18 yaşındayım.",onb_terms:"Gizlilik politikasını okudum. Veriler bu cihazda kalır.",onb_go:"Hadi başlayalım",onb_foot:"Alkol yalnızca yetişkinler için · Veriler cihazda kalır",
  hi:"Merhaba",home_q:"Bugün ne istersin?",home_quick:"Hızlı seçim",home_pop:"Popüler",home_new:"Yeni",home_all:"Tümü",home_loc:"Konum ve çalışma saatleri",home_rand:"🎲 Rastgele içecek",
  shop_title:"Mağaza",shop_search:"Ürün ara …",cart_title:"Seçimin",cart_empty:"Sepetin boş.",cart_total:"Toplam",cart_goods:"Ürünler",cart_order:"Siparişi oluştur",cart_items_one:"{c} ürün",cart_items_other:"{c} ürün",
  offers:"Teklifler",profile_lang:"Dil",toast_lang:"Dil kaydedildi"}
 };
-function detectLang(){const n=(navigator.language||"de").slice(0,2).toLowerCase();return n==="uk"?"ua":(I18N[n]?n:"de")}
+function detectLang(){const n=(navigator.language||"de").slice(0,2).toLowerCase();return n==="uk"?"ua":(I18N_LANGS_OK(n)?n:"de")}
 if(!S.lang)S.lang=detectLang();
 function t(k,v={}){const L=I18N[S.lang]?S.lang:"de";const str=(I18N[L][k]??I18N.de[k]??k);return String(str).replace(/\{(\w+)\}/g,(_,x)=>v[x]??"")}
 function tPlural(base,n){const f=new Intl.PluralRules(S.lang==="ua"?"uk":S.lang).select(n);const key=(I18N[S.lang]?.[base+"_"+f])?base+"_"+f:base+"_other";return t(key,{c:n})}
@@ -2971,6 +2983,82 @@ applyI18n();
 updateBadge();
 $$(".tab").forEach(t=>{const m={home:"home",shop:"shop",club:"club",activities:"act",profile:"user"}[t.dataset.go];const i=t.querySelector("i");if(i&&m)i.innerHTML=ICON(m,22)});
 window.addEventListener("error",()=>{});
+/* ================= Kiosk-Betrieb: Texte ohne "Demo" =================
+   Bestellung, Bezahlung und Stempel laufen im Kiosk. Die App zeigt Sortiment,
+   Aktionen, Events, Spiele und Z-Club. */
+Object.assign(TX,{
+demo:["","","","","",""],
+sh_sub:["Getränke, Snacks und Eis. Kaufen im Kiosk.","Drinks, snacks and ice cream. Buy them in the kiosk.","Напої, снеки й морозиво. Купуй у кіоску.","Напитки, снеки и мороженое. Покупай в киоске.","Napoje, przekąski i lody. Kupisz w kiosku.","İçecekler, atıştırmalıklar ve dondurma. Kioskta satın al."],
+pr_kiosk:["Preis im Kiosk","Price in the kiosk","Ціна в кіоску","Цена в киоске","Cena w kiosku","Fiyat kioskta"],
+ful_kiosk:["Im Kiosk erhältlich","Available in the kiosk","Є в кіоску","Есть в киоске","Dostępne w kiosku","Kioskta mevcut"],
+p_kiosk_t:["Bestellen und bezahlen kannst du direkt im Kiosk.","You can order and pay directly in the kiosk.","Замовити й оплатити можна прямо в кіоску.","Заказать и оплатить можно прямо в киоске.","Zamówić i zapłacić możesz bezpośrednio w kiosku.","Sipariş ve ödeme doğrudan kioskta."],
+ko_title:["Einkaufen im Kiosk","Shopping in the kiosk","Покупки в кіоску","Покупки в киоске","Zakupy w kiosku","Kioskta alışveriş"],
+ko_p:["Die App zeigt Sortiment und Aktionen. Bestellen, bezahlen und Stempel sammeln geht direkt bei uns im Kiosk.","The app shows our range and offers. Ordering, paying and collecting stamps happen right here in the kiosk.","Застосунок показує асортимент і акції. Замовити, оплатити й зібрати штампи можна прямо в кіоску.","Приложение показывает ассортимент и акции. Заказать, оплатить и собрать штампы можно прямо в киоске.","Aplikacja pokazuje ofertę i promocje. Zamówienia, płatności i pieczątki są w kiosku.","Uygulama ürünleri ve kampanyaları gösterir. Sipariş, ödeme ve damgalar kioskta."],
+ko_loc:["So findest du uns","How to find us","Як нас знайти","Как нас найти","Jak nas znaleźć","Bizi nasıl bulursun"],
+ko_shop:["Sortiment ansehen","Browse the range","Дивитися асортимент","Смотреть ассортимент","Zobacz ofertę","Ürünlere göz at"],
+pr_data:["Deine Daten","Your data","Твої дані","Твои данные","Twoje dane","Verilerin"],
+pr_data_p:["Name, Favoriten, Punkte und Spielstände liegen nur auf diesem Gerät. Nichts davon wird an uns gesendet.","Name, favourites, points and game progress are stored only on this device. None of it is sent to us.","Ім’я, обране, бали та ігровий прогрес зберігаються лише на цьому пристрої. Нам нічого не надсилається.","Имя, избранное, баллы и игровой прогресс хранятся только на этом устройстве. Нам ничего не отправляется.","Imię, ulubione, punkty i postęp gier są tylko na tym urządzeniu. Nic nie jest do nas wysyłane.","Ad, favoriler, puanlar ve oyun ilerlemesi yalnızca bu cihazda. Hiçbiri bize gönderilmez."],
+pr_data_del:["Alle Daten auf diesem Gerät löschen","Delete all data on this device","Видалити всі дані на цьому пристрої","Удалить все данные на этом устройстве","Usuń wszystkie dane z tego urządzenia","Bu cihazdaki tüm verileri sil"],
+sk_kiosk:["Stempel gibt es beim Einkauf im Kiosk. In der App können sie ohne Kassen-Anbindung nicht gutgeschrieben werden.","Stamps are given when you shop in the kiosk. The app can't credit them without a till connection.","Штампи ставлять під час покупки в кіоску. Без підключення до каси застосунок не може їх нарахувати.","Штампы ставят при покупке в киоске. Без подключения к кассе приложение не может их начислить.","Pieczątki dostajesz przy zakupie w kiosku. Bez połączenia z kasą aplikacja nie może ich dodać.","Damgalar kioskta alışverişte verilir. Kasa bağlantısı olmadan uygulama bunları ekleyemez."],
+not_redeem:["Nicht einlösbar","Not redeemable","Не можна використати","Нельзя использовать","Nie do wykorzystania","Kullanılamaz"],
+fab_aria:["Z-FINDER öffnen (Assistent)","Open Z-FINDER (assistant)","Відкрити Z-FINDER (помічник)","Открыть Z-FINDER (помощник)","Otwórz Z-FINDER (asystent)","Z-FINDER'ı aç (asistan)"],
+n_empty:["Noch keine Mitteilungen. Aktionen, Events und Erfolge erscheinen hier.","No notifications yet. Offers, events and achievements will appear here.","Сповіщень ще немає. Тут з’являться акції, події й досягнення.","Уведомлений пока нет. Здесь появятся акции, события и достижения.","Brak powiadomień. Pojawią się tu promocje, wydarzenia i osiągnięcia.","Henüz bildirim yok. Kampanyalar, etkinlikler ve başarılar burada görünecek."],
+n_demo:["Mitteilungen von ZAPFZONE und aus deinen Spielen.","Notifications from ZAPFZONE and your games.","Сповіщення від ZAPFZONE і з твоїх ігор.","Уведомления от ZAPFZONE и из твоих игр.","Powiadomienia od ZAPFZONE i z Twoich gier.","ZAPFZONE'dan ve oyunlarından bildirimler."],
+nm_stamp:["Stempel {n}/10 auf deiner Stammkarte.","Stamp {n}/10 on your loyalty card.","Штамп {n}/10 на твоїй картці.","Штамп {n}/10 на твоей карте.","Pieczątka {n}/10 na Twojej karcie.","Kartında {n}/10 damga."],
+nm_card:["Stammkarte vollständig!","Loyalty card complete!","Картку заповнено!","Карта заполнена!","Karta pełna!","Sadakat kartı tamamlandı!"],
+nm_daily:["Tageschallenge geschafft: +{x} Z-Points","Daily challenge done: +{x} Z-Points","Щоденний виклик виконано: +{x} Z-Points","Ежедневный вызов выполнен: +{x} Z-Points","Wyzwanie dnia ukończone: +{x} Z-Points","Günlük görev tamamlandı: +{x} Z-Points"],
+nm_mission:["Z-Mission erledigt: +{x} Z-Points","Z-Mission complete: +{x} Z-Points","Z-місію виконано: +{x} Z-Points","Z-миссия выполнена: +{x} Z-Points","Z-misja ukończona: +{x} Z-Points","Z-Görev tamamlandı: +{x} Z-Points"],
+nm_event:["Vorgemerkt: {name}","Saved: {name}","Збережено: {name}","Сохранено: {name}","Zapisano: {name}","Kaydedildi: {name}"],
+act_sub:["Spielen, sammeln, entdecken. Kostenlos.","Play, collect, discover. Free.","Грай, збирай, відкривай. Безкоштовно.","Играй, собирай, открывай. Бесплатно.","Graj, zbieraj, odkrywaj. Za darmo.","Oyna, topla, keşfet. Ücretsiz."],
+act_note:["Spielstände und Punkte liegen nur auf diesem Gerät.","Progress and points are stored only on this device.","Прогрес і бали зберігаються лише на цьому пристрої.","Прогресс и баллы хранятся только на этом устройстве.","Postęp i punkty są zapisane tylko na tym urządzeniu.","İlerleme ve puanlar yalnızca bu cihazda saklanır."],
+dc_reward:["Belohnung: {x} Z-Points","Reward: {x} Z-Points","Винагорода: {x} Z-Points","Награда: {x} Z-Points","Nagroda: {x} Z-Points","Ödül: {x} Z-Points"],
+ev_join:["Vormerken","Save","Зберегти","Сохранить","Zapisz","Kaydet"],
+ev_joined:["✓ Vorgemerkt","✓ Saved","✓ Збережено","✓ Сохранено","✓ Zapisano","✓ Kaydedildi"],
+ev_cal_ok:["Kalenderdatei erstellt","Calendar file created","Файл календаря створено","Файл календаря создан","Utworzono plik kalendarza","Takvim dosyası oluşturuldu"],
+ev_demo:["","","","","",""],
+wh_note:["Dein Ergebnis wird auf diesem Gerät gespeichert.","Your result is saved on this device.","Результат зберігається на цьому пристрої.","Результат сохраняется на этом устройстве.","Wynik jest zapisany na tym urządzeniu.","Sonucun bu cihazda saklanır."],
+wh_r_disc:["{v} % Rabatt","{v}% off","Знижка {v} %","Скидка {v} %","Rabat {v}%","%{v} indirim"],
+wh_r_surp:["Überraschung","Surprise","Сюрприз","Сюрприз","Niespodzianka","Sürpriz"],
+qz_scored:["+{x} Z-Points gutgeschrieben","+{x} Z-Points credited","+{x} Z-Points нараховано","+{x} Z-Points начислено","+{x} Z-Points dodano","+{x} Z-Points eklendi"],
+cl_rewards_sub:["Freigeschaltet über dein Z-Points-Level.","Unlocked through your Z-Points level.","Відкриваються з рівнем Z-Points.","Открываются с уровнем Z-Points.","Odblokowywane poziomem Z-Points.","Z-Points seviyenle açılır."],
+cl_note:["Z-Points und Verlauf liegen nur auf diesem Gerät.","Z-Points and history are stored only on this device.","Z-Points та історія зберігаються лише на цьому пристрої.","Z-Points и история хранятся только на этом устройстве.","Z-Points i historia są tylko na tym urządzeniu.","Z-Points ve geçmiş yalnızca bu cihazda."],
+ach_note:["Erfolge sind Abzeichen ohne Geldwert.","Achievements are badges with no monetary value.","Досягнення — значки без грошової вартості.","Достижения — значки без денежной ценности.","Osiągnięcia to odznaki bez wartości pieniężnej.","Başarılar parasal değeri olmayan rozetlerdir."],
+ach_coupons:["Gutscheine","Vouchers","Ваучери","Ваучеры","Kupony","Kuponlar"],
+ach_use:["Als eingelöst markieren","Mark as used","Позначити використаним","Отметить использованным","Oznacz jako użyty","Kullanıldı işaretle"],
+ach_coupon_use:["Als eingelöst markieren","Mark as used","Позначити використаним","Отметить использованным","Oznacz jako użyty","Kullanıldı işaretle"],
+s_pop:["Beliebtheit","Popularity","Популярність","Популярность","Popularność","Popülerlik"],
+p_demo_brand:["Marke","Brand","Бренд","Бренд","Marka","Marka"],
+p_offer:["−{p} % · Aktion","−{p}% · offer","−{p} % · акція","−{p} % · акция","−{p}% · promocja","%{p} indirim"],
+p_note:["Alle Angaben ohne Gewähr. Es gilt der Preis im Kiosk.","All details without guarantee. The price in the kiosk applies.","Усі дані без гарантії. Діє ціна в кіоску.","Все данные без гарантии. Действует цена в киоске.","Dane bez gwarancji. Obowiązuje cena w kiosku.","Bilgiler garanti değildir. Kiosktaki fiyat geçerlidir."],
+promo_tag:["Aktuell","Now","Зараз","Сейчас","Teraz","Şimdi"],
+bd_sub:["Fertig zusammengestellt, mit 10 % Rabatt im Kiosk.","Ready-made, with 10% off in the kiosk.","Готові добірки зі знижкою 10 % у кіоску.","Готовые подборки со скидкой 10 % в киоске.","Gotowe zestawy z rabatem 10% w kiosku.","Hazır setler, kioskta %10 indirimle."],
+bd_save:["Du sparst {v}","You save {v}","Економія {v}","Экономия {v}","Oszczędzasz {v}","{v} tasarruf"],
+pr_privacy_p:["Deine Daten liegen nur auf diesem Gerät. Wir erhalten keine persönlichen Daten aus der App.","Your data stays on this device. We receive no personal data from the app.","Твої дані лишаються на цьому пристрої. Ми не отримуємо особистих даних із застосунку.","Твои данные остаются на этом устройстве. Мы не получаем личных данных из приложения.","Twoje dane zostają na tym urządzeniu. Nie otrzymujemy z aplikacji danych osobowych.","Verilerin bu cihazda kalır. Uygulamadan kişisel veri almayız."],
+ds_offers:["Aktuelle Aktionen","Current offers","Поточні акції","Текущие акции","Aktualne promocje","Güncel kampanyalar"],
+ds_best:["Beliebt","Popular","Популярне","Популярное","Popularne","Popüler"],
+zw_offer:["es gerade im Angebot ist","it's on offer right now","зараз діє акція","сейчас действует акция","jest teraz w promocji","şu an kampanyada"],
+zr_bundle:["Dafür passt das Set „{name}“: {d} Zusammen {total} statt {orig} im Kiosk.","The “{name}” bundle fits: {d} Together {total} instead of {orig} in the kiosk.","Підійде набір «{name}»: {d} Разом {total} замість {orig} у кіоску.","Подойдёт набор «{name}»: {d} Вместе {total} вместо {orig} в киоске.","Pasuje zestaw „{name}”: {d} Razem {total} zamiast {orig} w kiosku.","“{name}” seti uygun: {d} Kioskta {orig} yerine {total}."],
+zr_stamps:["Deine Stammkarte hat {n} von 10 Stempeln. Stempel gibt es beim Einkauf im Kiosk, bei zehn wartet {r}. Stempel sind getrennt von Z-Points.","Your loyalty card has {n} of 10 stamps. Stamps are given when you shop in the kiosk; at ten you get {r}. Stamps are separate from Z-Points.","На твоїй картці {n} з 10 штампів. Штампи ставлять під час покупки в кіоску, за десять — {r}. Штампи окремо від Z-Points.","На твоей карте {n} из 10 штампов. Штампы ставят при покупке в киоске, за десять — {r}. Штампы отдельно от Z-Points.","Twoja karta ma {n} z 10 pieczątek. Pieczątki dostajesz w kiosku, przy dziesięciu czeka {r}. Pieczątki są osobno od Z-Points.","Kartında 10 damgadan {n} var. Damgalar kioskta verilir, onda {r} seni bekler. Damgalar Z-Points'ten ayrıdır."],
+zr_beer:["Bier gibt es nur vor Ort mit Altersprüfung. Hier die Biere zum Ansehen:","Beer is only available in store with an age check. Here are the beers:","Пиво — лише на місці з перевіркою віку. Ось пиво:","Пиво — только на месте с проверкой возраста. Вот пиво:","Piwo tylko na miejscu z weryfikacją wieku. Oto piwa:","Bira yalnızca mağazada yaş kontrolüyle. İşte biralar:"],
+cp_drink:["Gratis-Getränk","Free drink","Безкоштовний напій","Бесплатный напиток","Darmowy napój","Ücretsiz içecek"],
+cp_vip:["VIP-Tasting","VIP tasting","VIP-дегустація","VIP-дегустация","Degustacja VIP","VIP tadım"],
+fb_send:["Per E-Mail senden","Send by e-mail","Надіслати e-mail","Отправить по e-mail","Wyślij e-mailem","E-postayla gönder"],
+fb_note:["Dein Feedback öffnet eine E-Mail an info@zapfzone.de.","Your feedback opens an e-mail to info@zapfzone.de.","Відгук відкриє лист на info@zapfzone.de.","Отзыв откроет письмо на info@zapfzone.de.","Opinia otworzy e-mail do info@zapfzone.de.","Geri bildirimin info@zapfzone.de adresine bir e-posta açar."]
+});
+/* Stammkarte texts without "Demo" */
+(function(){const o={
+de:{rewardNote:"Einlösen im Kiosk",doneTxt:"Zehn Stempel, zehnmal ZAPFZONE. Deine Belohnung:",doneNote:"",doneOn:"Vollständig am {d}",rsShown:"Belohnung angezeigt",rsMarked:"Als eingelöst markiert",srcDemo:"Stempel",srcOrder:"Einkauf",resetQ:"Alle Stempel und Karten auf diesem Gerät löschen?",resetOk:"Stammkarte zurückgesetzt",howTxt:"Pro Einkauf im Kiosk gibt es einen Stempel. Bei zehn Stempeln wartet deine Belohnung, danach beginnt eine neue Karte."},
+en:{rewardNote:"Redeem in the kiosk",doneTxt:"Ten stamps, ten times ZAPFZONE. Your reward:",doneNote:"",doneOn:"Completed on {d}",rsShown:"Reward shown",rsMarked:"Marked as redeemed",srcDemo:"Stamp",srcOrder:"Purchase",resetQ:"Delete all stamps and cards on this device?",resetOk:"Loyalty card reset",howTxt:"Every purchase in the kiosk earns one stamp. Ten stamps unlock your reward, then a new card begins."},
+ua:{rewardNote:"Отримати в кіоску",doneTxt:"Десять штампів, десять разів ZAPFZONE. Твоя винагорода:",doneNote:"",doneOn:"Заповнено {d}",rsShown:"Винагороду показано",rsMarked:"Позначено використаною",srcDemo:"Штамп",srcOrder:"Покупка",resetQ:"Видалити всі штампи й картки на цьому пристрої?",resetOk:"Картку скинуто",howTxt:"За кожну покупку в кіоску — один штамп. Десять штампів відкривають винагороду, потім починається нова картка."},
+ru:{rewardNote:"Получить в киоске",doneTxt:"Десять штампов, десять раз ZAPFZONE. Твоя награда:",doneNote:"",doneOn:"Заполнена {d}",rsShown:"Награда показана",rsMarked:"Отмечена как использованная",srcDemo:"Штамп",srcOrder:"Покупка",resetQ:"Удалить все штампы и карты на этом устройстве?",resetOk:"Карта сброшена",howTxt:"За каждую покупку в киоске — один штамп. Десять штампов открывают награду, затем начинается новая карта."},
+pl:{rewardNote:"Odbiór w kiosku",doneTxt:"Dziesięć pieczątek, dziesięć razy ZAPFZONE. Twoja nagroda:",doneNote:"",doneOn:"Ukończona {d}",rsShown:"Nagroda pokazana",rsMarked:"Oznaczono jako wykorzystaną",srcDemo:"Pieczątka",srcOrder:"Zakup",resetQ:"Usunąć wszystkie pieczątki i karty z tego urządzenia?",resetOk:"Karta zresetowana",howTxt:"Za każdy zakup w kiosku jedna pieczątka. Dziesięć pieczątek odblokowuje nagrodę, potem zaczyna się nowa karta."},
+tr:{rewardNote:"Kioskta kullan",doneTxt:"On damga, on kez ZAPFZONE. Ödülün:",doneNote:"",doneOn:"{d} tarihinde tamamlandı",rsShown:"Ödül gösterildi",rsMarked:"Kullanıldı olarak işaretlendi",srcDemo:"Damga",srcOrder:"Alışveriş",resetQ:"Bu cihazdaki tüm damgalar ve kartlar silinsin mi?",resetOk:"Kart sıfırlandı",howTxt:"Kioskta her alışverişte bir damga. On damga ödülünü açar, sonra yeni kart başlar."}};
+Object.keys(o).forEach(l=>{if(SK_T[l])Object.assign(SK_T[l],o[l])});})();
+/* achievements that need features the kiosk app doesn't offer */
+for(let i=ACHS.length-1;i>=0;i--){const id=ACHS[i].id;if((id==="order"&&!FEATURES.onlineOrders)||(id==="card"&&!FEATURES.selfStamps)||(id==="friend"&&!FEATURES.friendSim))ACHS.splice(i,1)}
+(function(){const st=document.createElement("style");st.id="kiosk-style";document.head.appendChild(st);
+ window.kioskStyle=function(){st.textContent=".demo-pill:empty{display:none}"+(FEATURES.onlineOrders?"":'[data-tog="ship"]{display:none!important}')+(FEATURES.showPrices?"":'label.sel:has(#sPrice),#sSort option[value="asc"],#sSort option[value="desc"]{display:none!important}')};kioskStyle()})();
+
 if(window.ZZApp)ZZApp.applyRest();
 </script>
 </body>

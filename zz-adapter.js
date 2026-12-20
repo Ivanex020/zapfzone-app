@@ -189,6 +189,8 @@
       if (wcfg.redeemable) setTX("not_redeem", hasText(wcfg.redeemNote) ? row(wcfg.redeemNote) : ["Heute im Kiosk vorzeigen", "Show it in the kiosk today", "Покажіть сьогодні в кіоску", "Покажите сегодня в киоске", "Pokaż dziś w kiosku", "Bugün kioskta göster"]);
       else setTX("not_redeem", ["Nicht einlösbar", "Not redeemable", "Не можна використати", "Нельзя использовать", "Nie do wykorzystania", "Kullanılamaz"]);
     } catch (e) { /* WSEG not available in this app version */ }
+    /* prices only when the admin says they are real */
+    try { FEATURES.showPrices = !!(doc.appContent && doc.appContent.showPrices); if (window.kioskStyle) kioskStyle(); } catch (e) { /* ignore */ }
     /* home hero */
     var c = v.content || {};
     if (c.homeHero && hasText(c.homeHero.title)) setTX("home_hero_h", row(c.homeHero.title));
@@ -232,6 +234,7 @@
     if (state.origEvents) replaceArray(EVENTS, state.origEvents);
     if (state.origPromos) { Object.keys(PROMOS).forEach(function (k) { delete PROMOS[k]; }); Object.assign(PROMOS, state.origPromos); }
     if (state.origCats) replaceArray(SH_CATS, state.origCats);
+    try { FEATURES.showPrices = false; if (window.kioskStyle) kioskStyle(); } catch (e) { /* ignore */ }
     try { if (state.origLevels) replaceArray(LEVELS, state.origLevels); if (state.origWSEG) replaceArray(WSEG, state.origWSEG); } catch (e) { /* ignore */ }
     var st = document.getElementById("zz-adapter-style"); if (st) st.textContent = "";
     state.applied = false; state.doc = null; state.view = null;

@@ -29,7 +29,7 @@
   var MAX_BACKUPS = 3;
   var MAX_LOG = 500;
   var SOFT_LIMIT_BYTES = 3.5 * 1024 * 1024; /* warn before the ~5 MB origin quota */
-  var LANGS = ["de", "en", "ua", "ru", "pl", "tr"];
+  var LANGS = ["de", "en", "ua", "ru"]; /* PL and TR switched off (texts stay in the dictionary) */
   var PLATFORMS = ["website", "app", "both"];
   var TZ = "Europe/Berlin";
 
