@@ -15,6 +15,6 @@
    Anmeldung und Synchronisation sind dann ausgeschaltet.
    ===================================================================== */
 window.ZZ_CONFIG = {
-  supabaseUrl: "",
-  supabaseKey: ""
+  supabaseUrl: "https://acvlcpbynnopyxnezroi.supabase.co",
+  supabaseKey: "sb_publishable_jnx_DsXYJsmxulYEstSr5A_IQJ8ewFu"
 };

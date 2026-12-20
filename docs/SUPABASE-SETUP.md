@@ -48,7 +48,7 @@
 **Authentication → Sign In / Providers → Email**:
 - Email provider: **включён**.
 - Confirm email: **включён** (пользователь подтверждает адрес).
-- Minimum password length: **8**.
+- Minimum password length: **6** (так же проверяет приложение: минимум 6 символов, буква и цифра).
 - Secure password change: включить (по желанию).
 
 Google и Apple пока **не включай** (нужны дополнительные аккаунты разработчика; Apple Developer платный).

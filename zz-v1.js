@@ -21,7 +21,7 @@
       acc_delete_q2: "Zur Bestätigung LÖSCHEN eingeben:", acc_delete_word: "LÖSCHEN", acc_deleted: "Dein Konto wurde gelöscht.",
       acc_bye: "Abgemeldet. Daten deines Kontos bleiben auf dem Server.",
       au_login_t: "Willkommen zurück", au_login_p: "Melde dich mit deiner E-Mail an.", au_reg_t: "Konto erstellen", au_reg_p: "Ein Konto für App und Kiosk. Wir speichern nur, was nötig ist.",
-      au_first: "Vorname", au_last: "Nachname (optional)", au_email: "E-Mail", au_pw: "Passwort", au_pw2: "Passwort bestätigen", au_pw_hint: "Mindestens 8 Zeichen, mit Buchstaben und Zahl.",
+      au_first: "Vorname", au_last: "Nachname (optional)", au_email: "E-Mail", au_pw: "Passwort", au_pw2: "Passwort bestätigen", au_pw_hint: "Mindestens 6 Zeichen, mit Buchstaben und Zahl.",
       au_show: "Anzeigen", au_hide: "Verbergen", au_terms: "Ich akzeptiere die Nutzungsbedingungen und habe die Datenschutzhinweise gelesen.", au_terms_link: "Datenschutzhinweise lesen",
       au_age: "Ich bin mindestens 16 Jahre alt.", au_go_reg: "Konto erstellen", au_go_login: "Anmelden", au_forgot: "Passwort vergessen?", au_have: "Schon ein Konto?", au_new: "Neu hier?",
       au_forgot_t: "Passwort zurücksetzen", au_forgot_p: "Wir schicken dir einen Link, mit dem du ein neues Passwort festlegst.", au_send_link: "Link senden",
@@ -31,7 +31,7 @@
       au_resend: "E-Mail erneut senden", au_resend_in: "Erneut senden in {s} s", au_resent: "Bestätigungs-E-Mail erneut gesendet.", au_back_login: "Zur Anmeldung",
       au_new_pw_t: "Neues Passwort", au_new_pw_p: "Lege ein neues Passwort für dein Konto fest.", au_save_pw: "Passwort speichern", au_pw_saved: "Passwort geändert.",
       au_welcome: "Willkommen, {name}!", au_wait: "Bitte warten …", au_cancel: "Abbrechen",
-      v_first: "Bitte gib deinen Vornamen ein (2–40 Zeichen).", v_email: "Bitte gib eine gültige E-Mail-Adresse ein.", v_pw: "Mindestens 8 Zeichen, mit Buchstaben und Zahl.",
+      v_first: "Bitte gib deinen Vornamen ein (2–40 Zeichen).", v_email: "Bitte gib eine gültige E-Mail-Adresse ein.", v_pw: "Mindestens 6 Zeichen, mit Buchstaben und Zahl.",
       v_pw2: "Die Passwörter stimmen nicht überein.", v_terms: "Bitte stimme den Bedingungen zu.", v_age: "Ein Konto ist ab 16 Jahren möglich.", v_pw_req: "Bitte gib dein Passwort ein.",
       e_generic: "Das hat nicht geklappt. Bitte versuche es später erneut.", e_offline: "Keine Verbindung. Prüfe dein Internet und versuche es erneut.",
       e_credentials: "E-Mail oder Passwort ist falsch.", e_not_confirmed: "Deine E-Mail ist noch nicht bestätigt. Prüfe dein Postfach.",
@@ -76,7 +76,7 @@
       acc_delete_q2: "Type DELETE to confirm:", acc_delete_word: "DELETE", acc_deleted: "Your account was deleted.",
       acc_bye: "Signed out. Your account data stays on the server.",
       au_login_t: "Welcome back", au_login_p: "Sign in with your e-mail.", au_reg_t: "Create account", au_reg_p: "One account for app and kiosk. We only store what is needed.",
-      au_first: "First name", au_last: "Last name (optional)", au_email: "E-mail", au_pw: "Password", au_pw2: "Confirm password", au_pw_hint: "At least 8 characters with a letter and a number.",
+      au_first: "First name", au_last: "Last name (optional)", au_email: "E-mail", au_pw: "Password", au_pw2: "Confirm password", au_pw_hint: "At least 6 characters with a letter and a number.",
       au_show: "Show", au_hide: "Hide", au_terms: "I accept the terms of use and have read the privacy notice.", au_terms_link: "Read privacy notice",
       au_age: "I am at least 16 years old.", au_go_reg: "Create account", au_go_login: "Sign in", au_forgot: "Forgot password?", au_have: "Already have an account?", au_new: "New here?",
       au_forgot_t: "Reset password", au_forgot_p: "We'll send you a link to set a new password.", au_send_link: "Send link",
@@ -86,7 +86,7 @@
       au_resend: "Resend e-mail", au_resend_in: "Resend in {s} s", au_resent: "Confirmation e-mail sent again.", au_back_login: "Back to sign in",
       au_new_pw_t: "New password", au_new_pw_p: "Set a new password for your account.", au_save_pw: "Save password", au_pw_saved: "Password changed.",
       au_welcome: "Welcome, {name}!", au_wait: "Please wait …", au_cancel: "Cancel",
-      v_first: "Please enter your first name (2–40 characters).", v_email: "Please enter a valid e-mail address.", v_pw: "At least 8 characters with a letter and a number.",
+      v_first: "Please enter your first name (2–40 characters).", v_email: "Please enter a valid e-mail address.", v_pw: "At least 6 characters with a letter and a number.",
       v_pw2: "The passwords do not match.", v_terms: "Please accept the terms.", v_age: "Accounts are available from age 16.", v_pw_req: "Please enter your password.",
       e_generic: "That didn't work. Please try again later.", e_offline: "No connection. Check your internet and try again.",
       e_credentials: "E-mail or password is wrong.", e_not_confirmed: "Your e-mail is not confirmed yet. Check your inbox.",
@@ -131,7 +131,7 @@
       acc_delete_q2: "Для підтвердження введіть ВИДАЛИТИ:", acc_delete_word: "ВИДАЛИТИ", acc_deleted: "Акаунт видалено.",
       acc_bye: "Ви вийшли. Дані акаунта залишаються на сервері.",
       au_login_t: "З поверненням", au_login_p: "Увійди за допомогою e-mail.", au_reg_t: "Створити акаунт", au_reg_p: "Один акаунт для застосунку та кіоску. Зберігаємо лише необхідне.",
-      au_first: "Ім'я", au_last: "Прізвище (необов'язково)", au_email: "E-mail", au_pw: "Пароль", au_pw2: "Підтвердь пароль", au_pw_hint: "Щонайменше 8 символів, з літерою та цифрою.",
+      au_first: "Ім'я", au_last: "Прізвище (необов'язково)", au_email: "E-mail", au_pw: "Пароль", au_pw2: "Підтвердь пароль", au_pw_hint: "Щонайменше 6 символів, з літерою та цифрою.",
       au_show: "Показати", au_hide: "Сховати", au_terms: "Я приймаю умови користування та ознайомився з політикою конфіденційності.", au_terms_link: "Політика конфіденційності",
       au_age: "Мені щонайменше 16 років.", au_go_reg: "Створити акаунт", au_go_login: "Увійти", au_forgot: "Забули пароль?", au_have: "Вже є акаунт?", au_new: "Вперше тут?",
       au_forgot_t: "Скидання пароля", au_forgot_p: "Ми надішлемо посилання для нового пароля.", au_send_link: "Надіслати посилання",
@@ -141,7 +141,7 @@
       au_resend: "Надіслати ще раз", au_resend_in: "Повторно через {s} с", au_resent: "Лист підтвердження надіслано ще раз.", au_back_login: "До входу",
       au_new_pw_t: "Новий пароль", au_new_pw_p: "Встанови новий пароль для акаунта.", au_save_pw: "Зберегти пароль", au_pw_saved: "Пароль змінено.",
       au_welcome: "Вітаємо, {name}!", au_wait: "Зачекай …", au_cancel: "Скасувати",
-      v_first: "Введи ім'я (2–40 символів).", v_email: "Введи правильну e-mail адресу.", v_pw: "Щонайменше 8 символів, з літерою та цифрою.",
+      v_first: "Введи ім'я (2–40 символів).", v_email: "Введи правильну e-mail адресу.", v_pw: "Щонайменше 6 символів, з літерою та цифрою.",
       v_pw2: "Паролі не збігаються.", v_terms: "Прийми умови.", v_age: "Акаунт доступний з 16 років.", v_pw_req: "Введи пароль.",
       e_generic: "Не вдалося. Спробуй пізніше.", e_offline: "Немає з'єднання. Перевір інтернет і спробуй ще раз.",
       e_credentials: "Неправильний e-mail або пароль.", e_not_confirmed: "E-mail ще не підтверджено. Перевір пошту.",
@@ -186,7 +186,7 @@
       acc_delete_q2: "Для подтверждения введите УДАЛИТЬ:", acc_delete_word: "УДАЛИТЬ", acc_deleted: "Аккаунт удалён.",
       acc_bye: "Вы вышли. Данные аккаунта остаются на сервере.",
       au_login_t: "С возвращением", au_login_p: "Войди с помощью e-mail.", au_reg_t: "Создать аккаунт", au_reg_p: "Один аккаунт для приложения и киоска. Храним только необходимое.",
-      au_first: "Имя", au_last: "Фамилия (необязательно)", au_email: "E-mail", au_pw: "Пароль", au_pw2: "Повтори пароль", au_pw_hint: "Минимум 8 символов, с буквой и цифрой.",
+      au_first: "Имя", au_last: "Фамилия (необязательно)", au_email: "E-mail", au_pw: "Пароль", au_pw2: "Повтори пароль", au_pw_hint: "Минимум 6 символов, с буквой и цифрой.",
       au_show: "Показать", au_hide: "Скрыть", au_terms: "Я принимаю условия использования и ознакомился с политикой конфиденциальности.", au_terms_link: "Политика конфиденциальности",
       au_age: "Мне не меньше 16 лет.", au_go_reg: "Создать аккаунт", au_go_login: "Войти", au_forgot: "Забыли пароль?", au_have: "Уже есть аккаунт?", au_new: "Впервые здесь?",
       au_forgot_t: "Сброс пароля", au_forgot_p: "Мы отправим ссылку для нового пароля.", au_send_link: "Отправить ссылку",
@@ -196,7 +196,7 @@
       au_resend: "Отправить ещё раз", au_resend_in: "Повторно через {s} с", au_resent: "Письмо подтверждения отправлено ещё раз.", au_back_login: "Ко входу",
       au_new_pw_t: "Новый пароль", au_new_pw_p: "Задай новый пароль для аккаунта.", au_save_pw: "Сохранить пароль", au_pw_saved: "Пароль изменён.",
       au_welcome: "Добро пожаловать, {name}!", au_wait: "Подожди …", au_cancel: "Отмена",
-      v_first: "Введи имя (2–40 символов).", v_email: "Введи корректный e-mail.", v_pw: "Минимум 8 символов, с буквой и цифрой.",
+      v_first: "Введи имя (2–40 символов).", v_email: "Введи корректный e-mail.", v_pw: "Минимум 6 символов, с буквой и цифрой.",
       v_pw2: "Пароли не совпадают.", v_terms: "Прими условия.", v_age: "Аккаунт доступен с 16 лет.", v_pw_req: "Введи пароль.",
       e_generic: "Не получилось. Попробуй позже.", e_offline: "Нет соединения. Проверь интернет и попробуй снова.",
       e_credentials: "Неверный e-mail или пароль.", e_not_confirmed: "E-mail ещё не подтверждён. Проверь почту.",
@@ -266,7 +266,7 @@
   function busy(btn, on) { if (!btn) return; if (on) { btn.dataset.lbl = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="v1-spin" aria-hidden="true"></span>' + h(T("au_wait")); } else { btn.disabled = false; if (btn.dataset.lbl) btn.innerHTML = btn.dataset.lbl; } }
   function errText(e) { var k = B.errKey ? B.errKey(e) : "e_generic"; if (e && e.code === "not_configured") k = "e_not_configured"; return T(k); }
   function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-  function pwOk(v) { return v.length >= 8 && /[A-Za-zÄÖÜäöüß]/.test(v) && /\d/.test(v); }
+  function pwOk(v) { return v.length >= 6 && /[A-Za-zÄÖÜäöüß]/.test(v) && /\d/.test(v); }
   function field(id, label, type, extra, val) {
     return '<div class="fg"><label class="flbl" for="' + id + '">' + h(label) + '</label>' +
       (type === "password" ? '<div class="v1-pw"><input class="field" id="' + id + '" type="password" ' + (extra || "") + '><button type="button" class="v1-eye" data-eye="' + id + '" aria-pressed="false">' + h(T("au_show")) + '</button></div>'
