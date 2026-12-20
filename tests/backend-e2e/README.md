@@ -17,3 +17,12 @@ node mockauth.cjs &          # port 9999
 python3 -m http.server 8765  # from the folder that contains zapfzone-app/
 node e2e-backend.cjs         # 37 checks
 ```
+
+## Without e-mail confirmation
+
+Supabase with "Confirm email" switched off returns a session at sign-up. To test that path:
+
+```bash
+AUTOCONFIRM=1 node mockauth.cjs &
+node e2e-autoconfirm.cjs     # 8 checks
+```
