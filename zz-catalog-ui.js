@@ -8,7 +8,7 @@
   if (typeof PRODUCTS === "undefined") return;
 
   var LANG = function () { return (S && S.lang) || "de"; };
-  var CATKEYS = function () { return SH_CATS.filter(function (k) { return k !== "all"; }); };
+  var CATKEYS = function () { return SH_CATS.filter(function (k) { return k !== "all" && (k === "tabak" || PRODUCTS.some(function (p) { return p.cat === k; })); }); };
   var hasPrices = function () { return PRODUCTS.some(function (p) { return p.price != null; }); };
   var isAlc = function (p) { return !!p.alc || (p.age || 0) > 0; };
   function packT(p) { return p.kind && TX["pk_" + p.kind] ? L("pk_" + p.kind) : ""; }

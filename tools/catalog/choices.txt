@@ -7,3 +7,11 @@ monster-pipeline-punch-500 /tmp/zzcat/work/cand/monster-pipeline-punch-500/50605
 redbull-original-250 /tmp/zzcat/work/cand/redbull-original-250/90162602_25.jpg hull
 jaegermeister-07 /tmp/zzcat/work/cand/jaeger-x/4067700013545.jpg
 jaegermeister-002 /tmp/zzcat/work/cand/jaeger-x/40677415.jpg
+redbull-sugarfree-250 /tmp/zzcat/work/cand/redbull-sugarfree-250/9002490200602.jpg hull
+redbull-yellow-250 /tmp/zzcat/work/cand/redbull-yellow-250/90424311.jpg hull
+fanta-orange-05 /tmp/zzcat/work/cand/fanta-orange-05/40822938.jpg 
+sprite-05 /tmp/zzcat/work/cand/sprite-05/5449000110671.jpg 
+sprite-1 /tmp/zzcat/work/cand/sprite-1/5449000104700.jpg 
+pepsi-05 /tmp/zzcat/work/cand/pepsi-05/7044610876238.jpg 
+drpepper-033 /tmp/zzcat/work/cand/drpepper-033/4000140702501.jpg hull
+redbull-blue-250 /tmp/zzcat/work/cand/redbull-blue-250/9002490219567.jpg hull

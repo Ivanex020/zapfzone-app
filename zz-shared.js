@@ -142,9 +142,9 @@
     });
     (doc.products || []).forEach(function (p, i) {
       if (!isObj(p)) return;
-      if (typeof p.price !== "number" || !isFinite(p.price) || p.price < 0) errors.push("products[" + i + "]:price-invalid");
+      if (p.price != null && (typeof p.price !== "number" || !isFinite(p.price) || p.price < 0)) errors.push("products[" + i + "]:price-invalid");
       if (p.salePrice != null && (typeof p.salePrice !== "number" || p.salePrice < 0)) errors.push("products[" + i + "]:salePrice-invalid");
-      if (p.salePrice != null && p.salePrice >= p.price) warnings.push("products[" + i + "]:salePrice-not-lower");
+      if (p.salePrice != null && p.price != null && p.salePrice >= p.price) warnings.push("products[" + i + "]:salePrice-not-lower");
       if (p.image && /^data:/.test(p.image) && p.image.length > 60000) warnings.push("products[" + i + "]:large-inline-image");
     });
     return { valid: errors.length === 0, errors: errors, warnings: warnings };
@@ -382,6 +382,7 @@
 
   /* Effective price in cents incl. active promotions (best discount wins) */
   function effectivePrice(product, promotions, platform, dayKey) {
+    if (product.price == null) return { price: null, regular: null, discounted: false, promotionId: null, percent: 0 };
     var base = product.price, best = product.salePrice != null && product.salePrice < base ? product.salePrice : base, promo = null;
     (promotions || []).forEach(function (pr) {
       if (!isLive(pr) || !visibleOn(pr, platform) || !inWindow(pr, dayKey)) return;
@@ -601,6 +602,8 @@
   function buildPublish(doc) {
     var d = normalize(clone(doc || load()));
     PUBLISH_STRIP.forEach(function (m) { d[m] = []; });
+    /* internal fields never leave the Control Center */
+    (d.products || []).forEach(function (p) { delete p.purchasePrice; });
     var refs = [];
     function walk(v) {
       if (Array.isArray(v)) v.forEach(walk);
