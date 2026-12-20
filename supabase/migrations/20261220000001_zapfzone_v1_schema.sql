@@ -288,12 +288,13 @@ create table if not exists public.zclub_transactions (
 create index if not exists zclub_tx_user_idx on public.zclub_transactions(user_id, created_at desc);
 alter table public.zclub_transactions enable row level security;
 
--- Levels: Bronze 0 · Silver 250 · Gold 750 · VIP 2000 lifetime Z-Points
+-- Levels: Bronze 0 · Silver 1500 · Gold 3000 · VIP 5000 lifetime Z-Points
+-- (10 Z-Points per 1 € → 150 € / 300 € / 500 €; changed 2026-12-20, see migration 000003)
 create or replace function public.zclub_level(p_lifetime integer)
 returns text language sql immutable set search_path = '' as $$
-  select case when p_lifetime >= 2000 then 'VIP'
-              when p_lifetime >= 750  then 'GOLD'
-              when p_lifetime >= 250  then 'SILVER'
+  select case when p_lifetime >= 5000 then 'VIP'
+              when p_lifetime >= 3000 then 'GOLD'
+              when p_lifetime >= 1500 then 'SILVER'
               else 'BRONZE' end
 $$;
 

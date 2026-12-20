@@ -2,6 +2,7 @@
 // Users are real rows in auth.users of the local test database (so the sign-up trigger runs).
 const http = require('http'), crypto = require('crypto'), { Client } = require('pg');
 const SECRET = process.env.JWT_SECRET;
+const AUTO = process.env.AUTOCONFIRM === '1';   // like Supabase with "Confirm email" switched off
 const db = new Client({ connectionString: 'postgres://postgres:pgpw@127.0.0.1:5432/zz_e2e' });
 const pw = {}, confirmed = {}, sent = [];
 const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
@@ -19,9 +20,10 @@ http.createServer((req, res) => {
       const u = new URL(req.url, 'http://x'), path = u.pathname.replace(/^\/auth\/v1/, ''), j = body ? JSON.parse(body) : {};
       const tok = (req.headers.authorization || '').replace(/^Bearer /, ''), claims = verify(tok);
       if (path === '/signup' && req.method === 'POST') {
-        if (await userRow('email', j.email)) { const e = await userRow('email', j.email); return send(res, 200, Object.assign(userJson(e), { identities: [] })); }
+        if (await userRow('email', j.email)) { if (AUTO) return err(res, 422, 'user_already_exists', 'User already registered'); const e = await userRow('email', j.email); return send(res, 200, Object.assign(userJson(e), { identities: [] })); }
         const r = await db.query('insert into auth.users (email, raw_user_meta_data) values ($1,$2) returning id,email,raw_user_meta_data,created_at', [j.email, j.data || {}]);
         pw[r.rows[0].id] = j.password; sent.push({ type: 'signup', email: j.email });
+        if (AUTO) { confirmed[r.rows[0].id] = new Date().toISOString(); const se = session(r.rows[0]); refresh[se.refresh_token] = r.rows[0].id; return send(res, 200, se); }
         return send(res, 200, userJson(r.rows[0]));
       }
       if (path === '/token' && u.searchParams.get('grant_type') === 'password') {

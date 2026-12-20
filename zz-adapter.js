@@ -115,6 +115,8 @@
     state.view = buildView(state.doc);
     state.known = {};
     state.doc.products.forEach(function (p) { state.known[p.id] = 1; if (p.legacyIds && p.legacyIds.app) state.known[p.legacyIds.app] = 1; });
+    /* an empty Control Center catalog means "not entered yet": keep the built-in list */
+    if (!state.doc.products.length) { replaceArray(PRODUCTS, state.origProducts); state.applied = true; return true; }
     var list = state.view.products.map(toAppProduct);
     replaceArray(PRODUCTS, arrangeHome(list, state.view.content));
     state.applied = true;
