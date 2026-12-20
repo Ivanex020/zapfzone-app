@@ -15,6 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<!-- ZAPFZONE Control Center: shared demo data (same browser only, optional) -->
+<script src="zz-shared.js"></script>
+<script src="zz-adapter.js"></script>
 <style>
 :root{--bg:#09080D;--panel:#121018;--panel2:#1a1724;--line:rgba(255,255,255,.1);--text:#FFFFFF;--muted:#9d97ab;--p:#A855F7;--p2:#6d28d9;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -845,6 +848,8 @@ function canSellOnline(p){ return !p.alc || FEATURES.alcoholSales }
 
 
 /* ================= Zustand (nur lokal, Demo) ================= */
+/* Shared demo data from the Control Center (no-op without it) */
+if(window.ZZApp)ZZApp.applyCatalog();
 const KEY="zapfzone-app-v1";
 const DEF={name:"",onboarded:false,xp:0,history:[],cart:{},favs:[],orders:[],notif:{promo:true,newp:true,xp:true,lvl:true},memberId:"",usedTokens:[],mood:null};
 let S=loadState();
@@ -1464,7 +1469,7 @@ function migrateState(st){
  if(typeof st.xp!=="number"||!isFinite(st.xp)||st.xp<0)st.xp=0;
  for(const id of Object.keys(st.cart)){const q=Math.floor(+st.cart[id]);const known=PRODUCTS.some(p=>p.id===id)||(id.startsWith("b:")&&BUNDLES.some(b=>"b:"+b.id===id));if(!known||!(q>0))delete st.cart[id];else st.cart[id]=Math.min(q,99)}
  if(!Array.isArray(st.cmp))st.cmp=[];st.cmp=st.cmp.filter(id=>PRODUCTS.some(p=>p.id===id)).slice(0,3);
- st.favs=st.favs.filter(id=>PRODUCTS.some(p=>p.id===id));
+ st.favs=st.favs.filter(id=>PRODUCTS.some(p=>p.id===id)||(window.ZZApp&&ZZApp.knownId(id)));
  st.recent=st.recent.filter(id=>PRODUCTS.some(p=>p.id===id));
  if(!st.taste||!Array.isArray(st.taste.likes))st.taste={likes:[]};
  if(!I18N_LANGS_OK(st.lang))delete st.lang;
@@ -2965,6 +2970,7 @@ applyI18n();
 updateBadge();
 $$(".tab").forEach(t=>{const m={home:"home",shop:"shop",club:"club",activities:"act",profile:"user"}[t.dataset.go];const i=t.querySelector("i");if(i&&m)i.innerHTML=ICON(m,22)});
 window.addEventListener("error",()=>{});
+if(window.ZZApp)ZZApp.applyRest();
 </script>
 </body>
 </html>
