@@ -122,7 +122,7 @@
       email: o.email, password: o.password,
       options: {
         emailRedirectTo: redirectUrl(),
-        data: { first_name: o.firstName, last_name: o.lastName || "", language: o.language || "de", terms_accepted: o.terms ? "true" : "false", terms_version: "2026-12" }
+        data: { first_name: o.firstName, last_name: o.lastName || "", language: o.language || "de", terms_accepted: o.terms ? "true" : "false", terms_version: "2026-12", referred_by: o.referredBy || "" }
       }
     }).then(function (r) {
       if (r.error) throw r.error;

@@ -31,6 +31,8 @@ async function ctx(browser, key, errs, name) {
   const A = await ctx(browser, key, errs, 'A'); const p = A.p;
   await p.goto(APP); await p.waitForTimeout(3300);
   ok(await p.isVisible('#obReg'), 'onboarding offers "Konto erstellen" when backend is configured');
+  ok(await p.isHidden('#obName') && await p.isHidden('#obGo') && await p.isVisible('#obLogin'), 'start screen: no name field, only sign in / create account');
+  ok(await p.isHidden('#app'), 'app stays closed without an account');
   // guest data before account
   await p.click('#obReg'); await p.waitForTimeout(300);
   await p.click('#auGo'); await p.waitForTimeout(100);
@@ -38,11 +40,15 @@ async function ctx(browser, key, errs, name) {
   await p.fill('#auFirst', 'Ivan'); await p.fill('#auMail', 'ivan@example.test'); await p.fill('#auPw', 'abc'); await p.fill('#auPw2', 'abd');
   await p.click('#auGo'); await p.waitForTimeout(100);
   ok((await p.textContent('#auPwErr')).length > 0 && (await p.textContent('#auPw2Err')).length > 0, 'weak / mismatching password rejected');
-  await p.fill('#auPw', 'zapf26'); await p.fill('#auPw2', 'zapf26'); await p.check('#auAge'); await p.check('#auTerms');
+  await p.fill('#auPw', 'zapf26'); await p.fill('#auPw2', 'zapf26'); await p.fill('#auRef', 'zz-ab12'); await p.check('#auAge'); await p.check('#auTerms');
+  await p.click('#auGo'); await p.waitForTimeout(150);
+  ok((await p.textContent('#auRefErr')).length > 0, 'invalid invite code rejected');
+  await p.fill('#auRef', 'zz-ab12cd');
   await p.click('#auGo'); await p.waitForSelector('#auResend', { timeout: 8000 });
   ok(/ivan@example\.test/.test(await p.textContent('#sheetBody')), 'confirmation screen names the e-mail address');
   const u = (await db.query("select u.id, p.first_name, p.terms_accepted_at, z.member_no from auth.users u join profiles p on p.id=u.id join zclub_accounts z on z.user_id=u.id where email='ivan@example.test'")).rows[0];
   ok(u && u.first_name === 'Ivan' && u.terms_accepted_at && /^ZZ-/.test(u.member_no), 'server created profile, consent time and Z-Club account');
+  ok((await db.query("select raw_user_meta_data->>'referred_by' r from auth.users where email='ivan@example.test'")).rows[0].r === 'ZZ-AB12CD', 'invite code sent with the registration');
   // login before confirmation
   await p.click('#auToLogin'); await p.waitForTimeout(200);
   await p.fill('#auPw', 'zapf26'); await p.click('#auGo'); await p.waitForTimeout(1200);
@@ -139,6 +145,7 @@ async function ctx(browser, key, errs, name) {
   // sign out keeps accounts apart
   await p.evaluate(() => go('profile')); await p.waitForTimeout(400); await p.click('#logout'); await p.waitForTimeout(1500);
   ok(await p.evaluate(() => !ZZB.signedIn() && Object.keys(S.cart).length === 0 && S.favs.length === 0), 'sign-out removes account cart and favourites from the device');
+  ok(await p.isVisible('#onb') && await p.isHidden('#app'), 'after sign-out the start screen (sign in / create account) is shown');
   // delete account on device B
   await q.evaluate(() => { setLang('de'); go('profile'); }); await q.waitForTimeout(800); await q.click('#accDel'); await q.waitForTimeout(2500);
   ok((await db.query("select count(*)::int n from auth.users where email='ivan@example.test'")).rows[0].n === 0, 'account deletion removes the user');

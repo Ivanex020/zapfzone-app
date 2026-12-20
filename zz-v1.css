@@ -64,7 +64,9 @@
 @keyframes v1rot{to{transform:rotate(360deg)}}
 
 /* onboarding */
-.v1-onb{display:flex;flex-direction:column}
+.v1-onb{display:flex;flex-direction:column;gap:12px}
+.v1-onb-p{text-align:center;margin:4px 0 8px;font-size:14px;line-height:1.5}
+.v1-onb-acc .chips{margin-bottom:8px}
 .v1-or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:6px 0 10px}
 .v1-or::before,.v1-or::after{content:"";flex:1;height:1px;background:var(--line)}
 
