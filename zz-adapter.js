@@ -24,11 +24,20 @@
   var PREVIEW = params.get("zz-preview") === "1" && window.top !== window;
   var state = { doc: null, view: null, known: {}, txBackup: {}, txAdded: [], applied: false, origProducts: null, origBanners: null, origBannerKeys: null, origEvents: null, origPromos: null, origCats: null };
 
+  /* preview inside the Control Center shows the draft; everywhere else the newer of draft and published data */
   function readDoc() {
     if (!ZS) return null;
-    var r = ZS.read();
-    return r.doc && (r.status === "ok" || r.status === "migrated") ? r.doc : null;
+    if (PREVIEW || !ZS.current) { var r = ZS.read(); return r.doc && (r.status === "ok" || r.status === "migrated") ? r.doc : null; }
+    return ZS.current();
   }
+  /* published data: load on start, again every 5 minutes and when the screen becomes visible (kiosk) */
+  function watchLive() {
+    if (!ZS || !ZS.fetchLive || PREVIEW) return;
+    ZS.fetchLive();
+    setInterval(function () { ZS.fetchLive(); }, 5 * 60 * 1000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) ZS.fetchLive(); });
+  }
+
   function lang() { try { return (S && S.lang) || "de"; } catch (e) { return "de"; } }
   function txt(o) { if (!o) return ""; if (typeof o === "string") return o; return o[lang()] || o.de || o.en || ""; }
   function row(o) { return LANGS.map(function (l) { return (o && (o[l] || o.de || o.en)) || ""; }); }
@@ -153,6 +162,33 @@
     v.promotions.forEach(function (p) {
       if (p.code && p.discountType !== "fixed" && p.value > 0) PROMOS[p.code] = { pct: Math.min(90, p.value), label: txt(p.title) || p.code, _zz: true };
     });
+    /* Z-Club levels: names and point thresholds (first level always starts at 0) */
+    try {
+      if (!state.origLevels) state.origLevels = LEVELS.map(function (l) { return { xp: l.xp, name: l.name }; });
+      var lv = ((doc.zclub && doc.zclub.levels) || []).filter(function (l) { return l && l.name; }).slice()
+        .sort(function (a, b) { return (a.minPoints || 0) - (b.minPoints || 0); })
+        .map(function (l) { return { xp: Math.max(0, Math.round(Number(l.minPoints) || 0)), name: String(l.name).slice(0, 24) }; });
+      if (lv.length) { lv[0].xp = 0; replaceArray(LEVELS, lv); }
+    } catch (e) { /* LEVELS not available in this app version */ }
+    /* Glücksrad segments: kind and value (the 1 spin/day rule stays in the app code) */
+    try {
+      if (!state.origWSEG) state.origWSEG = WSEG.map(function (x) { return Object.assign({}, x); });
+      var segs = ((doc.games && doc.games.wheel && doc.games.wheel.segments) || []).filter(function (x) { return x && (x.kind === "pts" || x.kind === "disc" || x.kind === "surp"); });
+      if (segs.length >= 4 && segs.length <= 12) {
+        replaceArray(WSEG, segs.map(function (x) {
+          var o = { k: x.kind };
+          if (x.kind === "pts") o.v = Math.max(0, Math.min(1000, Math.round(Number(x.value) || 0)));
+          if (x.kind === "disc") o.v = Math.max(1, Math.min(50, Math.round(Number(x.value) || 0)));
+          if (x.kind === "surp" && hasText(x.label)) o.l = x.label;
+          return o;
+        }));
+      }
+      var wcfg = (doc.games && doc.games.wheel) || {};
+      setTX("wh_r_disc", ["{v} % Rabatt", "{v}% off", "Знижка {v} %", "Скидка {v} %", "Rabat {v}%", "%{v} indirim"]);
+      setTX("wh_r_surp", ["Überraschung", "Surprise", "Сюрприз", "Сюрприз", "Niespodzianka", "Sürpriz"]);
+      if (wcfg.redeemable) setTX("not_redeem", hasText(wcfg.redeemNote) ? row(wcfg.redeemNote) : ["Heute im Kiosk vorzeigen", "Show it in the kiosk today", "Покажіть сьогодні в кіоску", "Покажите сегодня в киоске", "Pokaż dziś w kiosku", "Bugün kioskta göster"]);
+      else setTX("not_redeem", ["Nicht einlösbar", "Not redeemable", "Не можна використати", "Нельзя использовать", "Nie do wykorzystania", "Kullanılamaz"]);
+    } catch (e) { /* WSEG not available in this app version */ }
     /* home hero */
     var c = v.content || {};
     if (c.homeHero && hasText(c.homeHero.title)) setTX("home_hero_h", row(c.homeHero.title));
@@ -196,6 +232,7 @@
     if (state.origEvents) replaceArray(EVENTS, state.origEvents);
     if (state.origPromos) { Object.keys(PROMOS).forEach(function (k) { delete PROMOS[k]; }); Object.assign(PROMOS, state.origPromos); }
     if (state.origCats) replaceArray(SH_CATS, state.origCats);
+    try { if (state.origLevels) replaceArray(LEVELS, state.origLevels); if (state.origWSEG) replaceArray(WSEG, state.origWSEG); } catch (e) { /* ignore */ }
     var st = document.getElementById("zz-adapter-style"); if (st) st.textContent = "";
     state.applied = false; state.doc = null; state.view = null;
   }
@@ -257,6 +294,7 @@
       if (msg && msg.type !== "doc") return;
       clearTimeout(t); t = setTimeout(refresh, 60);
     });
+    watchLive();
   }
 
   window.ZZApp = Object.freeze({

@@ -1553,7 +1553,7 @@ function backBtn(){return '<button class="btn sm back" data-go="back">← '+esc(
 
 /* ---------- Glücksrad: 1 Dreh pro Tag ---------- */
 const WSEG=[{k:"pts",v:10},{k:"disc",v:5},{k:"pts",v:25},{k:"surp"},{k:"pts",v:50},{k:"disc",v:10},{k:"pts",v:100},{k:"pts",v:15}];
-function whLabel(s){return s.k==="pts"?L("wh_r_pts",{v:s.v}):s.k==="disc"?L("wh_r_disc",{v:s.v}):L("wh_r_surp")}
+function whLabel(s){if(s.k==="surp"&&s.l&&typeof s.l==="object"){const x=s.l[S.lang]||s.l.de||s.l.en;if(x)return x}return s.k==="pts"?L("wh_r_pts",{v:s.v}):s.k==="disc"?L("wh_r_disc",{v:s.v}):L("wh_r_surp")}
 function whToday(){return S.wh&&S.wh.day===bDay()?S.wh:null}
 let wheelRot=0,spinning=false;
 function drawWheel(){
@@ -1575,8 +1575,8 @@ function drawWheel(){
 }
 function bulbsHTML(){let h="";for(let i=0;i<16;i++)h+='<i style="transform:rotate('+(i*22.5)+'deg) translateY(calc(var(--ws) / -2 - 1px))"></i>';return '<div class="bulbs">'+h+'</div>'}
 function renderSpin(){
- const w=whToday(),seg=w?WSEG[w.i]:null;
- const hist=S.whHist.slice(0,14).map(h=>{const sg=WSEG[h.i];if(!sg)return"";return '<div class="row"><div><b style="font-size:14px">'+esc(whLabel(sg))+'</b><div class="muted" style="font-size:11px">'+esc(fmtDT(h.t))+'</div></div><span class="'+(sg.k==="pts"?"pos":"muted")+'" style="font-size:12px;text-align:right">'+esc(sg.k==="pts"?L("wh_st_pts"):L("not_redeem"))+'</span></div>'}).join("");
+ const w=whToday(),seg=w?(w.s||WSEG[w.i]):null;
+ const hist=S.whHist.slice(0,14).map(h=>{const sg=h.s||WSEG[h.i];if(!sg)return"";return '<div class="row"><div><b style="font-size:14px">'+esc(whLabel(sg))+'</b><div class="muted" style="font-size:11px">'+esc(fmtDT(h.t))+'</div></div><span class="'+(sg.k==="pts"?"pos":"muted")+'" style="font-size:12px;text-align:right">'+esc(sg.k==="pts"?L("wh_st_pts"):L("not_redeem"))+'</span></div>'}).join("");
  $("#v-spin").innerHTML=backBtn()+'<div class="eyebrow">'+esc(L("wh_name"))+'</div><h1 class="t-h1">'+esc(w?L("wh_h_done"):L("wh_h_ready"))+'</h1><p class="lead">'+esc(L("wh_rules"))+'</p>'+
  '<div class="pillrow"><span class="pill'+(w?"":" on")+'">'+esc(L("wh_avail",{n:w?0:1}))+'</span><span class="pill">'+esc(L("reset_info"))+'</span></div>'+
  '<div class="wheelbox" id="wbox">'+bulbsHTML()+'<div class="wheelptr">'+PTR_SVG+'</div><canvas id="wheelC" width="600" height="600" style="transform:rotate('+wheelRot+'deg)" role="img" aria-label="'+esc(L("wh_name"))+'"></canvas><div class="wheelhub"><img alt="" src="'+DROP_IMG+'"></div></div>'+
@@ -1591,7 +1591,8 @@ function spin(){
  if(spinning||whToday())return;spinning=true;
  const n=WSEG.length,step=360/n,k=Math.floor(Math.random()*n),sg=WSEG[k];
  /* Ergebnis zuerst speichern: Neuladen während der Drehung ergibt keinen zweiten Dreh */
- const t=Date.now();S.wh={day:bDay(t),i:k,t};S.whHist=[{t,i:k},...S.whHist].slice(0,60);
+ /* Feld mitspeichern: ändern sich die Felder später, bleibt das Ergebnis korrekt */
+ const t=Date.now(),snap={k:sg.k,v:sg.v,l:sg.l||null};S.wh={day:bDay(t),i:k,t,s:snap};S.whHist=[{t,i:k,s:snap},...S.whHist].slice(0,60);
  if(sg.k==="pts")S.wheelPts=(S.wheelPts||0)+sg.v;
  save();track("wheel");
  const jit=(Math.random()-.5)*step*.6,tMod=((360-(k*step+step/2)+jit)%360+360)%360,cMod=((wheelRot%360)+360)%360;

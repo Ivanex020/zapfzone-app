@@ -1,10 +1,15 @@
 /*!
- * ZAPFZONE Shared Demo Data Service · zz-shared.js
+ * ZAPFZONE Shared Data Service · zz-shared.js
  * Contract: zapfzone.shared.demo.v1 · schemaVersion 1
+ * (the key name keeps "demo" so existing data stays readable)
  *
- * DEMO ONLY. Data lives in this browser's localStorage (same origin
- * https://ivanex020.github.io for website, app and admin). There is no server,
- * no cross-device sync and no security. Never store secrets or real personal data.
+ * Two sources:
+ *  1. Draft: the admin's working copy in this browser's localStorage.
+ *  2. Published: zapfzone-admin/data/live.json on GitHub Pages. This is what
+ *     every customer device loads. It is updated by uploading the file that
+ *     the admin's "Publish" button creates (protected by the GitHub login).
+ * current() returns whichever of the two is newer.
+ * No server. Never store secrets, passwords or personal customer data here.
  *
  * The SAME file is copied into all three repositories (admin, website, app).
  * Website and app only READ. Only the admin writes.
@@ -18,6 +23,9 @@
   var KEY_DOC = NS;
   var KEY_LOG = NS + ".log";
   var KEY_BACKUP_PREFIX = NS + ".backup.";
+  var KEY_LIVE = "zapfzone.shared.live.v1";
+  var LIVE_URL = "/zapfzone-admin/data/live.json";
+  var PUBLISH_STRIP = ["orders", "customers"];
   var MAX_BACKUPS = 3;
   var MAX_LOG = 500;
   var SOFT_LIMIT_BYTES = 3.5 * 1024 * 1024; /* warn before the ~5 MB origin quota */
@@ -248,9 +256,11 @@
     if (!v.valid) return { ok: false, error: "invalid", errors: v.errors };
     var prev = read();
     if (prev.status === "migrated") backup("before-migration");
-    d.updatedAt = nowISO();
-    d.updatedBy = opts.by || d.updatedBy || "demo-admin";
-    d.revision = (prev.doc && typeof prev.doc.revision === "number" ? prev.doc.revision : d.revision || 0) + 1;
+    if (!opts.keepMeta) {
+      d.updatedAt = nowISO();
+      d.updatedBy = opts.by || d.updatedBy || "admin";
+      d.revision = (prev.doc && typeof prev.doc.revision === "number" ? prev.doc.revision : d.revision || 0) + 1;
+    }
     var raw = JSON.stringify(d);
     var bytes = byteLength(raw);
     var res = lsSet(KEY_DOC, raw);
@@ -328,7 +338,7 @@
   }
   function log(action, detail, by) {
     var l = readLog();
-    l.unshift({ id: uid("log"), at: nowISO(), action: String(action), detail: detail || null, by: by || "demo-admin" });
+    l.unshift({ id: uid("log"), at: nowISO(), action: String(action), detail: detail || null, by: by || "admin" });
     if (l.length > MAX_LOG) l = l.slice(0, MAX_LOG);
     lsSet(KEY_LOG, JSON.stringify(l));
     broadcast({ type: "log" });
@@ -349,6 +359,7 @@
     root.addEventListener("storage", function (e) {
       if (!e.key) { debounced({ type: "doc", source: "storage-clear" }); return; }
       if (e.key === KEY_DOC) debounced({ type: "doc", source: "storage" });
+      else if (e.key === KEY_LIVE) debounced({ type: "doc", source: "live" });
       else if (e.key === KEY_LOG) emit({ type: "log", source: "storage" });
     });
   }
@@ -487,6 +498,8 @@
   function preloadImages(doc) {
     if (!doc) return Promise.resolve(0);
     var refs = [];
+    if (Array.isArray(doc)) refs = doc.filter(function (r) { return typeof r === "string" && /^asset:/.test(r); });
+    else
     ["products", "categories", "brands", "banners", "events", "promotions"].forEach(function (m) {
       (doc[m] || []).forEach(function (it) {
         if (it.image && /^asset:/.test(it.image)) refs.push(it.image);
@@ -510,6 +523,104 @@
     }).catch(function () { return []; });
   }
 
+
+  /* ---------------- published data (live.json) ---------------- */
+  var _live = { raw: null, result: null };
+  function checkDoc(parsed) {
+    if (!isObj(parsed)) return null;
+    var d = isObj(parsed.doc) ? parsed.doc : parsed;
+    if (!precheck(d).valid) return null;
+    try { if (needsMigration(d)) d = migrate(d); } catch (e) { return null; }
+    if (!validate(d).valid) return null;
+    return normalize(d);
+  }
+  /* readLive(): last published document this browser has loaded (or null) */
+  function readLive() {
+    var raw = lsGet(KEY_LIVE);
+    if (!raw && _live.mem) raw = _live.mem;
+    if (!raw) return null;
+    if (raw === _live.raw) return _live.result ? clone(_live.result) : null;
+    var d = null;
+    try { d = checkDoc(JSON.parse(raw)); } catch (e) { d = null; }
+    _live = { raw: raw, result: d, mem: _live.mem };
+    return d ? clone(d) : null;
+  }
+  /* fetchLive(): loads live.json from GitHub Pages, caches it, notifies subscribers
+     when it changed. Resolves { ok, doc, changed } and never rejects. */
+  function fetchLive(url) {
+    if (!root.fetch) return Promise.resolve({ ok: false, error: "no-fetch" });
+    var u = (url || LIVE_URL) + (String(url || LIVE_URL).indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now();
+    return root.fetch(u, { cache: "no-store" }).then(function (r) {
+      if (r.status === 404) {
+        /* the publication was removed: forget the cached copy so pages fall back to their own content */
+        if (lsGet(KEY_LIVE) || _live.mem) { lsRemove(KEY_LIVE); _live = { raw: null, result: null }; emit({ type: "doc", source: "live" }); broadcast({ type: "doc", source: "live" }); }
+        return { ok: false, error: "not-published" };
+      }
+      if (!r.ok) return { ok: false, error: "http-" + r.status };
+      return r.text().then(function (raw) {
+        var d = null;
+        try { d = checkDoc(JSON.parse(raw)); } catch (e) { d = null; }
+        if (!d) return { ok: false, error: "invalid" };
+        var prev = lsGet(KEY_LIVE) || _live.mem || null;
+        var changed = prev !== raw;
+        if (changed) {
+          if (!lsSet(KEY_LIVE, raw).ok) _live.mem = raw;
+          _live.raw = null;
+          emit({ type: "doc", source: "live" });
+          broadcast({ type: "doc", source: "live" });
+        }
+        return { ok: true, doc: clone(d), changed: changed };
+      });
+    }).catch(function () { return { ok: false, error: "network" }; });
+  }
+  function stamp(d) { return d ? String(d.updatedAt || "") : ""; }
+  /* current(): the document a page should show. The draft wins only when it is
+     newer than the published version (so a stale draft on another device never
+     hides a newer publication). */
+  function current() {
+    var r = read(), local = r.doc, live = readLive();
+    if (local && live) return stamp(local) >= stamp(live) ? clone(local) : live;
+    return local ? clone(local) : live;
+  }
+  /* currentSource(): "draft" | "live" | "none" */
+  function currentSource() {
+    var r = read(), local = r.doc, live = readLive();
+    if (local && live) return stamp(local) >= stamp(live) ? "draft" : "live";
+    return local ? "draft" : (live ? "live" : "none");
+  }
+  function blobToDataURL(blob) {
+    return new Promise(function (resolve) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(fr.result); };
+      fr.onerror = function () { resolve(null); };
+      fr.readAsDataURL(blob);
+    });
+  }
+  /* buildPublish(doc): JSON text for data/live.json. Removes orders and customers,
+     embeds uploaded images so they work on every device. */
+  function buildPublish(doc) {
+    var d = normalize(clone(doc || load()));
+    PUBLISH_STRIP.forEach(function (m) { d[m] = []; });
+    var refs = [];
+    function walk(v) {
+      if (Array.isArray(v)) v.forEach(walk);
+      else if (isObj(v)) Object.keys(v).forEach(function (k) { if (typeof v[k] === "string" && /^asset:/.test(v[k])) refs.push(v[k]); else walk(v[k]); });
+    }
+    walk(d);
+    var map = {};
+    return Promise.all(refs.filter(function (r, i) { return refs.indexOf(r) === i; }).map(function (ref) {
+      return getAsset(ref).then(function (rec) { return rec && rec.blob ? blobToDataURL(rec.blob) : null; }).then(function (url) { map[ref] = url || ""; });
+    })).then(function () {
+      function swap(v) {
+        if (Array.isArray(v)) v.forEach(function (x, i) { if (typeof x === "string" && map[x] != null) v[i] = map[x]; else swap(x); });
+        else if (isObj(v)) Object.keys(v).forEach(function (k) { if (typeof v[k] === "string" && map[v[k]] != null) v[k] = map[v[k]]; else swap(v[k]); });
+      }
+      swap(d);
+      d.publishedAt = nowISO();
+      return JSON.stringify({ publishedAt: d.publishedAt, service: SERVICE_VERSION, namespace: NS, doc: d });
+    });
+  }
+
   /* ---------------- usage ---------------- */
   function usage() {
     var shared = 0, total = 0;
@@ -528,7 +639,13 @@
     NS: NS,
     SCHEMA_VERSION: SCHEMA_VERSION,
     SERVICE_VERSION: SERVICE_VERSION,
-    KEYS: Object.freeze({ doc: KEY_DOC, log: KEY_LOG, backupPrefix: KEY_BACKUP_PREFIX }),
+    KEYS: Object.freeze({ doc: KEY_DOC, log: KEY_LOG, backupPrefix: KEY_BACKUP_PREFIX, live: KEY_LIVE }),
+    LIVE_URL: LIVE_URL,
+    readLive: readLive,
+    fetchLive: fetchLive,
+    current: current,
+    currentSource: currentSource,
+    buildPublish: buildPublish,
     LANGS: LANGS,
     PLATFORMS: PLATFORMS,
     MODULES: MODULES,
