@@ -38,20 +38,20 @@ async function ctx(browser, key, errs, name) {
   await p.fill('#auFirst', 'Ivan'); await p.fill('#auMail', 'ivan@example.test'); await p.fill('#auPw', 'abc'); await p.fill('#auPw2', 'abd');
   await p.click('#auGo'); await p.waitForTimeout(100);
   ok((await p.textContent('#auPwErr')).length > 0 && (await p.textContent('#auPw2Err')).length > 0, 'weak / mismatching password rejected');
-  await p.fill('#auPw', 'Zapf2026zone'); await p.fill('#auPw2', 'Zapf2026zone'); await p.check('#auAge'); await p.check('#auTerms');
+  await p.fill('#auPw', 'zapf26'); await p.fill('#auPw2', 'zapf26'); await p.check('#auAge'); await p.check('#auTerms');
   await p.click('#auGo'); await p.waitForSelector('#auResend', { timeout: 8000 });
   ok(/ivan@example\.test/.test(await p.textContent('#sheetBody')), 'confirmation screen names the e-mail address');
   const u = (await db.query("select u.id, p.first_name, p.terms_accepted_at, z.member_no from auth.users u join profiles p on p.id=u.id join zclub_accounts z on z.user_id=u.id where email='ivan@example.test'")).rows[0];
   ok(u && u.first_name === 'Ivan' && u.terms_accepted_at && /^ZZ-/.test(u.member_no), 'server created profile, consent time and Z-Club account');
   // login before confirmation
   await p.click('#auToLogin'); await p.waitForTimeout(200);
-  await p.fill('#auPw', 'Zapf2026zone'); await p.click('#auGo'); await p.waitForTimeout(1200);
+  await p.fill('#auPw', 'zapf26'); await p.click('#auGo'); await p.waitForTimeout(1200);
   ok(/bestätigt/.test(await p.textContent('#auErr')), 'login before confirmation shows clear message');
   ok(await p.isVisible('#auRes2'), 'resend button offered');
   await fetch('http://127.0.0.1:9999/auth/v1/test/confirm', { method: 'POST', body: JSON.stringify({ email: 'ivan@example.test' }) });
   await p.fill('#auPw', 'wrong-pass1'); await p.click('#auGo'); await p.waitForTimeout(1000);
   ok(/falsch/.test(await p.textContent('#auErr')), 'wrong password shows error');
-  await p.fill('#auPw', 'Zapf2026zone'); await p.click('#auGo');
+  await p.fill('#auPw', 'zapf26'); await p.click('#auGo');
   await p.waitForFunction(() => window.ZZB && ZZB.signedIn() && ZZB.data, null, { timeout: 10000 });
   ok(await p.evaluate(() => !document.querySelector('#app').hidden), 'login opens the app');
   ok(await p.evaluate(id => S.memberId === id, u.member_no), 'member QR uses the server member number');
@@ -70,7 +70,7 @@ async function ctx(browser, key, errs, name) {
   const Bc = await ctx(browser, key, errs, 'B'); const q = Bc.p;
   await q.goto(APP + '#login'); await q.waitForTimeout(3300);
   await q.waitForSelector('#auMail', { timeout: 5000 });
-  await q.fill('#auMail', 'ivan@example.test'); await q.fill('#auPw', 'Zapf2026zone'); await q.click('#auGo');
+  await q.fill('#auMail', 'ivan@example.test'); await q.fill('#auPw', 'zapf26'); await q.click('#auGo');
   await q.waitForFunction(() => window.ZZB && ZZB.signedIn() && ZZB.data, null, { timeout: 10000 });
   await q.waitForTimeout(500);
   ok(await q.evaluate(() => S.favs.slice().sort().join() === 'e1,s2'), 'device B sees the same favourites');
