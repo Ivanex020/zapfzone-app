@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Runs the migrations and RLS tests against a throw-away local PostgreSQL database.
+# Usage: supabase/tests/run-local.sh   (needs a local postgres superuser "postgres")
+set -eo pipefail
+cd "$(dirname "$0")/../.."
+DB=zz_rls_test
+run(){ su postgres -c "psql -q -At -v ON_ERROR_STOP=1 -d $DB -f $PWD/$1" 2>&1 | grep -E "ok  |FAIL|ERROR|PASSED" || true; }
+su postgres -c "dropdb --if-exists $DB" && su postgres -c "createdb $DB"
+run supabase/tests/local_supabase_stub.sql
+for f in supabase/migrations/*.sql; do run "$f"; done
+run supabase/migrations/20261220000001_zapfzone_v1_schema.sql   # second run: must be idempotent
+run supabase/tests/rls_tests.sql

@@ -1,0 +1,138 @@
+/* =====================================================================
+   ZAPFZONE APP V1 · Styles für Konto, Glücksrad-Runden, Mitteilungen
+   Lädt nach zz-premium.css. Farben: #09080D · #A855F7 · #6E00FF · #FFFFFF
+   ===================================================================== */
+:root{--zz-accent2:#6E00FF}
+
+/* five main tabs: Home · Shop · Z-Club · Aktivitäten · Profil */
+.tabbar{grid-template-columns:repeat(5,1fr)}
+.tabbar .tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (max-width:360px){.tabbar .tab span{font-size:9px}}
+
+/* test price marker */
+.pr-test{display:inline-block;font:700 9px/1 "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:6px;color:#fde68a;border:1px solid #fbbf2466;background:#fbbf2412;margin-right:6px;vertical-align:middle}
+.pc .pr-test,.pcard .pr-test{display:block;width:max-content;margin:0 0 4px}
+
+/* account dot on the profile button */
+.prof-btn.v1-acct::after{content:"";position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 2px #09080D}
+.prof-btn.v1-acct[data-sync="syncing"]::after{background:#c084fc;animation:v1pulse 1s ease-in-out infinite}
+.prof-btn.v1-acct[data-sync="error"]::after{background:#fb7185}
+.prof-btn.v1-acct[data-sync="offline"]::after{background:#fbbf24}
+@keyframes v1pulse{50%{transform:scale(.7);opacity:.6}}
+
+/* account card */
+.v1-acc{margin-top:14px;border-color:#a855f744;background:radial-gradient(120% 90% at 100% 0%,#6e00ff26,transparent 60%),linear-gradient(160deg,#1a1724,#0f0d15)}
+.v1-acc-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.v1-badge{font:700 10px "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:#b9a9d6}
+.v1-badge.on{border-color:#a855f7;color:#fff;background:#a855f72a}
+.v1-acc-t{display:block;font:700 17px "Space Grotesk",sans-serif}
+.v1-acc-p{font-size:13px;margin:6px 0 0}
+.v1-ro{display:flex;flex-direction:column;gap:2px;padding:6px 0 10px}
+.v1-ro span{font-size:12px}.v1-ro b{font-weight:600;word-break:break-all}.v1-ro small{font-size:12px}
+.v1-sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#b9a9d6}
+.v1-sync i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
+.v1-sync[data-s="syncing"] i{background:#c084fc;box-shadow:0 0 8px #c084fc;animation:v1pulse 1s infinite}
+.v1-sync[data-s="error"] i{background:#fb7185;box-shadow:0 0 8px #fb7185}
+.v1-sync[data-s="offline"] i{background:#fbbf24;box-shadow:0 0 8px #fbbf24}
+.v1-acc-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.v1-acc-btns .btn{width:auto;flex:1 1 auto}
+.v1-danger{color:#fca5a5!important;border-color:#fb718555!important}
+
+/* auth sheet */
+.v1-au{padding:4px 2px 0}
+.v1-au-h{font-size:26px;margin:4px 0 4px}
+.v1-au form{margin-top:14px;display:flex;flex-direction:column;gap:2px}
+.v1-au .fg{margin-bottom:8px}
+.v1-au .check{margin:8px 0 2px;font-size:13.5px}
+.v1-au .btn.primary{margin-top:12px}
+.v1-pw{position:relative}
+.v1-pw .field{padding-right:92px}
+.v1-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:700 11px "Space Grotesk",sans-serif;letter-spacing:.06em;color:#d8b4fe;padding:8px 10px;border-radius:10px}
+.v1-eye:focus-visible{outline:2px solid #d8b4fe}
+.v1-hint{font-size:12px;color:var(--muted);margin:-2px 0 8px}
+.v1-link{display:block;margin:14px auto 0;color:#d8b4fe}
+.v1-alt{text-align:center;font-size:13.5px;color:var(--muted);margin:14px 0 0}
+.v1-alt .linkbtn{color:#d8b4fe;font-weight:600}
+.v1-close{width:100%;margin-top:16px}
+.v1-ok{color:#86efac;font-size:13px;min-height:0}
+.v1-ok:not(:empty){padding:10px 12px;border:1px solid #4ade8044;background:#4ade8010;border-radius:12px;margin:6px 0}
+.v1-center{text-align:center}
+.v1-center .btn{width:100%}
+.v1-mail{width:64px;height:64px;border-radius:20px;margin:8px auto 6px;display:grid;place-items:center;background:linear-gradient(135deg,#6E00FF,#A855F7);box-shadow:0 10px 40px -10px #a855f7;color:#fff}
+.v1-priv{font-size:13.5px;line-height:1.6;color:#d6cce6}
+.v1-spin{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #ffffff55;border-top-color:#fff;animation:v1rot .8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes v1rot{to{transform:rotate(360deg)}}
+
+/* onboarding */
+.v1-onb{display:flex;flex-direction:column}
+.v1-or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:6px 0 10px}
+.v1-or::before,.v1-or::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* help + coupons */
+.v1-help details{border-bottom:1px solid var(--line);padding:10px 0}
+.v1-help details:last-of-type{border-bottom:0}
+.v1-help summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.v1-help summary::after{content:"+";color:#d8b4fe;font-weight:700;transition:transform .25s}
+.v1-help details[open] summary::after{transform:rotate(45deg)}
+.v1-help summary::-webkit-details-marker{display:none}
+.v1-help p{font-size:13px;margin:8px 0 0}
+.v1-help .btn{width:auto}
+
+/* Z-Club real balance */
+.v1-zreal{margin:14px 0 4px;border-radius:22px;padding:16px;border:1px solid #a855f766;background:radial-gradient(110% 90% at 0% 0%,#6e00ff33,transparent 60%),linear-gradient(160deg,#1c1230,#0d0b12);box-shadow:0 20px 50px -24px #a855f7}
+.v1-zr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.v1-zr-pts{font:700 36px/1.05 "Space Grotesk",sans-serif;margin-top:4px}
+.v1-zr-pts span{font-size:14px;color:#b9a9d6;font-weight:500}
+.v1-lv{font:700 11px "Space Grotesk",sans-serif;letter-spacing:.16em;padding:6px 10px;border-radius:99px;border:1px solid}
+.v1-lv-bronze{color:#f0b58a;border-color:#c2763f88;background:#c2763f1a}
+.v1-lv-silver{color:#e5e7eb;border-color:#9ca3af88;background:#9ca3af1a}
+.v1-lv-gold{color:#fde68a;border-color:#eab30899;background:#eab3081a}
+.v1-lv-vip{color:#fff;border-color:#A855F7;background:linear-gradient(115deg,#6E00FF,#A855F7)}
+.v1-tx{margin-top:10px}
+.v1-tx summary{cursor:pointer;font-size:13px;color:#d8b4fe}
+.v1-demo-lbl{display:inline-block;margin:22px 0 -14px;font:700 10px "Space Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fde68a;border:1px dashed #fbbf2466;border-radius:8px;padding:4px 8px}
+
+/* Glücksrad: round track */
+.v1-track{display:flex;align-items:flex-start;margin:16px 0 6px}
+.v1-tn{display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 0 86px;text-align:center}
+.v1-tn b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;border:1.5px solid #4b4360;color:#8f88a3;background:#ffffff05;transition:all .4s}
+.v1-tn span{font:700 12px "Space Grotesk",sans-serif}
+.v1-tn small{font-size:11px;color:var(--muted)}
+.v1-tn em{font-style:normal;font-size:10px;color:#8f88a3;letter-spacing:.04em}
+.v1-tn.done b{background:linear-gradient(135deg,#6E00FF,#A855F7);border-color:#A855F7;color:#fff;box-shadow:0 0 18px #a855f799}
+.v1-tn.done small{color:#86efac}
+.v1-tn.cur b{border-color:#e9d5ff;color:#fff;box-shadow:0 0 0 5px #a855f733,0 0 20px #a855f7;animation:v1glow 2s ease-in-out infinite}
+.v1-tn.cur small{color:#e9d5ff}
+.v1-tn.fail b{border-color:#fb718588;color:#fda4af}
+.v1-tn.fail small{color:#fda4af}
+.v1-tn.miss{opacity:.45}
+.v1-tl{flex:1;height:2px;margin-top:19px;background:#2f2940;border-radius:2px;min-width:10px}
+.v1-tl.on{background:linear-gradient(90deg,#A855F7,#c084fc);box-shadow:0 0 8px #a855f7}
+@keyframes v1glow{50%{box-shadow:0 0 0 8px #a855f71a,0 0 28px #a855f7}}
+.v1-goal{border:1px solid #a855f744;background:#a855f70f;border-radius:16px;padding:10px 14px;margin:10px 0 0}
+.v1-goal p{margin:4px 0 0;font-size:14px}
+.v1-gstats{margin-top:14px}
+.v1-rules summary{cursor:pointer;list-style:none}
+.v1-rules summary::-webkit-details-marker{display:none}
+.v1-rules ul{margin:10px 0 0;padding-left:18px;color:#d6cce6;font-size:13.5px;line-height:1.6}
+
+/* notification centre */
+.v1-nchips{margin:12px 0 4px}
+.v1-nchips small{opacity:.7;margin-left:2px}
+.v1-nrow{display:flex;align-items:stretch;gap:6px}
+.v1-nrow .n-item{flex:1;min-width:0}
+.v1-ndel{flex:0 0 36px;border-radius:12px;color:#9d97ab;font-size:13px;border:1px solid transparent;transition:color .2s,border-color .2s}
+.v1-ndel:hover,.v1-ndel:focus-visible{color:#fca5a5;border-color:#fb718555}
+
+/* order notes */
+.v1-onote{font-size:11.5px;color:#fde68a;margin:8px 2px 0}
+
+@media (prefers-reduced-motion:reduce){.v1-tn.cur b,.prof-btn.v1-acct[data-sync="syncing"]::after,.v1-spin{animation:none}}
+
+/* V1: logo exactly centred at the top on every screen size (also with the desktop side rail) */
+@media (min-width:1024px){
+  .top{grid-template-columns:1fr auto 1fr}
+  .top .logo-btn{justify-self:center}
+  .top .tl-side{justify-self:start}
+  .v1-track,.v1-goal{max-width:640px;margin-left:auto;margin-right:auto}
+}
