@@ -8,13 +8,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ZAPFZONE">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <title>ZAPFZONE App</title>
 <meta name="description" content="ZAPFZONE App: Sortiment, Aktionen, Z-Club, Glücksrad, Quiz und Z-FINDER.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="vendor/qrcode-1.4.4.js"></script>
+<script src="zz-config.js"></script>
 <!-- ZAPFZONE Control Center: shared demo data (same browser only, optional) -->
 <script src="zz-shared.js"></script>
 <script src="zz-adapter.js"></script>
@@ -700,6 +700,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.01em}
     <button class="tab" data-go="shop"><i>◫</i><span data-t="tab_shop">Shop</span></button>
     <button class="tab" data-go="club"><i>✦</i><span data-t="tab_club">Z-Club</span></button>
     <button class="tab" data-go="activities"><i>◎</i><span data-t="tab_act">Aktivitäten</span></button>
+    <button class="tab" data-go="profile"><i>☺</i><span data-t="tab_profile">Profil</span></button>
   </nav>
   <button class="zfab" id="zfab" aria-label="Z-FINDER öffnen – Assistent"><span class="spk" aria-hidden="true">✨</span><span class="lbl">Z-FINDER</span></button>
 </div>
@@ -764,7 +765,8 @@ const PRODUCTS=[
 {id:"o2",cat:"other",name:"Snack-Box klein",size:"Set",kind:"box",c:"#a855f7",price:4.99,stock:8,desc:"Mix aus Snacks und Süßem. Testprodukt."}
 ];
 const CATS=[["all","Alle"],["energy","Energy"],["soft","Softdrinks"],["water","Wasser"],["beer","Bier & Biermix"],["sweet","Süßigkeiten"],["choco","Schokolade"],["snack","Snacks"],["chips","Chips"],["intl","International"],["eis","Eis"],["other","Weitere"]];
-const LEVELS=[{xp:0,name:"STARTER"},{xp:100,name:"REGULAR"},{xp:300,name:"INSIDER"},{xp:700,name:"VIP"},{xp:1500,name:"LEGEND"}];
+/* Z-Club-Stufen V1 (gleiche Schwellen wie public.zclub_level in supabase/) */
+const LEVELS=[{xp:0,name:"BRONZE"},{xp:250,name:"SILVER"},{xp:750,name:"GOLD"},{xp:2000,name:"VIP"}];
 const REWARDS=[{lv:1,t:"Willkommens-Bonus (Demo)"},{lv:2,t:"10 % Rabatt (Demo)"},{lv:3,t:"Gratis Getränk (Demo)"},{lv:4,t:"VIP-Tasting (Demo)"},{lv:5,t:"Legend-Paket (Demo)"}];
 const BANNERS=[
  {t:"Stempel-Bonus",p:"Doppelte Stempel an ausgewählten Tagen. Beispiel.",g:"linear-gradient(150deg,#4c1d95,#09080D 70%)"},
@@ -839,7 +841,8 @@ PRODUCTS.forEach(p=>{Object.defineProperty(p,"icon",{get(){return '<span class="
 const FLAGS={};
 PRODUCTS.forEach(p=>Object.assign(p,{alc:p.cat==="beer",ship:p.cat!=="eis"&&p.cat!=="beer"}));
 /* Schaufenster-Betrieb: Bestellung, Bezahlung und Stempel gibt es nur im Kiosk */
-const FEATURES={alcoholSales:false,onlinePayment:false,lucidRegistered:false,onlineOrders:false,showPrices:false,staffArea:false,selfStamps:false,testTools:false,friendSim:false};
+/* V1: Warenkorb und Checkout als ehrlich gekennzeichnete DEMO; Testpreise sichtbar und markiert, bis echte Preise freigegeben sind */
+const FEATURES={testPrices:true,alcoholSales:false,onlinePayment:false,lucidRegistered:false,onlineOrders:true,showPrices:false,staffArea:false,selfStamps:false,testTools:false,friendSim:false};
 /* Zahlungsanbieter: bewusst nicht verbunden. Keine Scheinzahlung. */
 const PAYMENT={provider:null};
 const SHIP={fee:4.9,freeFrom:40,days:"2–4 Werktage (Schätzung)"};
@@ -864,7 +867,7 @@ if(!S.taste)S.taste={likes:[]};if(!S.recent)S.recent=[];if(!S.chat)S.chat=[];
 function uid(n=6){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";for(let i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
-const _nf={};const eur=v=>{if(!FEATURES.showPrices)return L("pr_kiosk");const l=(typeof S!=="undefined"&&S&&S.lang)||"de";try{return (_nf[l]=_nf[l]||new Intl.NumberFormat(locale(),{style:"currency",currency:"EUR"})).format(v)}catch(e){return Number(v).toFixed(2).replace(".",",")+" €"}};
+const _nf={};const eur=v=>{if(!FEATURES.showPrices&&!FEATURES.testPrices)return L("pr_kiosk");const l=(typeof S!=="undefined"&&S&&S.lang)||"de";try{return (_nf[l]=_nf[l]||new Intl.NumberFormat(locale(),{style:"currency",currency:"EUR"})).format(v)}catch(e){return Number(v).toFixed(2).replace(".",",")+" €"}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function haptic(ms=12){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 let tt;function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2400)}
@@ -2390,17 +2393,17 @@ function price(p){return p.off?r2(p.price*(100-p.off)/100):p.price}
 function catName(k){return L("cat_"+k)}
 function sizeT(p){const s=String(p.size);let m;if((m=s.match(/^(\d+)\s*Stück$/)))return L("sz_pc",{n:m[1]});if(s==="Stiel")return L("sz_stick");if(s==="Set")return L("sz_set");if(S.lang==="en")return s.replace(/(\d),(\d)/,"$1.$2");return s}
 function unitInfo(p){
- if(!FEATURES.showPrices)return null;
+ if(!FEATURES.showPrices&&!FEATURES.testPrices)return null;
  const m=String(p.size).replace(",",".").match(/^([\d.]+)\s*(ml|l|g|kg|Stück)$/i);if(!m)return null;
  const v=+m[1],u=m[2].toLowerCase(),pr=price(p);let per,k;
  if(u==="ml"){per=pr/(v/1000);k="p_unit_l"}else if(u==="l"){per=pr/v;k="p_unit_l"}else if(u==="g"){per=pr/(v/1000);k="p_unit_kg"}else if(u==="kg"){per=pr/v;k="p_unit_kg"}else{per=pr/v;k="p_unit_pc"}
- return {per,k,txt:FEATURES.showPrices?L(k,{v:eur(per)}):"–"};
+ return {per,k,txt:(FEATURES.showPrices||FEATURES.testPrices)?L(k,{v:eur(per)}):"–"};
 }
 function ful(p){return {pickup:true,delivery:!p.alc,ship:!p.alc&&p.ship!==false}}
 function stockT(p){if(p.stock<=0)return{cls:"out",txt:L("st_out")};if(p.stock<=5)return{cls:"low",txt:L("st_low",{n:p.stock})};return{cls:"ok",txt:L("st_ok")}}
 const FUL_IC={pickup:'<path d="M4 10h16l-1-5H5z"/><path d="M5 10v9h14v-9M9 19v-5h6v5"/>',delivery:'<circle cx="6.5" cy="17" r="2.5"/><circle cx="17.5" cy="17" r="2.5"/><path d="M9 17h6l2-6h-4l-2-3H8M17 11l2-4h2"/>',ship:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>'};
 function fulIcons(p,big){const f=ful(p);return ["pickup","delivery","ship"].map(k=>'<span class="fi'+(f[k]?" on":"")+'" title="'+esc(L("ful_"+k)+": "+L(f[k]?"ful_yes":"ful_no"))+'" aria-label="'+esc(L("ful_"+k)+": "+L(f[k]?"ful_yes":"ful_no"))+'"><svg width="'+(big?18:14)+'" height="'+(big?18:14)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+FUL_IC[k]+'</svg>'+(big?'<span>'+esc(L("ful_"+k))+'</span>':'')+'</span>').join("")}
-function priceHTML(p){if(!FEATURES.showPrices)return '<span class="pr-now pr-kiosk" style="font-size:12px;font-weight:600">'+esc(L("pr_kiosk"))+'</span>';return p.off?'<span class="pr-now">'+eur(price(p))+'</span><s class="pr-was">'+eur(p.price)+'</s>':'<span class="pr-now">'+eur(p.price)+'</span>'}
+function priceHTML(p){if(!FEATURES.showPrices&&!FEATURES.testPrices)return '<span class="pr-now pr-kiosk" style="font-size:12px;font-weight:600">'+esc(L("pr_kiosk"))+'</span>';return (FEATURES.showPrices?'':'<span class="pr-test">'+esc(L("pr_test"))+'</span>')+(p.off?'<span class="pr-now">'+eur(price(p))+'</span><s class="pr-was">'+eur(p.price)+'</s>':'<span class="pr-now">'+eur(p.price)+'</span>')}
 /* ---------- Warenkorb-Modell (Produkte + Sets "b:<id>") ---------- */
 function bundleOf(k){return BUNDLES.find(b=>"b:"+b.id===k)}
 function bundleItems(b){return b.items.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean)}
@@ -2560,7 +2563,7 @@ function drawGrid(){
  g.innerHTML=list.length?list.map((p,i)=>pcard(p,i)).join(""):'<div style="grid-column:1/-1">'+emptyHTML("search",L("sh_none"),L("sh_none_p"),'<button class="btn sm" id="sReset2">'+esc(L("sh_reset"))+'</button>')+'</div>';
  const r2b=$("#sReset2");if(r2b)r2b.onclick=()=>{Object.assign(SH,{q:"",cat:"all",price:0,stock:false,offer:false,ship:false});renderShop()};
  $("#sCount").textContent=L("sh_count",{n:list.length});const rs=$("#sReset");if(rs)rs.hidden=!shopFiltered();
- const fc=$("#fCount"),nf=[SH.stock,SH.offer,SH.ship&&FEATURES.onlineOrders,SH.price&&FEATURES.showPrices,SH.sort!=="pop"].filter(Boolean).length;if(fc){fc.textContent=nf;fc.hidden=!nf}
+ const fc=$("#fCount"),nf=[SH.stock,SH.offer,SH.ship&&FEATURES.onlineOrders,SH.price&&(FEATURES.showPrices||FEATURES.testPrices),SH.sort!=="pop"].filter(Boolean).length;if(fc){fc.textContent=nf;fc.hidden=!nf}
  bindCards(g);
 }
 function drawSugg(){
@@ -2691,7 +2694,7 @@ function placeOrder(c){
  const order={id,t:Date.now(),items:c.lines.map(l=>({k:l.k,name:l.name,q:l.q,unit:l.unit,sum:l.sum})),sub:c.sub,disc:c.disc,promo:c.pr?S.promo:null,fee:c.fee,total:c.total,mode:co.mode,slot:co.mode==="ship"?null:co.slot,cust:{...co.cust},addr:co.mode!=="pickup"?{...co.addr}:null,step:0,payment:"none",demo:true};
  api.create(order);notify("nm_order",{id},"order");
  S.cart={};delete S.promo;co.step=5;co.last=id;co.agb=false;save();updateBadge();haptic(30);
- setTimeout(()=>stampAdd(1,"order",id),400);
+ /* V1: keine Stempel für Demo-Bestellungen. Stempel gibt es nur für echte Käufe im Kiosk. */
  renderDone(id);_placing=false;
 }
 function renderDone(id){
@@ -3156,10 +3159,13 @@ Object.keys(o).forEach(l=>{if(SK_T[l])Object.assign(SK_T[l],o[l])});})();
 /* achievements that need features the kiosk app doesn't offer */
 for(let i=ACHS.length-1;i>=0;i--){const id=ACHS[i].id;if((id==="order"&&!FEATURES.onlineOrders)||(id==="card"&&!FEATURES.selfStamps)||(id==="friend"&&!FEATURES.friendSim))ACHS.splice(i,1)}
 (function(){const st=document.createElement("style");st.id="kiosk-style";document.head.appendChild(st);
- window.kioskStyle=function(){st.textContent=".demo-pill:empty{display:none}"+(FEATURES.onlineOrders?"":'[data-tog="ship"]{display:none!important}')+(FEATURES.showPrices?"":'label.sel:has(#sPrice),#sSort option[value="asc"],#sSort option[value="desc"]{display:none!important}')};kioskStyle()})();
+ window.kioskStyle=function(){st.textContent=".demo-pill:empty{display:none}"+(FEATURES.onlineOrders?"":'[data-tog="ship"]{display:none!important}')+((FEATURES.showPrices||FEATURES.testPrices)?"":'label.sel:has(#sPrice),#sSort option[value="asc"],#sSort option[value="desc"]{display:none!important}')};kioskStyle()})();
 
 if(window.ZZApp)ZZApp.applyRest();
 </script>
+<script src="zz-backend.js"></script>
+<script src="zz-v1.js"></script>
 <script src="zz-motion.js"></script>
+<link rel="stylesheet" href="zz-v1.css">
 </body>
 </html>
