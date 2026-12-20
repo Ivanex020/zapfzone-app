@@ -670,7 +670,7 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.01em}
 
 <div id="app" hidden>
   <header class="top">
-    <span class="tl-side" aria-hidden="true"></span>
+    <button class="tl-side prof-btn" id="profBtn" aria-label="Profil"><img alt="" src="" data-drop><span class="prof-ini" id="profIni" aria-hidden="true"></span></button>
     <button class="logo-btn" id="logoBtn" aria-label="ZAPFZONE"><img class="logo" alt="ZAPFZONE" data-logo src=""></button>
     <div class="tr-side hbtns"><button class="icon-btn" id="bellBtn" aria-label="Mitteilungen" style="position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="badge" id="bellBadge" hidden>0</span></button><button class="icon-btn" id="cartBtn" aria-label="Warenkorb" style="position:relative"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><span class="badge" id="cartBadge" hidden>0</span></button></div>
   </header>
@@ -700,7 +700,6 @@ h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.01em}
     <button class="tab" data-go="shop"><i>◫</i><span data-t="tab_shop">Shop</span></button>
     <button class="tab" data-go="club"><i>✦</i><span data-t="tab_club">Z-Club</span></button>
     <button class="tab" data-go="activities"><i>◎</i><span data-t="tab_act">Aktivitäten</span></button>
-    <button class="tab" data-go="profile"><i>◉</i><span data-t="tab_profile">Profil</span></button>
   </nav>
   <button class="zfab" id="zfab" aria-label="Z-FINDER öffnen – Assistent"><span class="spk" aria-hidden="true">✨</span><span class="lbl">Z-FINDER</span></button>
 </div>
@@ -809,6 +808,9 @@ const ICONS={
  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/>',
  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
  filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
+ chev:'<path d="M9 6l6 6-6 6"/>',
+ bolt:'<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>',
+ cake:'<path d="M4 20h16v-7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 15c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 0M12 11V7"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
  gift:'<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M4 13h16M12 9v11M12 9c-2-4-6-3-5-1s5 1 5 1zM12 9c2-4 6-3 5-1s-5 1-5 1z"/>'
 };
@@ -1908,8 +1910,9 @@ function zcardHTML(o={}){
   '<span class="zc-border" aria-hidden="true"></span><span class="zc-sheen" aria-hidden="true"></span><span class="zc-grain" aria-hidden="true"></span>'+
   '<span class="zc-top"><img class="zc-logo" alt="" src="'+$(".sp-logo").src+'"><span class="zc-chip">Z-CLUB</span></span>'+
   '<span class="zc-mid"><span class="zc-pts"><b data-count="'+S.xp+'">'+S.xp+'</b><small>Z-Points</small></span><span class="zc-lv"><small>'+esc(L("cl_level",{n:l+1}))+'</small><b>'+esc(LEVELS[l].name)+'</b></span></span>'+
-  '<span class="zc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(pct)+'"><i style="--w:'+pct.toFixed(1)+'%"></i></span>'+
-  '<span class="zc-sub">'+esc(next?L("home_club_next",{n:next.xp-S.xp,lv:next.name}):L("cl_max"))+'</span>'+
+  '<span class="zc-bar" role="progressbar" aria-valuemin="'+base+'" aria-valuemax="'+(next?next.xp:base)+'" aria-valuenow="'+S.xp+'"><i style="--w:'+pct.toFixed(1)+'%"></i></span>'+
+  '<span class="zc-scale"><span>'+esc(LEVELS[l].name)+' · '+base+'</span><span>'+(next?esc(next.name)+' · '+next.xp:'')+'</span></span>'+
+  '<span class="zc-sub">'+(next?esc(L("home_club_next",{n:"\u0001",lv:next.name})).replace("\u0001",'<b>'+(next.xp-S.xp)+'</b>'):esc(L("cl_max")))+'</span>'+
   '<span class="zc-foot"><span class="zc-stamps">'+dots+'</span><span class="zc-sk"><b>'+n+'</b>/10</span></span>'+
   '<span class="zc-id"><span>'+esc(L("member_no"))+'</span><b>'+esc(S.memberId||"")+'</b></span>'+
  '</'+tag+'>';
@@ -1931,7 +1934,7 @@ function renderHome(){
  '<div class="sec"><h2>'+esc(t("home_pop"))+'</h2><button class="mbtn" data-go="shop">'+esc(t("home_all"))+'</button></div><div class="hscroll">'+pop.map((p,i)=>pcard(p,i)).join("")+'</div>'+
  '<div class="sec"><h2>'+esc(t("home_new"))+'</h2></div><div class="hscroll">'+neu.map((p,i)=>pcard(p,i)).join("")+'</div>'+
  homeTiles()+
- '<div class="hutil"><button class="hu" data-go="loc"><span class="hu-ic">'+ICON("pin",20)+'</span><b>'+esc(t("home_loc"))+'</b><span class="hu-arr" aria-hidden="true">→</span></button><button class="hu" id="randBtn"><span class="hu-ic">'+ICON("spark",20)+'</span><b>'+esc(String(t("home_rand")).replace(/^\S+\s/,""))+'</b><span class="hu-arr" aria-hidden="true">→</span></button></div>';
+ '';
  bindCards(v);bindGo(v);
  $$("#v-home [data-b]").forEach(d=>d.addEventListener("click",()=>{bIdx=+d.dataset.b;paintBanner()}));
  $$("#v-home [data-mood]").forEach(c=>c.addEventListener("click",()=>{
@@ -1939,13 +1942,29 @@ function renderHome(){
   const map={light:"soft",energy:"energy",snack:"snack",sweet:"sweet"},list=PRODUCTS.filter(p=>p.cat===map[S.mood]&&p.stock>0),pick=list[Math.floor(Math.random()*list.length)];
   $("#moodRes").innerHTML='<div class="moodres"><span class="pk">'+pack(pick)+'</span><div style="flex:1"><div class="muted" style="font-size:12px">'+esc(L("md_pick"))+'</div><b>'+esc(pick.name)+'</b> <span class="price">'+eur(pick.price)+'</span></div><button class="mbtn" id="moodGo">'+esc(L("md_view"))+'</button></div>';
   $("#moodGo").onclick=()=>showProduct(pick.id);haptic(10)}));
- $("#randBtn").onclick=()=>{const p=PRODUCTS[Math.floor(Math.random()*PRODUCTS.length)];showProduct(p.id)};
  clearInterval(bTimer);if(!reduced())bTimer=setInterval(()=>{if(cur!=="home"){clearInterval(bTimer);return}bIdx=(bIdx+1)%BANNERS.length;paintBanner()},6000);
 }
 function paintBanner(){const b=$("#banner");if(!b)return;b.style.background=BANNERS[bIdx].g;$("#bT").textContent=L(BANNER_KEYS[bIdx]+"_t");$("#bP").textContent=L(BANNER_KEYS[bIdx]+"_p");$$("#v-home [data-b]").forEach(d=>d.classList.toggle("on",+d.dataset.b===bIdx))}
 function homeTiles(){
- const T=[["activities","act"],["spin","wheel"],["reaction","target"],["quiz","quiz"],["events","cal"],["ach","medal"],["friends","friends"],["discover","gift"],["finder","spark"],["news","news"],["feedback","chat"],["loc","pin"]];
- return '<div class="sec"><h2>'+esc(L("home_explore"))+'</h2></div><div class="tiles">'+T.map(([v,i])=>'<button class="tile" data-go="'+v+'"><i>'+ICON(i,24)+'</i>'+esc(L("tl_"+v))+'</button>').join("")+'</div>';
+ const got=ACHS.filter(a=>S.achGot[a.id]).length,offers=PRODUCTS.filter(p=>p.off).length;
+ const ev=EVENTS.filter(e=>e.off>=0).sort((a,b)=>a.off-b.off)[0];
+ let evSub=L("zz_ev_none");if(ev){const d=evDate(ev);evSub=L(ev.id+"_t")+" · "+d.getDate()+". "+evMon(d)}
+ const row=(go,ic,t,sub,badge)=>'<button class="dx-row" data-go="'+go+'"><span class="dx-ic">'+ic+'</span><span class="dx-tx"><b>'+esc(t)+'</b><span>'+esc(sub)+'</span></span>'+(badge?'<span class="dx-b">'+esc(badge)+'</span>':'')+'<span class="dx-arr" aria-hidden="true">'+ICON("chev",18)+'</span></button>';
+ return '<div class="sec"><h2>'+esc(L("home_explore"))+'</h2></div>'+
+ '<div class="dx-feat">'+
+  '<button class="dx-big dx-finder" data-go="finder"><span class="dx-orb" aria-hidden="true"></span><span class="dx-k">Z-FINDER</span><b>'+esc(L("zz_dx_finder"))+'</b><span class="dx-s">'+esc(L("zf_sub"))+'</span><span class="dx-go">'+esc(L("zz_dx_ask"))+' '+ICON("chev",16)+'</span></button>'+
+  '<button class="dx-big dx-disc" data-go="discover"><span class="dx-glyph" aria-hidden="true">'+ICON("gift",26)+'</span><span class="dx-k">'+esc(L("tl_discover"))+'</span><b>'+esc(L("ds_title"))+'</b><span class="dx-s">'+esc(offers?L("zz_dx_offers",{n:offers}):L("zz_dx_sets"))+'</span><span class="dx-go">'+esc(L("zz_dx_look"))+' '+ICON("chev",16)+'</span></button>'+
+ '</div>'+
+ '<div class="dx-cols"><div class="dx-group"><div class="dx-h">'+esc(L("zz_dx_comm"))+'</div>'+
+  row("events",ICON("cal",20),L("tl_events"),evSub,ev&&ev.off===0?L("zz_today"):"")+
+  row("ach",ICON("medal",20),L("tl_ach"),L("ach_count",{n:got,m:ACHS.length}))+
+  row("friends",ICON("friends",20),L("tl_friends"),L("fr_code")+": "+(S.memberId||""))+
+ '</div>'+
+ '<div class="dx-group"><div class="dx-h">'+esc(L("zz_dx_info"))+'</div>'+
+  row("news",ICON("news",20),L("tl_news"),L("nw_title"))+
+  row("loc",ICON("pin",20),L("tl_loc"),L("lo_title"))+
+  row("feedback",ICON("chat",20),L("tl_feedback"),L("zz_fb_sub"))+
+ '</div></div>';
 }
 
 let clubTab="points";
@@ -1960,25 +1979,25 @@ function renderClub(){
   :(stLog.length?stLog.map(x=>'<div class="row"><div><b style="font-size:14px">'+esc(skSrc(x))+'</b><div class="muted" style="font-size:11px">'+esc(skt("card"))+' #'+String(x.no).padStart(2,"0")+' · '+esc(fmtD(x.t))+'</div></div><span class="pos">+1</span></div>').join(""):'<p class="muted">'+esc(skt("empty"))+'</p>')+'<button class="btn sm" data-go="stamps" style="margin-top:10px">'+esc(skt("open"))+'</button>';
  const v=$("#v-club");
  v.innerHTML='<div class="eyebrow">Z-Club</div><h1 class="t-h1">'+esc(L("cl_hi",{name:S.name||""}))+'</h1>'+
- '<div class="zflip" id="zFlip"><div class="zflip-in"><div class="zfl-front">'+zcardHTML({tag:"div",big:true})+'</div><div class="zfl-back" aria-hidden="true"><div class="zfl-qr">'+qrSvg(payload)+'</div><div class="zfl-id"><span>'+esc(L("cl_member"))+'</span><b>'+esc(S.memberId)+'</b></div><p>'+esc(L("cl_member_p"))+'</p></div></div></div>'+
- '<button class="zflip-btn" id="zFlipBtn" aria-pressed="false" aria-controls="zFlip"><span aria-hidden="true">⟲</span> <span data-fl>'+esc(L("zz_showqr"))+'</span></button>'+
- '<div class="sec"><h2>'+esc(L("zz_levels"))+'</h2><span>'+esc(L("cl_level",{n:l+1}))+' / '+LEVELS.length+'</span></div>'+
- '<div class="lvpath" role="list">'+LEVELS.map((lv,i)=>'<div class="lvn'+(i<l?" done":i===l?" cur":"")+'" role="listitem" style="--i:'+i+'"><b>'+(i<l?"✓":i+1)+'</b><span>'+esc(lv.name)+'</span><small>'+lv.xp+'</small></div>').join("")+'<span class="lvline" aria-hidden="true"><i style="--w:'+((LEVELS.length>1?(Math.min(l+(next?pct/100:0),LEVELS.length-1))/(LEVELS.length-1):1)*100).toFixed(1)+'%"></i></span></div>'+
+ '<div class="zc-head"><button class="zqr" id="zQr" aria-label="'+esc(L("cl_member")+" · "+L("zz_qr_big"))+'"><div class="zqr-code">'+qrSvg(payload)+'</div><div class="zqr-tx"><span class="zqr-k">'+esc(L("cl_member"))+'</span><b class="zqr-id">'+esc(S.memberId)+'</b><span class="zqr-name">'+esc(S.name||"")+'</span><span class="zqr-hint">'+ICON("bolt",14)+' '+esc(L("zz_qr_hint"))+'</span></div><span class="zqr-zoom" aria-hidden="true">⤢</span></button>'+
+ zcardHTML({tag:"div",big:true})+'</div>'+
+ '<div class="sec"><h2>'+esc(L("zz_ladder"))+'</h2><span>'+esc(L("cl_level",{n:l+1}))+' / '+LEVELS.length+'</span></div>'+
+ '<div class="lad" role="list">'+LEVELS.map((lv,i)=>{const done=i<l,curL=i===l,nx=LEVELS[i+1],need=Math.max(0,lv.xp-S.xp),pp=curL&&nx?Math.min(100,(S.xp-lv.xp)/(nx.xp-lv.xp)*100):0;
+  return '<div class="lad-r'+(done?" done":curL?" cur":" lock")+'" role="listitem" style="--i:'+i+'"><span class="lad-n">'+(done?"✓":i+1)+'</span><div class="lad-tx"><b>'+esc(lv.name)+'</b><span>'+esc(L("zz_from",{x:lv.xp}))+(REW_KEYS[i]?' · '+esc(L(REW_KEYS[i])):'')+'</span>'+(curL&&nx?'<span class="lad-bar"><i style="--w:'+pp.toFixed(1)+'%"></i></span><span class="lad-pts">'+esc(L("zz_pts_of",{a:S.xp,b:nx.xp}))+'</span>':'')+'</div><span class="lad-st">'+(done?esc(L("zz_reached")):curL?esc(L("zz_current")):'<b>'+need+'</b><small>'+esc(L("zz_left_s"))+'</small>')+'</span></div>'}).join("")+'</div>'+
+ '<div class="sec"><h2>'+esc(L("zz_earn"))+'</h2></div>'+
+ '<div class="earn">'+[
+   ["spark","e_daily","+5–12",null],["quiz","e_quiz","+4 × 5","quiz"],["target","e_dc","+"+DC_X,"activities"],["act","e_ms","+10–30","activities"],["cake","e_bday","+50","profile"],["gift","e_welcome","+10",null]
+  ].map(([ic,k,pts,g])=>'<'+(g?'button data-go="'+g+'"':'div')+' class="earn-r"><span class="earn-ic">'+ICON(ic,20)+'</span><span class="earn-tx"><b>'+esc(L(k+"_t"))+'</b><span>'+esc(L(k+"_p"))+'</span></span><span class="earn-pts">'+pts+'</span></'+(g?'button':'div')+'>').join("")+'</div>'+
+ '<p class="earn-note">'+esc(L("zz_earn_note"))+'</p>'+
  '<div class="sec"><h2>'+esc(skt("title").charAt(0)+skt("title").slice(1).toLowerCase())+'</h2><button class="mbtn" data-go="stamps">'+esc(skt("history"))+'</button></div>'+
  skBlockHTML()+
- '<div class="sec"><h2>'+esc(L("cl_next"))+'</h2></div><div class="card" style="padding:4px 16px">'+
-  '<div class="nrow"><span class="ni"><img alt="" src="'+DROP_IMG+'"></span><div style="flex:1"><b style="font-size:14px">'+esc(skReward())+'</b><div class="muted" style="font-size:12px">'+esc(n>=SK_MAX?skt("left0"):skt("left",{n:SK_MAX-n}))+' · '+esc(skt("rewardNote"))+'</div></div></div>'+
-  '<div class="nrow"><span class="ni">'+ICON("club",20)+'</span><div style="flex:1"><b style="font-size:14px">'+(next?esc(next.name)+(REW_KEYS[l+1]?" · "+esc(L(REW_KEYS[l+1])):""):esc(L("cl_max")))+'</b><div class="muted" style="font-size:12px">'+esc(next?L("cl_lvl_next",{n:next.xp-S.xp,lv:next.name}):L("cl_max"))+'</div></div></div></div>'+
- '<div class="sec"><h2>'+esc(L("cl_rewards"))+'</h2><span>'+esc(L("demo"))+'</span></div><p class="muted" style="font-size:13px;margin:-4px 0 10px">'+esc(L("cl_rewards_sub"))+'</p>'+
- '<div class="rcat">'+REW_KEYS.map((k,i)=>{const on=l>=i;return '<div class="rc'+(on?" on":"")+'"><span class="rc-ic">'+(on?ICON("gift",18):ICON("lock",17))+'</span><div style="flex:1;min-width:0"><b>'+esc(L(k))+'</b><div class="muted" style="font-size:12px">'+esc(LEVELS[i].name)+' · '+esc(on?L("cl_unlocked"):L("cl_locked",{n:i+1}))+'</div></div><span class="demo-pill">'+esc(L("demo"))+'</span></div>'}).join("")+'</div>'+
  '<div class="sec"><h2>'+esc(L("cl_ach"))+'</h2><button class="mbtn" data-go="ach">'+esc(L("cl_ach_all"))+'</button></div>'+
  '<div class="achrow">'+ACHS.map(a=>'<span class="achb'+(S.achGot[a.id]?" on":"")+'" title="'+esc(L("a_"+a.id))+'" aria-label="'+esc(L("a_"+a.id))+' · '+esc(S.achGot[a.id]?L("cl_unlocked"):L("ach_locked"))+'">'+achIcon(a,18)+'</span>').join("")+'</div><p class="muted" style="font-size:12px;margin:8px 0 0">'+esc(L("home_club_ach",{n:got.length,m:ACHS.length}))+'</p>'+
  '<div class="sec"><h2>'+esc(L("cl_hist"))+'</h2></div><div class="card"><div class="seg" role="tablist"><button class="'+(clubTab==="points"?"on":"")+'" data-ctab="points" role="tab" aria-selected="'+(clubTab==="points")+'">Z-Points</button><button class="'+(clubTab==="stamps"?"on":"")+'" data-ctab="stamps" role="tab" aria-selected="'+(clubTab==="stamps")+'">'+esc(skt("history"))+'</button></div>'+hist+'</div>'+
- '<div class="card" style="margin-top:14px"><b>'+esc(L("cl_earn"))+'</b><p class="muted" style="font-size:13px;margin:6px 0 12px">'+esc(L("cl_earn_p"))+'</p><button class="btn primary" data-go="activities">'+esc(L("to_act"))+'</button></div>'+
  '<div class="note" style="margin-top:12px">'+esc(L("cl_note"))+'</div>';
  requestAnimationFrame(()=>{const f=$("#xpC");if(f)f.style.width=pct+"%"});
  bindGo(v);skBind(v);
- const fb=$("#zFlipBtn"),fl=$("#zFlip");if(fb&&fl)fb.onclick=()=>{const on=!fl.classList.contains("on");fl.classList.toggle("on",on);fb.setAttribute("aria-pressed",on);fl.querySelector(".zfl-back").setAttribute("aria-hidden",!on);fb.querySelector("[data-fl]").textContent=L(on?"zz_showcard":"zz_showqr");haptic(10)};
+ const zq=$("#zQr");if(zq)zq.onclick=()=>{haptic(10);openSheet('<div class="qrbig"><div class="qrbig-code">'+qrSvg(payload)+'</div><span class="zqr-k">'+esc(L("cl_member"))+'</span><b class="qrbig-id">'+esc(S.memberId)+'</b><p class="muted">'+esc(L("cl_member_p"))+'</p><button class="btn" data-close>'+esc(L("close"))+'</button></div>')};
  $$("#v-club [data-ctab]").forEach(b=>b.onclick=()=>{clubTab=b.dataset.ctab;const sc=v.scrollTop;renderClub();v.scrollTop=sc});
 }
 function renderAch(){
@@ -3006,6 +3025,9 @@ function setLang(code){if(!I18N[code])return;S.lang=code;save();applyI18n();toas
 /* ================= Start ================= */
 $$("img[data-logo]").forEach(i=>{i.src=$(".sp-logo").src});
 $("#logoBtn").addEventListener("click",()=>go("home"));
+$$("img[data-drop]").forEach(i=>{i.src=DROP_IMG});
+$("#profBtn").addEventListener("click",()=>{haptic(8);go("profile")});
+function updateProfBtn(){const b=$("#profBtn");if(!b)return;b.classList.toggle("on",cur==="profile");b.setAttribute("aria-label",L("zz_profile")+(S.name?" · "+S.name:""));const i=$("#profIni");if(i)i.textContent=(S.name||"").charAt(0).toUpperCase()}
 $("#zfab").addEventListener("click",()=>{haptic(10);openFinder()});
 document.addEventListener("scroll",e=>{const v=e.target;if(v&&v.classList&&v.classList.contains("view"))$("#zfab").classList.toggle("mini",v.scrollTop>60)},true);
 updateBell();
@@ -3087,7 +3109,40 @@ zz_levels:["Dein Level-Weg","Your level path","Твій шлях рівнів","
 zz_fav_empty_t:["Noch keine Favoriten","No favourites yet","Ще немає обраного","Пока нет избранного","Brak ulubionych","Henüz favori yok"],
 zz_note_empty_t:["Alles ruhig","All quiet","Усе спокійно","Всё спокойно","Cisza","Her şey sakin"],
 zz_cp_empty_t:["Keine Gutscheine","No vouchers","Немає ваучерів","Нет ваучеров","Brak kuponów","Kupon yok"],
-zz_filter:["Filter","Filters","Фільтри","Фильтры","Filtry","Filtreler"]
+zz_filter:["Filter","Filters","Фільтри","Фильтры","Filtry","Filtreler"],
+zz_qr_big:["Tippen für Vollbild","Tap for full screen","Торкнись, щоб збільшити","Нажми, чтобы увеличить","Dotknij, aby powiększyć","Büyütmek için dokun"],
+zz_profile:["Profil","Profile","Профіль","Профиль","Profil","Profil"],
+zz_qr_hint:["An der Kasse im Kiosk zeigen","Show it at the kiosk till","Покажи на касі в кіоску","Покажи на кассе в киоске","Pokaż przy kasie w kiosku","Kiosk kasasında göster"],
+zz_ladder:["Level und Vorteile","Levels and perks","Рівні та переваги","Уровни и преимущества","Poziomy i korzyści","Seviyeler ve avantajlar"],
+zz_from:["ab {x} Z-Points","from {x} Z-Points","від {x} Z-Points","от {x} Z-Points","od {x} Z-Points","{x} Z-Points'ten"],
+zz_reached:["Erreicht","Reached","Досягнуто","Достигнут","Osiągnięty","Ulaşıldı"],
+zz_current:["Dein Level","Your level","Твій рівень","Твой уровень","Twój poziom","Seviyen"],
+zz_left_s:["fehlen","to go","ще треба","осталось","brakuje","kaldı"],
+zz_pts_of:["{a} von {b} Z-Points","{a} of {b} Z-Points","{a} з {b} Z-Points","{a} из {b} Z-Points","{a} z {b} Z-Points","{b} Z-Points'ten {a}"],
+zz_earn:["So sammelst du Z-Points","How to earn Z-Points","Як заробити Z-Points","Как заработать Z-Points","Jak zbierać Z-Points","Z-Points nasıl kazanılır"],
+zz_earn_note:["Glücksrad-Punkte und Stammkarten-Stempel werden getrennt gezählt und zählen nicht fürs Level.","Wheel points and loyalty stamps are counted separately and don't count towards your level.","Бали колеса та штампи картки рахуються окремо й не впливають на рівень.","Баллы колеса и штампы карты считаются отдельно и не влияют на уровень.","Punkty z koła i pieczątki liczą się osobno i nie wpływają na poziom.","Çark puanları ve damgalar ayrı sayılır, seviyeye etki etmez."],
+e_daily_t:["Täglich vorbeischauen","Drop by every day","Заходь щодня","Заходи каждый день","Zaglądaj codziennie","Her gün uğra"],
+e_daily_p:["App öffnen, jeder Tag in Folge bringt mehr","Open the app, every day in a row adds more","Відкривай застосунок, кожен день поспіль дає більше","Открывай приложение, каждый день подряд даёт больше","Otwórz aplikację, każdy kolejny dzień daje więcej","Uygulamayı aç, her ardışık gün daha fazla"],
+e_quiz_t:["Z-QUIZ","Z-QUIZ","Z-QUIZ","Z-QUIZ","Z-QUIZ","Z-QUIZ"],
+e_quiz_p:["4 Z-Points pro richtige Antwort, einmal am Tag","4 Z-Points per right answer, once a day","4 Z-Points за правильну відповідь, раз на день","4 Z-Points за верный ответ, раз в день","4 Z-Points za dobrą odpowiedź, raz dziennie","Doğru cevap başına 4 Z-Points, günde bir kez"],
+e_dc_t:["Tageschallenge","Daily challenge","Щоденний виклик","Ежедневный вызов","Wyzwanie dnia","Günlük görev"],
+e_dc_p:["Drei kleine Aufgaben, jeden Tag neu","Three small tasks, new every day","Три невеликі завдання, щодня нові","Три небольших задания, каждый день новые","Trzy małe zadania, codziennie nowe","Üç küçük görev, her gün yeni"],
+e_ms_t:["Z-Missionen","Z-Missions","Z-місії","Z-миссии","Z-misje","Z-Görevler"],
+e_ms_p:["Wöchentliche Aufgaben mit Bonus","Weekly tasks with a bonus","Щотижневі завдання з бонусом","Еженедельные задания с бонусом","Cotygodniowe zadania z bonusem","Bonuslu haftalık görevler"],
+e_bday_t:["Geburtstag","Birthday","День народження","День рождения","Urodziny","Doğum günü"],
+e_bday_p:["Einmal im Jahr, Datum im Profil eintragen","Once a year, add the date in your profile","Раз на рік, вкажи дату в профілі","Раз в год, укажи дату в профиле","Raz w roku, dodaj datę w profilu","Yılda bir, tarihi profiline ekle"],
+e_welcome_t:["Willkommen","Welcome","Вітання","Приветствие","Powitanie","Hoş geldin"],
+e_welcome_p:["Einmalig zum Start","Once, when you start","Один раз на старті","Один раз при старте","Jednorazowo na start","Başlangıçta bir kez"],
+zz_dx_finder:["Was passt heute zu dir?","What suits you today?","Що тобі сьогодні пасує?","Что тебе сегодня подойдёт?","Co dziś do ciebie pasuje?","Bugün sana ne uyar?"],
+zz_dx_ask:["Fragen","Ask","Запитати","Спросить","Zapytaj","Sor"],
+zz_dx_look:["Ansehen","Take a look","Дивитися","Смотреть","Zobacz","Bak"],
+zz_dx_offers:["{n} Aktionen gerade","{n} offers right now","{n} акцій зараз","{n} акций сейчас","{n} promocji teraz","Şu an {n} kampanya"],
+zz_dx_sets:["Sets und Neuheiten","Bundles and new items","Набори й новинки","Наборы и новинки","Zestawy i nowości","Setler ve yenilikler"],
+zz_dx_comm:["Community","Community","Спільнота","Сообщество","Społeczność","Topluluk"],
+zz_dx_info:["Info und Service","Info and service","Інформація та сервіс","Информация и сервис","Informacje i serwis","Bilgi ve hizmet"],
+zz_ev_none:["Neue Events folgen bald","New events coming soon","Нові події незабаром","Новые события скоро","Nowe wydarzenia wkrótce","Yeni etkinlikler yakında"],
+zz_today:["Heute","Today","Сьогодні","Сегодня","Dziś","Bugün"],
+zz_fb_sub:["Sag uns, was wir besser machen","Tell us what we can do better","Скажи, що покращити","Скажи, что улучшить","Powiedz, co poprawić","Neyi iyileştirebileceğimizi söyle"]
 });
 /* Stammkarte texts without "Demo" */
 (function(){const o={

@@ -16,6 +16,7 @@
   /* ---------- tab indicator ---------- */
   function placeInd(instant) {
     var nav = q(".tabbar"), ind = q(".tab-ind"), on = nav && nav.querySelector(".tab.on");
+    if (ind && !on) { ind.classList.remove("ready"); return; }
     if (!ind || !on || !on.offsetWidth) return;
     var d = desk(), w = d ? on.offsetWidth : Math.min(on.offsetWidth - 6, 74), h = d ? on.offsetHeight : 56;
     var x = on.offsetLeft + (on.offsetWidth - w) / 2, y = on.offsetTop + (on.offsetHeight - h) / 2;
@@ -90,6 +91,7 @@
     if (typeof cur === "undefined") return;
     var now = cur, el = q("#v-" + now);
     placeInd(false);
+    if (typeof updateProfBtn === "function") updateProfBtn();
     var top = q(".top"); if (top) top.classList.remove("scrolled");
     if (!el || now === prev) { bindCards(el); return; }
     var pi = MAINV.indexOf(prev), ni = MAINV.indexOf(now), cls;
@@ -113,6 +115,7 @@
     var el = q("#v-" + v);
     if (el) { bindCards(el); qa(".rv", el).forEach(function (c) { c.classList.add("in"); }); }
     if (v === "home") homeExtras(true);
+    if (typeof updateProfBtn === "function") updateProfBtn();
     return r;
   };
 
