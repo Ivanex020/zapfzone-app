@@ -96,7 +96,9 @@
     /* app shows prices: skip products without a real price */
     /* products without a price are shown with "Preis noch nicht festgelegt"; tobacco is never listed in the app */
     v.products = v.products.filter(function (p) { return p.pricing && !(p.category && catKey(p.category) === "tabak"); });
-    v.products.sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); });
+    /* same order as the built-in range: featured first, then recommended additions, then by sort */
+    var rank = function (p) { return p.featured ? 0 : (p.tier === "recommended" ? 1 : 2); };
+    v.products.sort(function (a, b) { return rank(a) - rank(b) || (a.sort || 0) - (b.sort || 0); });
     return v;
   }
   function arrangeHome(list, content) {
