@@ -75,7 +75,7 @@ S = [
 A = [
 ("jaegermeister-002","spirits","Jägermeister","Jägermeister","Jägermeister Original","Kräuterlikör","0,02 l","bottle","add","jagermeister 20ml"),
 ("jaegermeister-004","spirits","Jägermeister","Jägermeister","Jägermeister Original","Kräuterlikör","0,04 l","bottle","add","jagermeister 40ml"),
-("jaegermeister-01","spirits","Jägermeister","Jägermeister","Jägermeister Original","Kräuterlikör","0,1 l","bottle","add","jagermeister 0,1"),
+# unverified (only seen on eBay), not offered: ("jaegermeister-01","spirits","Jägermeister","Jägermeister","Jägermeister Original","Kräuterlikör","0,1 l","bottle","add","jagermeister 0,1"),
 ("jaegermeister-02","spirits","Jägermeister","Jägermeister","Jägermeister Original","Kräuterlikör","0,2 l","bottle","add","jagermeister 0,2"),
 ("jaegermeister-035","spirits","Jägermeister","Jägermeister","Jägermeister Original","Kräuterlikör","0,35 l","bottle","add","jagermeister 0,35"),
 ("lipton-peach-05","icetea","Lipton","Lipton","Lipton Ice Tea Peach","Pfirsich","0,5 l","bottle","add","lipton ice tea peach 0,5"),
