@@ -56,7 +56,7 @@
     return B.client.rpc("finish_game_attempt", { p_id: att.id, p_score: score, p_meta: meta || {} }).then(function (r) { if (!r.error && r.data) SRV.best[att.game] = r.data.best; return r.data; }).catch(function () { return null; });
   }
   function modeNote() { return L(serverMode() ? "g2_count_srv" : signed() ? "g2_count_dev_pending" : "g2_count_dev"); }
-  window.ZZGames = { left: left, loadSrv: loadSrv };
+  window.ZZGames = { left: left, used: used, loadSrv: loadSrv, LIM: LIM };
 
   /* ---------------- Aktivitäten-Übersicht ---------------- */
   function pips(n, m) { var s = ""; for (var i = 0; i < m; i++) s += '<i class="' + (i < n ? "on" : "") + '"></i>'; return '<span class="v2-pips" aria-hidden="true">' + s + "</span>"; }
@@ -65,8 +65,11 @@
   }
   window.renderActivities = function () {
     var v = $("#v-activities"); if (!v) return;
-    if (signed() && SRV.day !== bDay() && !SRV.loading) loadSrv().then(function () { if (cur === "activities") window.renderActivities(); });
-    if (signed() && window.ZZV1 && ZZV1.loadWheel && !ZZV1.wheelStatus()) ZZV1.loadWheel().then(function () { if (cur === "activities") window.renderActivities(); });
+    /* load server state at most once per Berlin day and view entry: a failed or missing table
+       must not trigger a new load + re-render on every render (that loop made the page lag) */
+    var today = bDay();
+    if (signed() && SRV.day !== today && SRV.tried !== today && !SRV.loading) { SRV.tried = today; loadSrv().then(function () { if (cur === "activities") window.renderActivities(); }); }
+    if (signed() && window.ZZV1 && ZZV1.loadWheel && !ZZV1.wheelStatus() && SRV.wTried !== today) { SRV.wTried = today; ZZV1.loadWheel().then(function () { if (cur === "activities") window.renderActivities(); }); }
     var ws = window.ZZV1 && ZZV1.wheelStatus ? ZZV1.wheelStatus() : null;
     var wsTxt = !ws ? L("g2_loading") : ws.done ? L("g2_wh_done", { p: ws.total }) : ws.failed ? L("g2_wh_over", { p: ws.total }) : ws.n === 0 ? L("g2_wh_ready") : L("g2_wh_next", { r: ws.next });
     var rxL = left("reaction"), qd = used("quiz") > 0, qBest = S.qz2 && S.qz2.day === bDay() ? S.qz2.s : null;
@@ -82,6 +85,8 @@
       '<div class="sec"><h2>' + h(L("ms_name")) + '</h2><span>' + h(L("g2_week")) + '</span></div><div class="card v2-card">' + MISSIONS.map(function (m) { var have = ms.c[m.k] || 0; return taskRow(L("mt_" + m.id), have, m.n, have >= m.n, m.go); }).join("") + "</div>" +
       (evs.length ? '<div class="sec"><h2>' + h(L("ev_name")) + '</h2><button class="mbtn" data-go="events">' + h(L("ev_all")) + '</button></div><div class="evs">' + evs.map(evCard).join("") + "</div>" : "") +
       '<p class="v2-foot-note">' + h(L("g2_note")) + " " + h(modeNote()) + "</p>";
+    if (v._zzHtml === html && v.firstChild) return; /* nothing changed: keep the DOM (no flicker) */
+    v._zzHtml = html;
     v.innerHTML = html;
     bindGo(v);
     v.querySelectorAll("[data-ev]").forEach(function (b) { b.onclick = function () { evSheet(b.dataset.ev); }; });

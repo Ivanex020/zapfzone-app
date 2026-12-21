@@ -234,3 +234,16 @@ Object.assign(window.ZZ_V2_TX, {
   g2_time: ["Dauer", "Duration", "Тривалість", "Длительность"],
   g2_again: ["Nächster Versuch", "Next try", "Наступна спроба", "Следующая попытка"]
 });
+
+Object.assign(window.ZZ_V2_TX, {
+  v3_open_chip: ["Eröffnung 30.03.2029", "Opening 30 March 2029", "Відкриття 30.03.2029", "Открытие 30.03.2029"],
+  v3_lv_eur: ["≈ {e} € Einkauf", "≈ €{e} spent", "≈ {e} € покупок", "≈ {e} € покупок"],
+  v3_earn_buy_t: ["Einkauf im Kiosk", "Purchase at the kiosk", "Покупка в кіоску", "Покупка в киоске"],
+  v3_earn_buy_p: ["QR an der Kasse zeigen. Gebucht wird mit Beleg-Nr.", "Show your QR at the till. Booked with the receipt number.", "Покажи QR на касі. Нараховується за номером чека.", "Покажи QR на кассе. Начисляется по номеру чека."],
+  v3_earn_stamp_t: ["Stempel pro Einkauf", "Stamp per purchase", "Штамп за покупку", "Штамп за покупку"],
+  v3_earn_stamp_p: ["10 Stempel = volle Stammkarte", "10 stamps = full loyalty card", "10 штампів = повна картка", "10 штампов = полная карта"],
+  v3_pts_login: ["Anmelden, um Z-Points zu sehen", "Sign in to see your Z-Points", "Увійди, щоб бачити Z-Points", "Войди, чтобы видеть Z-Points"],
+  v3_sk_tile: ["Stammkarte", "Loyalty card", "Картка клієнта", "Карта клиента"],
+  v3_sk_tile_s: ["{n} von 10 Stempeln", "{n} of 10 stamps", "{n} з 10 штампів", "{n} из 10 штампов"],
+  v3_qr_k: ["Mitgliedskarte", "Member card", "Картка учасника", "Карта участника"]
+});

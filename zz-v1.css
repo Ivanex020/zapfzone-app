@@ -5,7 +5,7 @@
 :root{--zz-accent2:#6E00FF}
 
 /* five main tabs: Home · Shop · Z-Club · Aktivitäten · Profil */
-.tabbar{grid-template-columns:repeat(5,1fr)}
+.tabbar{grid-template-columns:repeat(4,1fr)} /* 4 tabs, profile = button top-left */
 .tabbar .tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media (max-width:360px){.tabbar .tab span{font-size:9px}}
 

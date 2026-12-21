@@ -10,7 +10,7 @@
   var RM = function () { return matchMedia("(prefers-reduced-motion: reduce)").matches; };
   var q = function (s, r) { return (r || document).querySelector(s); };
   var qa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var MAINV = ["home", "shop", "club", "activities", "profile"];
+  var MAINV = ["home", "shop", "club", "activities"]; /* profile: round button top-left (Ivan) */
   var desk = function () { return window.innerWidth >= 1024; };
 
   /* ---------- tab indicator ---------- */
@@ -55,15 +55,24 @@
       qa(".skc:not(.skm) .sks.on", el).forEach(function (s, i) { s.style.setProperty("--d2", i * 70 + "ms"); });
     });
   }
+  /* Robust on iOS Safari: what is on screen at entry appears at once (staggered), the rest when
+     scrolled into view; whatever scroll container the browser uses, a safety timer shows
+     everything after 1.2 s so nothing can stay invisible (empty gaps were reported on iPhone). */
+  var revealT = 0;
   function reveal(view) {
     if (!view || RM() || !("IntersectionObserver" in window)) return;
     if (io) io.disconnect();
-    io = new IntersectionObserver(onSeen, { root: view, rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+    clearTimeout(revealT);
+    var own = view.scrollHeight > view.clientHeight + 4;
+    io = new IntersectionObserver(onSeen, { root: own ? view : null, rootMargin: "0px 0px -4% 0px", threshold: 0.01 });
     batch = 0; batchT = performance.now();
-    Array.prototype.forEach.call(view.children, function (c) {
-      if (c.classList.contains("back")) return;
-      c.classList.add("rv"); c.classList.remove("in"); io.observe(c);
+    var vh = window.innerHeight || 800, kids = Array.prototype.filter.call(view.children, function (c) { return !c.classList.contains("back"); });
+    kids.forEach(function (c) {
+      c.classList.add("rv"); c.classList.remove("in");
+      var r = c.getBoundingClientRect();
+      if (r.top < vh) onSeen([{ isIntersecting: true, target: c }]); else io.observe(c);
     });
+    revealT = setTimeout(function () { kids.forEach(function (c) { if (!c.classList.contains("in")) { c.style.setProperty("--rd", "0ms"); c.classList.add("in"); } }); }, 1200);
   }
 
   /* ---------- Z-Club card: live border while visible, tilt on hover ---------- */
@@ -175,7 +184,7 @@
     ], { duration: 700, easing: "cubic-bezier(.45,.05,.3,1)" });
     anim.onfinish = function () {
       f.remove();
-      var tab = q('.tab[data-go="profile"]');
+      var tab = q('.tab[data-go="profile"]') || q("#profBtn");
       if (tab) { tab.classList.remove("pop"); void tab.offsetWidth; tab.classList.add("pop"); }
     };
   }
@@ -191,7 +200,7 @@
       });
       if (nowOn && b.isConnected) {
         var c = centerOf(b); burst(null, c.x, c.y, { n: 8, d: 26 });
-        var tab = q('.tab[data-go="profile"]'), zf = q("#zf");
+        var tab = q('.tab[data-go="profile"]') || q("#profBtn"), zf = q("#zf");
         if (zf && zf.hidden === false) return;
         flyTo(b, tab, "♥");
       }
