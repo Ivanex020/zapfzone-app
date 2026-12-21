@@ -88,8 +88,10 @@ for i, s in enumerate(S + A):
         src = {"provider": "Open Food Facts", "barcode": code, "image_id": str(imgid) if imgid else None, "url": "https://world.openfoodfacts.org/product/%s" % code}
         lic = "CC BY-SA 3.0 (Open Food Facts contributors). Hintergrund entfernt, auf ZAPFZONE-Hintergrund gesetzt. Verpackungsdesign und Marken: jeweiliger Markeninhaber."
         credits.append("| %s | %s | [%s](%s) | %s |" % (name, size, code, src["url"], imgid or ""))
+    note = None
     for o in (ch or [])[2:]:
         if o.startswith("pack="): pack = o[5:]
+        if o == "label=foreign" and img: note = "Foto zeigt eine ausländische Etikettenversion. Bitte durch ein Foto der eigenen Ware ersetzen."
     s = s[:7] + (pack,) + s[8:]
     isVol = bool(re.search(r"\b(ml|l)\b", size)); isW = bool(re.search(r"\bg\b", size))
     prods.append({
@@ -97,7 +99,7 @@ for i, s in enumerate(S + A):
         "category": cat, "subcategory": sub, "flavour": fl,
         "volume": size if isVol else None, "weight": size if isW else None, "unit_label": None if (isVol or isW) else size,
         "packaging_type": pack, "country_of_origin": country,
-        "image": img, "image_source": src, "image_license": lic,
+        "image": img, "image_source": src, "image_license": lic, "image_note": note,
         "price": None, "purchase_price": None, "stock": None, "availability": "unknown", "deposit": None,
         "age_restriction": age, "description": desc(s, age, country),
         "is_active": True, "is_featured": sid in FEATURED, "tier": "core" if tier == "core" else "recommended", "sort": (i + 1) * 10,
