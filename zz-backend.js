@@ -189,7 +189,7 @@
       c.from("orders").select("*,order_items(*)").order("created_at", { ascending: false }).limit(30),
       c.from("notifications").select("*").order("created_at", { ascending: false }).limit(50),
       c.from("notification_state").select("*"),
-      c.from("user_coupons").select("code,granted_at,used_at,coupons(percent_off,description,is_test)")
+      c.from("user_coupons").select("code,granted_at,used_at,coupons(percent_off,description,is_test,active,valid_from,valid_until)")
     ]); }).then(function (rs) {
       var bad = rs.filter(function (r) { return r.error; });
       if (bad.length) throw bad[0].error;

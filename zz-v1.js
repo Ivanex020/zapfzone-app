@@ -590,7 +590,7 @@
     /* coupons + help before the sign-out button */
     var lo = $("#logout");
     if (lo) {
-      lo.insertAdjacentHTML("beforebegin", couponsHTML() + helpHTML());
+      lo.insertAdjacentHTML("beforebegin", helpHTML()); /* coupons: now in Z-Club (zz-v2.js) */
       if (B.signedIn()) { lo.textContent = T("acc_logout"); lo.onclick = doSignOut; }
     }
     bindAccount(v);
@@ -850,6 +850,7 @@
   /* ---------------- Start ---------------- */
   var _setLang = window.setLang;
   window.setLang = function () { var r = _setLang.apply(this, arguments); refreshOnb(); syncDot(); return r; };
+  window.ZZV1 = { openAuth: openAuth, T: T, reloadWheel: function () { return gwLoad(true); }, errText: errText, wheelStatus: function () { var rs = gwRounds(); return rs ? gwState(rs) : null; }, loadWheel: function () { return gwLoad(false); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", onbButtons); else onbButtons();
   /* no stored session at all: show the start screen right away (no flash of the app) */
   if (B.configured) {
