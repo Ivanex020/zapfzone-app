@@ -65,8 +65,12 @@
     var o = {
       id: id, cat: cat, size: p.unit || "", kind: (p.appearance && p.appearance.kind) || "box",
       c: safeColor(p.appearance && p.appearance.color, "#7c3aed"),
-      price: Math.round(p.pricing.regular) / 100,
-      stock: p.availability === "out_of_stock" ? 0 : Math.max(0, Math.floor(+p.stock || 0)),
+      price: p.pricing.regular == null ? null : Math.round(p.pricing.regular) / 100,
+      stock: p.availability === "out_of_stock" ? 0 : (p.stock == null ? 999 : Math.max(0, Math.floor(+p.stock || 0))),
+      stockKnown: p.stock != null || p.availability === "out_of_stock",
+      zc: true, flavour: p.flavour || "", sub: p.subcategory || "", age: +p.ageRestriction || 0, country: p.countryOfOrigin || (p.attributes && p.attributes.country) || null,
+      deposit: p.deposit == null ? null : p.deposit / 100, ean: p.ean || null, tier: p.tier || "core", featured: !!p.featured, sort: +p.sort || 0,
+      img: null, imgSrc: p.imageSource ? { barcode: (String(p.imageSource).match(/\b\d{8,14}\b/) || [""])[0] } : null,
       _zzDesc: hasText(p.description) ? p.description : p.shortDescription,
       _zz: true, _zzId: p.id, _zzImage: p.image || null,
       _zzPrice: p.pricing.discounted ? Math.round(p.pricing.price) / 100 : null,
@@ -78,10 +82,11 @@
     Object.defineProperty(o, "name", { enumerable: true, configurable: true, get: function () { return txt(o._zzName) || o.id; } });
     Object.defineProperty(o, "desc", { enumerable: true, configurable: true, get: function () { return txt(o._zzDesc); } });
     Object.defineProperty(o, "icon", { configurable: true, get: function () {
-      var u = img(o._zzImage);
-      return u ? '<span class="pk"><img src="' + u + '" alt="" style="width:100%;height:100%;object-fit:contain"></span>' : '<span class="pk">' + pack(o) + "</span>";
+      o.img = img(o._zzImage) || null;
+      return '<span class="pk">' + pack(o) + "</span>";
     } });
-    o.alc = cat === "beer" || !!p.alcohol;
+    o.img = img(o._zzImage);
+    o.alc = cat === "beer" || cat === "spirits" || !!p.alcohol || o.age > 0;
     o.ship = cat !== "eis" && !o.alc;
     o.brand = o._zzBrand; o.pop = o._zzPop; o.off = o._zzOff;
     return o;
@@ -89,8 +94,11 @@
   function buildView(doc) {
     var v = ZS.forPlatform(doc, "app");
     /* app shows prices: skip products without a real price */
-    v.products = v.products.filter(function (p) { return !(p.priceOnRequest && !p.price) && p.pricing && p.pricing.regular > 0; });
-    v.products.sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); });
+    /* products without a price are shown with "Preis noch nicht festgelegt"; tobacco is never listed in the app */
+    v.products = v.products.filter(function (p) { return p.pricing && !(p.category && catKey(p.category) === "tabak"); });
+    /* same order as the built-in range: featured first, then recommended additions, then by sort */
+    var rank = function (p) { return p.featured ? 0 : (p.tier === "recommended" ? 1 : 2); };
+    v.products.sort(function (a, b) { return rank(a) - rank(b) || (a.sort || 0) - (b.sort || 0); });
     return v;
   }
   function arrangeHome(list, content) {

@@ -1,0 +1,62 @@
+/* ZAPFZONE Sortiment: product photos, cards, product sheet, shop sections (loaded last) */
+.pk>img.pimg{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.pk:has(>img.pimg){border-radius:10px;overflow:hidden;background:#09080D}
+.pph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;border-radius:inherit;text-align:center;padding:6px;
+  background:radial-gradient(70% 60% at 50% 45%,rgba(168,85,247,.16),transparent 70%),linear-gradient(180deg,#16131e,#0d0b12);border:1px dashed rgba(168,85,247,.28);overflow:hidden}
+.pph b{font:700 clamp(8px,2.6vw,13px)/1.1 "Space Grotesk",sans-serif;letter-spacing:.12em;color:#e9e3f5;word-break:break-word}
+.pph small{font-size:clamp(7px,2vw,11px);color:#8d84a0}
+
+/* card with photo: square image fills the card top */
+.pc.zc .zc-media{height:auto;aspect-ratio:1/1;padding:0;background:#09080D;display:block;border-bottom:1px solid rgba(255,255,255,.04)}
+.pc.zc .zc-media .pk{width:100%;height:100%;border-radius:0;display:block}
+.pc.zc .zc-media .pk>img.pimg{border-radius:0;transition:transform .6s var(--e-spring,cubic-bezier(.2,.8,.2,1)),opacity .45s}
+@media (hover:hover){.pc.zc:hover .zc-media .pk{transform:none}.pc.zc:hover .zc-media .pk>img.pimg{transform:scale(1.045) translateY(-2px)}}
+.pc.zc:active .zc-media .pk>img.pimg{transform:scale(.985)}
+.pc.zc{border-radius:22px}
+.pc.zc .pc-brand{color:#A855F7;letter-spacing:.15em;text-transform:uppercase}
+.pc.zc .pc-name{font-weight:600}
+.pc.zc .pc-meta{color:#8b8794;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc.zc .pc-foot{align-items:center;gap:8px}
+.pc.zc .pc-fav{background:rgba(9,8,13,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08)}
+.pr-tbd{display:block;font-size:11.5px;line-height:1.25;color:#a1a1aa;font-weight:500;max-width:11ch}
+.pc-add.soft{background:#1c1925;color:#b9aecf;box-shadow:none;border:1px solid rgba(168,85,247,.25)}
+.pc-add.soft:active{transform:scale(.92)}
+.zc-age{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:8px;font:700 11px/1 "Space Grotesk",sans-serif;letter-spacing:.04em;color:#fff;background:rgba(9,8,13,.72);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pc.zc .pc-onsite{font-size:11px;line-height:1.2;padding:7px 9px;border-radius:10px;background:#17141f;border:1px solid #2a2533;color:#c9c2d6;text-align:center;white-space:nowrap}
+
+/* product sheet */
+.pd-media.zc-pd{position:relative;height:auto;aspect-ratio:1/1;max-height:min(62vh,420px);margin:0 auto 14px;background:#09080D;display:grid;place-items:center}
+.pd-media.zc-pd .pk{width:100%;height:100%;border-radius:0;animation:none}
+.pd-media.zc-pd .pk>img.pimg{object-fit:contain;border-radius:0}
+.pd-media.zc-pd:not(.zc-photo) .pk{width:150px;height:180px}
+.pd-media.zc-pd .zc-age{position:absolute;top:12px;left:12px}
+.zc-pd-meta{color:#a1a1aa;font-size:14px;margin:2px 0 6px}
+.zc-kiosk{margin-top:14px}
+.zc-more{margin-top:12px;border:1px solid var(--line,#221e2b);border-radius:16px;padding:0 14px;background:#100e16}
+.zc-more>summary{cursor:pointer;list-style:none;padding:13px 0;font-weight:600;font-size:14px;display:flex;justify-content:space-between}
+.zc-more>summary::after{content:"+";color:#A855F7;font-size:18px;line-height:1;transition:transform .3s}
+.zc-more[open]>summary::after{transform:rotate(45deg)}
+.zc-more .pd-spec{margin:0 0 12px}
+.zc-credit{font-size:11px;color:#6f6880;margin:10px 0 0}
+
+/* shop */
+.zc-cats{scroll-snap-type:x proximity}
+.zc-cats .chip{scroll-snap-align:center}
+.zc-sec{margin-top:6px}
+.zc-sec .sec h2{font-size:19px}
+.zc-cd{color:#8b8794;font-size:13px;margin:-4px 0 10px}
+.zc-sub{display:flex;align-items:baseline;gap:8px;margin:16px 0 10px}
+.zc-sub h3{font:700 15px "Space Grotesk",sans-serif;letter-spacing:.02em}
+.zc-sub span{font-size:12px;color:#6f6880}
+.zc-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.zc-fgrid .sel select{width:100%}
+.zc-hint{font-size:12px;color:#6f6880;margin:6px 0}
+.zc-grid.zc-swap>*{animation:zcSwap .42s var(--e-out,cubic-bezier(.2,.8,.2,1)) both}
+@keyframes zcSwap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.zc-tabak{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:20px;background:linear-gradient(160deg,#17131f,#0e0c13);border:1px solid #2a2533}
+.zc-tabak-ic{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(168,85,247,.12);color:#c4a5fb}
+.zc-tabak b{display:block;margin-bottom:4px}
+.zc-tabak p{margin:0;color:#a1a1aa;font-size:13.5px;line-height:1.45}
+@media (min-width:700px){.zc-grid .grid2{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){.zc-grid .grid2{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.zc-grid.zc-swap>*{animation:none}.pc.zc .zc-media .pk>img.pimg{transition:none}}

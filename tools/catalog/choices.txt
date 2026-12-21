@@ -1,0 +1,49 @@
+monster-ultra-white-500 /tmp/zzcat/work/cand/monster-ultra-white-500/5060335635808.jpg
+monster-mango-loco-500 /tmp/zzcat/work/cand/monster-mango-loco-500/5060517888510.jpg
+monster-ultra-paradise-500 /tmp/zzcat/work/cand/monster-ultra-paradise-500/5060639127139.jpg
+cocacola-original-1 /tmp/zzcat/work/cand/cocacola-original-1/5449000017888_3.jpg
+cocacola-zero-1 /tmp/zzcat/work/cand/cocacola-zero-1/5449000133328_72.jpg label=foreign
+monster-pipeline-punch-500 /tmp/zzcat/work/cand/monster-pipeline-punch-500/5060517882976.jpg
+redbull-original-250 /tmp/zzcat/work/cand/redbull-original-250/90162602_25.jpg hull label=foreign
+jaegermeister-07 /tmp/zzcat/work/cand/jaeger-x/4067700013545.jpg
+jaegermeister-002 /tmp/zzcat/work/cand/jaeger-x/40677415.jpg
+redbull-sugarfree-250 /tmp/zzcat/work/cand/redbull-sugarfree-250/9002490200602.jpg hull
+redbull-yellow-250 /tmp/zzcat/work/cand/redbull-yellow-250/90424311.jpg hull
+fanta-orange-05 /tmp/zzcat/work/cand/fanta-orange-05/40822938.jpg 
+sprite-05 /tmp/zzcat/work/cand/sprite-05/5449000110671.jpg 
+pepsi-05 /tmp/zzcat/work/cand/pepsi-05/7044610876238.jpg 
+drpepper-033 /tmp/zzcat/work/cand/drpepper-033/4000140702501.jpg hull
+redbull-blue-250 /tmp/zzcat/work/cand/redbull-blue-250/9002490219567.jpg hull
+corona-033 /tmp/zzcat/work/cand/corona-033/0062067382406.jpg 
+tyskie-05 /tmp/zzcat/work/cand/tyskie-05/5901359062013.jpg pack=bottle
+becks-05 /tmp/zzcat/work/cand/becks-05/42178170.jpg hull
+erdinger-weiss-05 /tmp/zzcat/work/cand/erdinger-weiss-05/4002103312826.jpg 
+lvivske-1715-05 /tmp/zzcat/work/cand/lvivske-1715-05/4823005000372.jpg hull
+three-sixty-07 /tmp/zzcat/work/cand/three-sixty-07/4025127040995.jpg 
+berliner-luft-07 /tmp/zzcat/work/cand/berliner-luft-07/4013228325202.jpg 
+jackdaniels-07 /tmp/zzcat/work/cand/jackdaniels-07/5099873089798.jpg 
+drpepper-cherry-355 /tmp/zzcat/work/cand/drpepper-cherry-355/4250481904779.jpg hull
+milkis-original-250 /tmp/zzcat/work/cand/milkis-original-250/8801056237684.jpg hull
+zhyvchyk-apple-500 /tmp/zzcat/work/cand/zhyvchyk-apple-500/4820000195423.jpg 
+vio-still-15 /tmp/zzcat/work/cand/vio-still-15/4100590153400.jpg 
+gerolsteiner-sprudel-05 /tmp/zzcat/work/cand/gerolsteiner-sprudel-05/4001513007599.jpg 
+powerade-mountain-blast-05 /tmp/zzcat/work/cand/powerade-mountain-blast-05/54000575.jpg 
+powerade-wild-cherry-05 /tmp/zzcat/work/cand/powerade-wild-cherry-05/90357367.jpg 
+doritos-nacho-170 /tmp/zzcat/work/cand/doritos-nacho-170/8710398161987.jpg 
+cocacola-original-05 /tmp/zzcat/work/cand/cocacola-original-05/5000112614466.jpg label=foreign
+cocacola-zero-05 /tmp/zzcat/work/cand/cocacola-zero-05/5000112552232.jpg label=foreign
+arizona-green-500 /tmp/zzcat/work/cand/arizona-green-500/0613008734626.jpg
+pringles-paprika-165 /tmp/zzcat/work/cand/pringles-paprika-165/5053990127672.jpg hull
+mars-51 /tmp/zzcat/work/cand/mars-51/5900951311468.jpg
+kinder-bueno-43 /tmp/zzcat/work/cand/kinder-bueno-43/4008400935225.jpg
+jaegermeister-02 /tmp/zzcat/work/cand/jaegermeister-02/40677767.jpg
+lipton-lemon-05 /tmp/zzcat/work/cand/lipton-lemon-05/4062139010738.jpg
+lipton-green-05 /tmp/zzcat/work/cand/lipton-green-05/8711327620544.jpg
+bounty-57 /tmp/zzcat/work/cand/bounty-57/5000159558280.jpg
+mms-peanut-45 /tmp/zzcat/work/cand/mms-peanut-45/40111445.jpg
+mms-choco-45 /tmp/zzcat/work/cand/mms-choco-45/5900951140303.jpg
+orbit-spearmint /tmp/zzcat/work/cand/orbit-spearmint/42154662.jpg
+tictac-mint-18 /tmp/zzcat/work/cand/tictac-mint-18/80052043.jpg label=foreign
+tictac-orange-18 /tmp/zzcat/work/cand/tictac-orange-18/40084640.jpg
+sprite-1 /tmp/zzcat/work/cand/sprite-1/06775104.jpg
+skittles-fruits-38 /tmp/zzcat/work/cand/skittles-fruits-38/5000159376655.jpg
