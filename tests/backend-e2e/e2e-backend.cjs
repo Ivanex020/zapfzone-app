@@ -133,10 +133,10 @@ async function ctx(browser, key, errs, name) {
   // purchase of 150.00 € at the till (SQL 000005: receipt number required, 10 Z-Points per €)
   await db.query("select staff_book_purchase($1, 15000, 'BON-1', true)", [u.member_no]); await db.query('commit');
   await p.evaluate(() => ZZB.pull()); await p.evaluate(() => go('club')); await p.waitForTimeout(600);
-  const club = await p.textContent('#v-club .v2-bal');
+  const club = await p.textContent('#v-club .zcard');
   ok(/1500|1\.500/.test(club) && /SILVER/.test(club), 'Z-Club shows real server points and level SILVER');
-  await p.waitForFunction(() => /1\/10/.test((document.querySelector('#v-club .v2-sk-tx b') || {}).textContent || ''), null, { timeout: 4000 }).catch(() => {});
-  ok(/1\/10/.test(await p.textContent('#v-club .v2-sk-tx b')), 'Z-Club shows the stamp booked with the purchase (1/10)');
+  await p.waitForFunction(() => /1\/10/.test((document.querySelector('#v-club .zc-sk') || {}).textContent || ''), null, { timeout: 4000 }).catch(() => {});
+  ok(/1\/10/.test(await p.textContent('#v-club .zc-sk')), 'Z-Club shows the stamp booked with the purchase (1/10)');
   ok(await p.evaluate(() => { const first = document.querySelector('#v-club section, #v-club .card'); return !!first && first.classList.contains('v2-qr-card') && !!first.querySelector('#v2Qr img, #v2Qr svg, #v2Qr canvas, #v2Qr table'); }), 'member QR is the first block in Z-Club');
   // profile edit
   await p.evaluate(() => go('profile')); await p.waitForTimeout(500);
