@@ -15,7 +15,7 @@ export JWT_SECRET=zz-local-test-secret-0123456789-abcdefghij
 postgrest pg.conf &          # db-uri=postgres://authenticator:authpw@127.0.0.1:5432/zz_e2e, db-anon-role=anon, jwt-secret=$JWT_SECRET, port 3000
 node mockauth.cjs &          # port 9999
 python3 -m http.server 8765  # from the folder that contains zapfzone-app/
-node e2e-backend.cjs         # 37 checks
+node e2e-backend.cjs         # 44 checks
 ```
 
 ## Without e-mail confirmation

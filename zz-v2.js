@@ -188,7 +188,9 @@
     /* stamps */
     var st = V2.stamps, per = 10;
     var stamps = st && !st.na ? st.list : [];
-    var n = stamps.length, onCard = n % per, cardsDone = Math.floor(n / per), redeemed = st && st.red ? st.red.length : 0;
+    var n = stamps.length, cardsDone = Math.floor(n / per), redeemed = st && st.red ? st.red.length : 0;
+    /* a full card that was not handed out yet stays visible as 10/10 */
+    var onCard = n % per === 0 && cardsDone > redeemed ? per : n % per;
     var slots = ""; for (var i = 0; i < per; i++) slots += '<i class="' + (i < onCard ? "on" : "") + (i === per - 1 ? " last" : "") + '">' + (i < onCard ? '<img alt="" src="' + DROP_IMG + '">' : i === per - 1 ? ICON("gift", 13) : "") + "</i>";
     html += secH(L("v2_stamps")) + '<div class="card v2-card"><div class="v2-sk"><div class="v2-sk-slots" aria-label="' + h(L("v2_stamps_aria", { n: onCard, m: per })) + '">' + slots + '</div><div class="v2-sk-tx"><b>' + onCard + "/" + per + "</b><span>" + h(L("v2_stamps_reward", { r: skReward() })) + "</span>" + (cardsDone > redeemed ? '<span class="v2-sk-full">' + h(L("v2_stamps_full", { n: cardsDone - redeemed })) + "</span>" : "") + "</div></div>" +
       (acc && st && st.na ? '<p class="v2-empty-line">' + h(L("v2_stamps_soon")) + "</p>" :
