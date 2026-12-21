@@ -62,12 +62,15 @@ async function ctx(browser, key, errs, name) {
   ok(await p.evaluate(() => !document.querySelector('#app').hidden), 'login opens the app');
   ok(await p.evaluate(id => S.memberId === id, u.member_no), 'member QR uses the server member number');
   // favourites + cart sync to server
-  await p.evaluate(() => { go('shop'); toggleFav('e1'); toggleFav('s2'); addToCart('e2', 3); });
+  // real catalog ids; the catalog has no prices yet, so the test gives one product a test price
+  // on the server and in the page (as the admin would) to be able to put it in the cart
+  await db.query("insert into products(id, name, price_cents, is_test, active, stock) values ('cocacola-original-05', 'Coca-Cola 0,5 l', 199, true, true, 50) on conflict (id) do update set price_cents = 199, active = true, stock = 50");
+  await p.evaluate(() => { go('shop'); PRODUCTS.find(x => x.id === 'cocacola-original-05').price = 1.99; toggleFav('monster-mango-loco-500'); toggleFav('redbull-original-250'); addToCart('cocacola-original-05', 3); });
   await sleep(2500);
   const fav = (await db.query('select product_id from favorites where user_id=$1 order by 1', [u.id])).rows.map(r => r.product_id);
   const cart = (await db.query('select item_key, qty from cart_items ci join carts c on c.id=ci.cart_id where c.user_id=$1', [u.id])).rows;
-  ok(fav.join() === 'e1,s2', 'favourites saved on server (' + fav.join() + ')');
-  ok(cart.length === 1 && cart[0].item_key === 'e2' && cart[0].qty === 3, 'cart saved on server');
+  ok(fav.join() === 'monster-mango-loco-500,redbull-original-250', 'favourites saved on server (' + fav.join() + ')');
+  ok(cart.length === 1 && cart[0].item_key === 'cocacola-original-05' && cart[0].qty === 3, 'cart saved on server');
   // reload keeps session
   await p.reload(); await p.waitForTimeout(3500);
   await p.waitForFunction(() => window.ZZB && ZZB.signedIn() && ZZB.data, null, { timeout: 8000 }).catch(() => {});
@@ -79,12 +82,12 @@ async function ctx(browser, key, errs, name) {
   await q.fill('#auMail', 'ivan@example.test'); await q.fill('#auPw', 'zapf26'); await q.click('#auGo');
   await q.waitForFunction(() => window.ZZB && ZZB.signedIn() && ZZB.data, null, { timeout: 10000 });
   await q.waitForTimeout(500);
-  ok(await q.evaluate(() => S.favs.slice().sort().join() === 'e1,s2'), 'device B sees the same favourites');
-  ok(await q.evaluate(() => S.cart.e2 === 3), 'device B sees the same cart');
+  ok(await q.evaluate(() => S.favs.slice().sort().join() === 'monster-mango-loco-500,redbull-original-250'), 'device B sees the same favourites');
+  ok(await q.evaluate(() => S.cart['cocacola-original-05'] === 3), 'device B sees the same cart');
   ok(await q.evaluate(() => S.name === 'Ivan'), 'device B gets the profile name');
-  await q.evaluate(() => { toggleFav('e1'); setLang('ru'); }); await sleep(2500);
+  await q.evaluate(() => { toggleFav('monster-mango-loco-500'); setLang('ru'); }); await sleep(2500);
   await p.evaluate(() => ZZB.pull()); await p.waitForTimeout(500);
-  ok(await p.evaluate(() => S.favs.join() === 's2'), 'change on device B arrives on device A');
+  ok(await p.evaluate(() => S.favs.join() === 'redbull-original-250'), 'change on device B arrives on device A');
   ok(await p.evaluate(() => S.lang === 'ru'), 'language setting syncs between devices');
   await p.evaluate(() => setLang('de')); await sleep(1500);
   // tampering from the browser console
@@ -93,7 +96,7 @@ async function ctx(browser, key, errs, name) {
     out.pts = (await c.from('zclub_accounts').update({ points: 99999 }).eq('user_id', uid).select()).data;
     out.tx = (await c.from('zclub_transactions').insert({ user_id: uid, delta: 500, reason: 'x', source: 'admin' })).error ? 'denied' : 'allowed';
     out.wheel = (await c.from('wheel_rounds').insert({ user_id: uid, day: '2030-01-01', round: 1, points: 100 })).error ? 'denied' : 'allowed';
-    out.price = (await c.from('products').update({ price_cents: 1 }).eq('id', 'e1').select()).data;
+    out.price = (await c.from('products').update({ price_cents: 1 }).eq('id', 'cocacola-original-05').select()).data;
     out.admin = (await c.rpc('admin_adjust_points', { p_member_no: ZZB.zclub.member_no, p_delta: 500, p_reason: 'self' })).error ? 'denied' : 'allowed';
     out.order = (await c.from('orders').insert({ order_no: 'ZZ-FAKE', user_id: uid, fulfillment: 'pickup', subtotal_cents: 0, total_cents: 0 })).error ? 'denied' : 'allowed';
     out.others = (await c.from('profiles').select('id')).data.length;
@@ -127,10 +130,14 @@ async function ctx(browser, key, errs, name) {
   const adm = (await db.query("insert into auth.users(email) values ('admin@example.test') returning id")).rows[0].id;
   await db.query("insert into admin_users values ($1,'admin')", [adm]);
   await db.query('begin'); await db.query("select set_config('request.jwt.claims', $1, true)", [JSON.stringify({ sub: adm })]);
-  await db.query("select admin_adjust_points($1, 1500, 'Kauf im Kiosk', 'purchase', 'BON-1')", [u.member_no]); await db.query('commit');
+  // purchase of 150.00 € at the till (SQL 000005: receipt number required, 10 Z-Points per €)
+  await db.query("select staff_book_purchase($1, 15000, 'BON-1', true)", [u.member_no]); await db.query('commit');
   await p.evaluate(() => ZZB.pull()); await p.evaluate(() => go('club')); await p.waitForTimeout(600);
-  const club = await p.textContent('.v1-zreal');
+  const club = await p.textContent('#v-club .v2-bal');
   ok(/1500|1\.500/.test(club) && /SILVER/.test(club), 'Z-Club shows real server points and level SILVER');
+  await p.waitForFunction(() => /1\/10/.test((document.querySelector('#v-club .v2-sk-tx b') || {}).textContent || ''), null, { timeout: 4000 }).catch(() => {});
+  ok(/1\/10/.test(await p.textContent('#v-club .v2-sk-tx b')), 'Z-Club shows the stamp booked with the purchase (1/10)');
+  ok(await p.evaluate(() => { const first = document.querySelector('#v-club section, #v-club .card'); return !!first && first.classList.contains('v2-qr-card') && !!first.querySelector('#v2Qr img, #v2Qr svg, #v2Qr canvas, #v2Qr table'); }), 'member QR is the first block in Z-Club');
   // profile edit
   await p.evaluate(() => go('profile')); await p.waitForTimeout(500);
   await p.fill('#pLast', 'Matusevych'); await p.click('#pSave'); await p.waitForTimeout(1500);
