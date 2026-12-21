@@ -42,7 +42,7 @@ const SAME_OK = /^(?:[\s\d.,:;!?%€+\-–—·/()|#*×→←↑↓…"'„“�
     return out;
   }, { LG, SAME: SAME_OK.source });
   // raw keys on screen: open every main view in every language
-  const views = ['home', 'shop', 'club', 'act', 'profile', 'cart', 'news', 'events', 'zfinder'];
+  const views = ['home', 'shop', 'club', 'activities', 'quiz', 'reaction', 'spin', 'discover', 'ach', 'profile', 'cart', 'orders', 'news', 'events', 'loc'];
   const raw = {};
   for (const l of LG) {
     raw[l] = [];
