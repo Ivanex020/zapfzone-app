@@ -22,9 +22,6 @@ out+=cats.map((c,i)=>`  (${q(c)}, ${q(JSON.stringify(catNames[c]||{de:c}))}::jso
 out+='insert into public.products (id, category_id, name, brand, size_label, price_cents, old_price_cents, stock, is_test, is_alcohol, min_age, shippable, description) values\n';
 out+=PRODUCTS.map(p=>{const m=META[p.id]||['Zone Basics',1];const off=m[2]||0;const base=Math.round(p.price*100);const now=off?Math.round(base*(100-off)/100):base;const alc=p.cat==='beer';const ship=p.cat!=='eis'&&!alc;
  return `  (${q(p.id)}, ${q(p.cat)}, ${q(p.name)}, ${q(m[0])}, ${q(p.size)}, ${now}, ${off?base:'null'}, ${p.stock|0}, true, ${alc}, ${alc?18:0}, ${ship}, ${q(JSON.stringify({de:p.desc}))}::jsonb)`}).join(',\n')+'\non conflict (id) do nothing;\n\n';
-out+=`insert into public.coupons (code, percent_off, description, is_test) values
-  ('ZONE10', 10, '{"de":"10 % auf Snacks & Getränke (Test)","en":"10% off snacks & drinks (test)","ua":"10 % на снеки та напої (тест)","ru":"10 % на снеки и напитки (тест)"}'::jsonb, true),
-  ('ZONE5', 5, '{"de":"5 % Willkommensrabatt (Test)","en":"5% welcome discount (test)","ua":"5 % вітальна знижка (тест)","ru":"5 % приветственная скидка (тест)"}'::jsonb, true)
-on conflict (code) do nothing;\n`;
+out+='-- No coupons here: Ivan creates his own codes in the Control Center (Kunden & Kasse → Gutscheine).\n';
 fs.writeFileSync(process.argv[3],out);
 console.log(PRODUCTS.length,'products',cats.length,'cats');

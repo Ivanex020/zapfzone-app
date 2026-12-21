@@ -10,3 +10,8 @@ run supabase/tests/local_supabase_stub.sql
 for f in supabase/migrations/*.sql; do run "$f"; done
 run supabase/migrations/20261220000001_zapfzone_v1_schema.sql   # second run: must be idempotent
 run supabase/tests/rls_tests.sql
+# removal of test coupons keeps own coupons
+su postgres -c "psql -q -At -d $DB -c \"insert into public.coupons (code, percent_off, is_test) values ('IVAN15', 15, false) on conflict do nothing\""
+run supabase/migrations/20261220000004_remove_test_coupons.sql
+R=$(su postgres -c "psql -At -d $DB -c \"select string_agg(code, ',' order by code) from public.coupons\"")
+[ "$R" = "IVAN15" ] && echo "ok   test coupons removed, own coupon kept" || echo "FAIL coupons after removal: $R"

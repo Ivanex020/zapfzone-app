@@ -60,7 +60,4 @@ insert into public.products (id, category_id, name, brand, size_label, price_cen
   ('o2', 'other', 'Snack-Box klein', 'Zone Basics', 'Set', 499, null, 8, true, false, 0, true, '{"de":"Mix aus Snacks und Süßem. Testprodukt."}'::jsonb)
 on conflict (id) do nothing;
 
-insert into public.coupons (code, percent_off, description, is_test) values
-  ('ZONE10', 10, '{"de":"10 % auf Snacks & Getränke (Test)","en":"10% off snacks & drinks (test)","ua":"10 % на снеки та напої (тест)","ru":"10 % на снеки и напитки (тест)"}'::jsonb, true),
-  ('ZONE5', 5, '{"de":"5 % Willkommensrabatt (Test)","en":"5% welcome discount (test)","ua":"5 % вітальна знижка (тест)","ru":"5 % приветственная скидка (тест)"}'::jsonb, true)
-on conflict (code) do nothing;
+-- No coupons here: Ivan creates his own codes in the Control Center (Kunden & Kasse → Gutscheine).
