@@ -19,3 +19,7 @@ R=$(su postgres -c "psql -At -d $DB -c \"select string_agg(code, ',' order by co
 run supabase/migrations/20261221000005_loyalty_v2.sql
 run supabase/migrations/20261221000005_loyalty_v2.sql
 run supabase/tests/rls_tests_v2.sql
+# migration 000006 (team + sales window), twice (idempotent)
+run supabase/migrations/20261221000006_team_pos.sql
+run supabase/migrations/20261221000006_team_pos.sql
+run supabase/tests/rls_tests_v3.sql
